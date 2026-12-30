@@ -1,87 +1,65 @@
-/* LOLAN service worker: offline app shell + Web Push (works with the phone locked). */
-const SHELL = 'lolan-shell-v3';
-const LIBS = 'lolan-libs-v1';
-const FILES = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/badge-96.png'];
+/* LOLAN service worker: push notifications + offline app shell */
+const VERSION = 'lolan-v1';
+const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', event => {
-  event.waitUntil((async () => {
-    const cache = await caches.open(SHELL);
-    await Promise.all(FILES.map(url => cache.add(url).catch(() => {})));
-    await self.skipWaiting();
-  })());
+  event.waitUntil(caches.open(VERSION).then(cache => cache.addAll(SHELL)).catch(() => {}).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', event => {
-  event.waitUntil((async () => {
-    for (const key of await caches.keys()) if (![SHELL, LIBS].includes(key)) await caches.delete(key);
-    await self.clients.claim();
-  })());
+  event.waitUntil(
+    caches.keys().then(keys => Promise.all(keys.filter(k => k !== VERSION).map(k => caches.delete(k)))).then(() => self.clients.claim())
+  );
 });
 
+// Network first for the page (always get updates), cache fallback when offline.
+// Never touch API, websocket, Firebase or third-party requests.
 self.addEventListener('fetch', event => {
   const req = event.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
-  // Page loads: network first so updates arrive, cached shell when offline.
-  if (req.mode === 'navigate' && url.origin === location.origin) {
-    event.respondWith((async () => {
-      try {
-        const fresh = await fetch(req);
-        const cache = await caches.open(SHELL); cache.put('./index.html', fresh.clone()).catch(() => {});
-        return fresh;
-      } catch {
-        return (await caches.match('./index.html')) || (await caches.match('./')) || Response.error();
+  if (url.origin !== self.location.origin) return;
+  event.respondWith(
+    fetch(req).then(res => {
+      if (res && res.ok && (req.mode === 'navigate' || SHELL.some(p => url.pathname.endsWith(p.replace('./', '/'))))) {
+        const copy = res.clone(); caches.open(VERSION).then(c => c.put(req, copy)).catch(() => {});
       }
-    })());
-    return;
-  }
-  // Firebase SDK modules and our own static files: serve cached copy, refresh in background.
-  const cacheable = url.origin === location.origin || url.hostname === 'www.gstatic.com';
-  if (!cacheable || url.pathname.startsWith('/api/')) return;
-  event.respondWith((async () => {
-    const cache = await caches.open(url.origin === location.origin ? SHELL : LIBS);
-    const hit = await cache.match(req);
-    const refresh = fetch(req).then(res => { if (res.ok) cache.put(req, res.clone()).catch(() => {}); return res; }).catch(() => null);
-    return hit || (await refresh) || Response.error();
-  })());
+      return res;
+    }).catch(() => caches.match(req).then(hit => hit || (req.mode === 'navigate' ? caches.match('./index.html') : undefined)))
+  );
 });
 
+// Push payload is read defensively because the backend format can vary:
+// { title, body, url | chatId, tag, icon } at top level or under .notification / .data
 self.addEventListener('push', event => {
   let data = {};
-  try { data = event.data ? event.data.json() : {}; } catch { data = { body: event.data ? event.data.text() : '' }; }
-  event.waitUntil((async () => {
-    const wins = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
-    // The app is open and visible: it already shows the message, so don't also buzz the phone.
-    if (data.kind !== 'call' && wins.some(w => w.visibilityState === 'visible' && w.focused)) return;
-    const isCall = data.kind === 'call';
-    await self.registration.showNotification(data.title || 'LOLAN', {
-      body: data.body || 'You have a new notification.',
-      icon: './icons/icon-192.png',
-      badge: './icons/badge-96.png',
-      tag: data.tag || (isCall ? 'lolan-call' : 'lolan'),
-      renotify: true,
-      requireInteraction: isCall,
-      vibrate: isCall ? [400, 200, 400, 200, 400] : [120, 60, 120],
-      timestamp: Date.now(),
-      data: { path: data.path || '' }
-    });
-  })());
+  try { data = event.data ? event.data.json() : {}; } catch { try { data = { body: event.data.text() }; } catch { data = {}; } }
+  const n = data.notification || data;
+  const d = data.data || n.data || data;
+  const chatId = d.chatId || d.chat_id || (d.message && d.message.chatId);
+  const url = d.url || n.url || (chatId ? `./index.html#/chats/${chatId}` : './index.html#/chats');
+  const title = n.title || d.title || d.senderName || 'LOLAN';
+  const options = {
+    body: n.body || d.body || d.text || 'You have a new message',
+    icon: n.icon || './icon-192.png',
+    badge: './badge-72.png',
+    tag: n.tag || d.tag || (chatId ? `chat-${chatId}` : 'lolan'),
+    renotify: true,
+    data: { url },
+    vibrate: [80, 40, 80]
+  };
+  event.waitUntil(self.registration.showNotification(title, options));
 });
 
 self.addEventListener('notificationclick', event => {
   event.notification.close();
-  const path = (event.notification.data && event.notification.data.path) || '';
-  const hash = path.includes('#') ? path.slice(path.indexOf('#')) : '';
-  const target = new URL('./' + hash, self.registration.scope).href;
-  event.waitUntil((async () => {
-    const wins = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
-    for (const w of wins) {
-      if (w.url.startsWith(self.registration.scope)) {
-        await w.focus();
-        w.postMessage({ type: 'open-path', hash });
-        return;
+  const target = new URL((event.notification.data && event.notification.data.url) || './index.html#/chats', self.registration.scope).href;
+  event.waitUntil(
+    self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(list => {
+      for (const c of list) {
+        if ('focus' in c) { c.focus(); if ('navigate' in c) { try { c.navigate(target); } catch {} } else c.postMessage({ type: 'open', url: target }); return; }
       }
-    }
-    await self.clients.openWindow(target);
-  })());
+      return self.clients.openWindow(target);
+    })
+  );
 });
