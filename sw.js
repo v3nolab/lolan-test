@@ -1,9 +1,11 @@
 /* LOLAN service worker: push notifications + offline app shell */
-const VERSION = 'lolan-v1';
-const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
+const VERSION = 'lolan-v2';
+const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png',
+  './icon-maskable-512.png', './badge-72.png', './apple-touch-icon.png', './favicon.ico', './lolan-logo.png'];
 
 self.addEventListener('install', event => {
-  event.waitUntil(caches.open(VERSION).then(cache => cache.addAll(SHELL)).catch(() => {}).then(() => self.skipWaiting()));
+  // cache: 'reload' skips the browser's HTTP cache, so old icons are not stored again
+  event.waitUntil(caches.open(VERSION).then(cache => cache.addAll(SHELL.map(u => new Request(u, { cache: 'reload' })))).catch(() => {}).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', event => {
