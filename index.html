@@ -6,14 +6,15 @@
   <meta name="theme-color" content="#09090B">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="icon" href="favicon.ico" sizes="any">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="LOLAN">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <script>
     window.__pwa = { prompt: null };
-    addEventListener('beforeinstallprompt', e => { e.preventDefault(); window.__pwa.prompt = e; dispatchEvent(new Event('lolan:pwa')); });
-    addEventListener('appinstalled', () => { window.__pwa.prompt = null; dispatchEvent(new Event('lolan:pwa')); });
+    addEventListener('beforeinstallprompt', e => { e.preventDefault(); window.__pwa.prompt = e; window.__pwa.installed = false; dispatchEvent(new Event('lolan:pwa')); });
+    addEventListener('appinstalled', () => { window.__pwa.prompt = null; window.__pwa.installed = true; dispatchEvent(new Event('lolan:pwa')); });
   </script>
   <meta name="description" content="LOLAN — conversations connected through your username.">
   <meta name="robots" content="noindex, nofollow">
@@ -691,6 +692,11 @@ body:has(.sel-bar) .floating-nav{display:none!important}
 
 </style>
 <body>
+<style>
+.brand-mark,.sidebar-brand .brand-mark,.auth-monogram,.ic-logo,#lolan-splash .sp-mark{background:url(lolan-logo.png) center/contain no-repeat!important;color:transparent!important;font-size:0!important;border:0!important;box-shadow:none!important;text-shadow:none!important}
+.auth-monogram{display:block;width:120px;height:120px}
+#login-install{width:100%;margin-top:16px;min-height:48px}
+</style>
 <div id="lolan-splash" role="status" aria-label="Opening LOLAN" data-theme="obsidian">
   <div class="sp-stage"><div class="sp-orbit" aria-hidden="true"><span class="sp-ring"></span><span class="sp-ring r2"></span><span class="sp-ring r3"></span><div class="sp-mark">L</div></div>
   <div class="sp-word">LOLAN</div><div class="sp-tag">Your social lounge · Chats, Signals &amp; Watch Nights</div></div>
@@ -782,6 +788,8 @@ async function createAuth(config) {
     previousUid = user?.uid;
     for (const listener of observers) listener(user);
   });
+  // The auth listener boots the account; this only surfaces redirect errors.
+  const redirectResult = sdk.getRedirectResult(firebase).then(() => null, error => error);
   await firebase.authStateReady();
 
   async function token(force = false) {
@@ -836,8 +844,16 @@ async function createAuth(config) {
     onChange(listener) { observers.add(listener); listener(firebase.currentUser); return () => observers.delete(listener); },
     signInGoogle() {
       const provider = new sdk.GoogleAuthProvider(); provider.setCustomParameters({ prompt: 'select_account' });
-      return sdk.signInWithPopup(firebase, provider);
+      // Redirect is only reliable when authDomain is the site's own host (browsers partition third-party storage).
+      const sameHost = config.FIREBASE.authDomain === location.host;
+      const mobile = /android/i.test(navigator.userAgent) || matchMedia('(display-mode: standalone)').matches;
+      if (sameHost && mobile) return sdk.signInWithRedirect(firebase, provider);
+      return sdk.signInWithPopup(firebase, provider, sdk.browserPopupRedirectResolver).catch(error => {
+        if (sameHost && ['auth/popup-blocked', 'auth/operation-not-supported-in-this-environment'].includes(error.code)) return sdk.signInWithRedirect(firebase, provider);
+        throw error;
+      });
     },
+    redirectError: () => redirectResult,
     signInEmail(email, password) {
       return sdk.signInWithEmailAndPassword(firebase, String(email).trim(), password);
     },
@@ -1432,6 +1448,10 @@ function authMessage(error) {
     'auth/invalid-verification-code': 'That verification code is incorrect.',
     'auth/code-expired': 'That code expired. Request a new one.',
     'auth/too-many-requests': 'Too many attempts. Wait a while before trying again.',
+    'auth/unauthorized-domain': 'This website is not authorised for sign-in. Add its domain in Firebase Authentication → Settings → Authorized domains.',
+    'auth/popup-blocked': 'Your browser blocked the Google window. Allow pop-ups, or open LOLAN in Chrome.',
+    'auth/popup-closed-by-user': 'The Google window closed before sign-in finished. Please retry.',
+    'auth/network-request-failed': 'Network problem. Check your connection and retry.',
     'auth/operation-not-allowed': 'Enable this sign-in provider in Firebase Authentication → Sign-in method.'
   };
   return messages[error?.code] || error?.message || 'Sign-in could not finish. Please retry.';
@@ -1505,9 +1525,13 @@ function showLogin() {
   $('#change-phone').onclick = () => { auth.resetPhone(); $('#code-form').hidden = true; $('#phone-form').hidden = false; $('#phone-form button').disabled = false; setError(''); };
   $('#google-login').onclick = async () => {
     const button = $('#google-login'); button.disabled = true; setError('');
-    try { await auth.signInGoogle(); }
-    catch (error) { setError(authMessage(error)); if (button.isConnected) button.disabled = false; }
+    const unstick = setTimeout(() => { if (button.isConnected) { button.disabled = false; setError('Google sign-in is taking too long. Close the Google window and try again.'); } }, 45000);
+    try { await auth.signInGoogle(); clearTimeout(unstick); }
+    catch (error) { clearTimeout(unstick); setError(authMessage(error)); if (button.isConnected) button.disabled = false; }
   };
+  $('#google-login').closest('.auth-card').insertAdjacentHTML('beforeend', '<button type="button" id="login-install" class="secondary-button pwa-btn">Install LOLAN</button>');
+  $('#login-install').onclick = () => installApp(); syncInstall();
+  auth?.redirectError?.().then(error => { if (error && $('#google-login')) setError(authMessage(error)); });
 }
 
 async function preparePhoto(file) {
@@ -1555,6 +1579,11 @@ function showOnboarding() {
   };
 }
 
+function resetRoute() {
+  [...Pages.stack].forEach(entry => Pages.close(entry.id)); Pages.lastBase = '/chats';
+  const path = location.pathname.replace(/lolan-cinema\/[^/]+\/?$/, '');
+  history.replaceState(null, '', path + location.search);
+}
 async function bootAccount(user) {
   clearAccount(); const epoch = s.epoch;
   if (!user) { showLogin(); return; }
@@ -1615,6 +1644,7 @@ const roomCache = new Map();
 const isStandalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
 const isIOS = () => /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 async function installApp() {
+  if (isStandalone() || window.__pwa?.installed) { toast('LOLAN is already installed.'); return; }
   const p = window.__pwa && window.__pwa.prompt;
   if (p) {
     p.prompt(); const r = await p.userChoice.catch(() => ({})); window.__pwa.prompt = null;
@@ -1623,18 +1653,22 @@ async function installApp() {
   }
   const steps = isIOS()
     ? ['Tap the <b>Share</b> button in Safari.', 'Scroll and choose <b>Add to Home Screen</b>.', 'Tap <b>Add</b>. LOLAN opens like a normal app.']
-    : ['Open your browser menu (the three dots).', 'Choose <b>Install app</b> or <b>Add to Home screen</b>.', 'Confirm. LOLAN opens full screen like an app.'];
+    : ['In Android Chrome, open the menu (⋮).', 'Choose <b>Install app</b> or <b>Add to Home screen</b>.', 'Confirm. LOLAN opens full screen like an app.'];
   sheet(`<h3 class="sheet-title">Install LOLAN</h3><ol class="inst-steps">${steps.map(t => `<li>${t}</li>`).join('')}</ol><p class="sheet-note">The install option appears only on a secure (HTTPS) site.</p>`);
+}
+function syncInstall() {
+  const done = isStandalone() || !!window.__pwa?.installed;
+  document.querySelectorAll('.pwa-btn').forEach(b => { b.textContent = done ? 'LOLAN Installed' : 'Install LOLAN'; b.disabled = done; });
 }
 function renderInstall() {
   const slot = $('#install-slot'); if (!slot) return;
-  const show = !isStandalone() && lsg('lolan.installDismiss') !== '1' && (isIOS() || (window.__pwa && window.__pwa.prompt));
+  const show = !isStandalone() && !window.__pwa?.installed && lsg('lolan.installDismiss') !== '1' && (isIOS() || (window.__pwa && window.__pwa.prompt));
   if (!show) { slot.innerHTML = ''; return; }
   slot.innerHTML = `<div class="install-card"><span class="ic-logo">L</span><span class="ic-t"><strong>Install LOLAN</strong><small>Get the full-screen app on your home screen.</small></span><button type="button" id="install-go" class="ic-btn">Install</button><button type="button" id="install-x" class="ic-x" aria-label="Dismiss">${icon('close')}</button></div>`;
   $('#install-go').onclick = () => installApp();
   $('#install-x').onclick = () => { lss('lolan.installDismiss', '1'); slot.innerHTML = ''; };
 }
-addEventListener('lolan:pwa', () => { renderInstall(); const r = $('#st-install'); if (r && isStandalone()) r.remove(); });
+addEventListener('lolan:pwa', () => { syncInstall(); renderInstall(); const r = $('#st-install'); });
 setTimeout(renderInstall, 0);
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.addEventListener('message', e => { if (e.data && e.data.type === 'open') { try { const h = new URL(e.data.url).hash; if (h) location.hash = h.slice(1); } catch { /* ignore */ } } });
@@ -2173,7 +2207,7 @@ function showSettings() {
   const el = Pages.open({ id: 'settings', hash: true, title: 'Settings', html: `<div class="st"><button class="card st-prof" id="st-prof">${avatar(me)}<span><strong>${esc(me.name)}</strong><small>@${esc(me.username)}</small></span>${icon('chev')}</button>
 <div class="st-h">Appearance &amp; effects</div><section class="card st-card"><button class="st-row" id="st-theme"><span class="ci-ic">${icon('palette')}</span><strong>Opening Theme</strong><span class="val-pill" id="st-theme-v">${esc(themeName())}</span>${icon('chev')}</button><label class="st-row"><span class="ci-ic">${icon('image')}</span><span class="ci-t"><strong>Chat Screen Effects</strong><small>Reactive emoji animations</small></span><input type="checkbox" id="st-fx" aria-label="Chat Screen Effects" ${lsg('lolan.fx') !== 'off' ? 'checked' : ''}></label></section>
 <div class="st-h">Notifications &amp; privacy</div><section class="card st-card"><label class="st-row"><span class="ci-ic">${icon('bell')}</span><strong>Browser Notifications</strong><input type="checkbox" id="st-notify" aria-label="Browser Notifications" ${s.notify ? 'checked' : ''}></label><button class="st-row" id="st-sec"><span class="ci-ic">${icon('shield')}</span><strong>Security</strong><span class="val-pill mute">TLS · E2EE soon</span>${icon('chev')}</button></section>
-${isStandalone() ? '' : `<div class="st-h">App</div><section class="card st-card"><button class="st-row" id="st-install"><span class="ci-ic">${icon('phoneplus')}</span><span class="ci-t"><strong>Install LOLAN app</strong><small>Add to your home screen</small></span>${icon('chev')}</button></section>`}
+<div class="st-h">App</div><section class="card st-card"><button class="st-row" id="st-install"><span class="ci-ic">${icon('phoneplus')}</span><span class="ci-t"><strong>${isStandalone() || window.__pwa?.installed ? 'LOLAN Installed' : 'Install LOLAN'}</strong><small>Add to your home screen</small></span>${icon('chev')}</button></section>
 <button class="st-out" id="st-out">${icon('logout')}Sign Out</button></div>` });
   paintAvatars(); const q = sel => el.querySelector(sel);
   q('#st-prof').onclick = () => { location.hash = '/account'; };
@@ -2222,7 +2256,12 @@ if (cinemaPath) history.replaceState(null, '', `${location.pathname.slice(0, cin
 if (location.protocol === 'file:') {
   authScreen(`<h1>LOLAN needs a web address.</h1><p>Open this page through a web server (any static host or a local server). Double-clicking <code>index.html</code> uses a <code>file://</code> address, which blocks Firebase and module scripts.</p><p class="form-hint">For quick local testing, use VS Code Live Server, or run <code>python -m http.server 5500</code> inside the <code>frontend</code> folder and open <code>http://localhost:5500</code>.</p>`);
 } else {
-  try { auth = await createAuth(config); auth.onChange(user => bootAccount(user)); }
+  try { auth = await createAuth(config); let bootUid;
+    auth.onChange(user => {
+      const uid = user?.uid || null; if (uid === bootUid) return;
+      if (bootUid) resetRoute();
+      bootUid = uid; bootAccount(user);
+    }); }
   catch (error) { authScreen(`<h1>Finish connecting LOLAN.</h1><p>${esc(error.message)}</p><p class="form-hint">Check the CONFIG block at the top of this page’s script (Render URL and Firebase web settings).</p>`); }
 }
 
@@ -2256,13 +2295,5 @@ d.querySelector('#fx-toggle').onchange=function(e){ls('lolan.fx',e.target.checke
 }).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['open']});
 })();
 </script>
-  <style>
-.auth-card:not(:has(input)):has(> .text-button){text-align:center;max-width:360px}
-.auth-card:not(:has(input)):has(> .text-button) > .brand{justify-content:center;margin-bottom:32px}
-.auth-card:not(:has(input)):has(> .text-button) h1{font-size:28px;margin-bottom:12px}
-.auth-card:not(:has(input)):has(> .text-button) > p{margin-bottom:32px}
-.auth-card:not(:has(input)):has(> .text-button) > button{display:flex;width:100%;height:52px;align-items:center;justify-content:center;margin:12px 0 0;border-radius:14px;font-size:16px;font-weight:600}
-.auth-card:not(:has(input)):has(> .text-button) > .text-button{border:1px solid #27272A;background:#141417;text-decoration:none}
-  </style>
 </body>
 </html>
