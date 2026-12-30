@@ -3,7 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#0b0c0e">
+  <meta name="theme-color" content="#09090B">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="LOLAN">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <script>
+    window.__pwa = { prompt: null };
+    addEventListener('beforeinstallprompt', e => { e.preventDefault(); window.__pwa.prompt = e; dispatchEvent(new Event('lolan:pwa')); });
+    addEventListener('appinstalled', () => { window.__pwa.prompt = null; dispatchEvent(new Event('lolan:pwa')); });
+  </script>
   <meta name="description" content="LOLAN — conversations connected through your username.">
   <meta name="robots" content="noindex, nofollow">
   <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -544,4 +555,1706 @@ select{min-height:46px;border-radius:12px;background:var(--card);border:1px soli
 .crow-del{position:absolute;right:0;top:0;bottom:0;width:96px;background:var(--bad);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:13px;font-weight:600}
 .crow{position:relative;display:flex;align-items:center;gap:14px;min-height:78px;padding:10px 12px 10px 16px;background:#09090B;transition:transform .2s,background .15s}.crow.sel{background:#141417}
 .cbox{display:none;width:28px;height:28px;border-radius:50%;border:2px solid #3F3F46;flex:none;place-items:center;color:transparent}.cbox svg{width:16px;height:16px;stroke-width:3}.editing .cbox{display:grid}.cbox.on{background:var(--ac);border-color:var(--ac);color:#fff;box-shadow:0 0 12px #6366F188}
-.crow .avatar{width:54px;height:54px}.cinfo{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}.cinfo strong{font-size:18px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellip
+.crow .avatar{width:54px;height:54px}.cinfo{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}.cinfo strong{font-size:18px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cinfo small{font-size:14px;color:var(--mut);display:flex;gap:0;white-space:nowrap}
+.cd{display:inline-flex;align-items:center;gap:4px}.cd svg{width:15px;height:15px}.cd.in{color:var(--ok)}.cd.miss{color:#F87171}.cd.in svg,.cd.miss svg{transform:rotate(0)}.cd.out{color:var(--mut)}
+.cb{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#A1A1AA;flex:none}.cb svg{width:22px;height:22px}.editing .cb{opacity:.35;pointer-events:none}
+.sel-bar{position:fixed;left:12px;right:12px;bottom:calc(var(--tab) + 8px);z-index:40;display:flex;align-items:center;gap:10px;padding:10px 10px 10px 18px;border-radius:18px;background:rgba(20,20,23,.94);border:1px solid var(--line);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 10px 30px #000a}
+.sel-bar>i{width:9px;height:9px;border-radius:50%;background:var(--ac);box-shadow:0 0 8px var(--ac)}.sel-bar strong{flex:1;font-size:18px;white-space:nowrap}
+.sel-bar button{height:46px;padding:0 14px;border-radius:12px;display:inline-flex;align-items:center;gap:6px;font-size:16px;font-weight:500}.sel-bar svg{width:18px;height:18px}.sb-del{background:#EF444426;border:1px solid #EF444488;color:#F87171}.sb-del:disabled{opacity:.4}.sb-clear{background:#1f1f23;border:1px solid var(--line);color:var(--mut)}
+/* ===== v3 · Contact info / account / settings ===== */
+.ci{padding:14px 12px 28px;display:flex;flex-direction:column;gap:14px}.ci-hero{display:flex;flex-direction:column;align-items:center;gap:6px;padding:6px 0 4px;text-align:center}
+.av-wrap.big .avatar{width:128px;height:128px;font-size:46px}.av-wrap.big .on-dot{width:26px;height:26px;right:6px;bottom:6px;border-width:4px}
+.ci-hero h2{font-size:28px;letter-spacing:-.4px;margin-top:8px}.ci-un{color:#818CF8;font-size:16px}.ci-bio{color:var(--mut);font-size:16px;max-width:300px;line-height:1.45}
+.ci-actions{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.ci-actions button{height:84px;border-radius:14px;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--mut);font-size:13px;padding:0 2px;text-align:center}.ci-actions svg{width:26px;height:26px;color:#818CF8}.ci-actions button:active{background:#1f1f23}
+.ci-card{padding:16px}.ci-card h3{font-size:18px;margin-bottom:10px}.ci-h{display:flex;align-items:center;gap:8px;width:100%;margin-bottom:12px;text-align:left;min-height:28px}.ci-h strong{flex:1;font-size:18px}.ci-h span{color:#818CF8;font-size:16px}.ci-h svg{color:var(--mut);width:18px}.ci-h.static{margin-bottom:10px}
+.ci-thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.ci-thumbs>*{aspect-ratio:1;border-radius:14px;overflow:hidden;background:#1f1f23;display:grid;place-items:center;position:relative}.ci-thumbs img{width:100%;height:100%;object-fit:cover}.ci-t-ic{color:var(--mut)}.ci-t-ic svg{width:34px;height:34px}.ci-t-ic small{position:absolute;right:8px;bottom:6px;font-size:12px;color:#fff;background:var(--ac);border-radius:99px;padding:1px 7px}
+.ci-row{display:flex;align-items:center;gap:14px;width:100%;min-height:56px;padding:6px 0;text-align:left;border-top:1px solid #1f1f23}.ci-card h3+.ci-row,.ci-card>.ci-row:first-child{border-top:0}.ci-ic{width:26px;color:var(--mut);display:grid;place-items:center;flex:none}.ci-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.ci-t small{color:var(--mut);font-size:14px}.ci-row strong{font-weight:500;font-size:17px;flex:1}.ci-t strong{flex:none}
+.ci-row.danger,.ci-row.danger .ci-ic{color:#F87171}
+.ci-chips{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none}.ci-chips::-webkit-scrollbar{display:none}.ci-chip{flex:none;height:46px;padding:0 16px 0 6px;border-radius:14px;background:#1b1b1f;border:1px solid var(--line);display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:15px;color:#fff;max-width:230px}.ci-chip .rt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ci-chip.gone{opacity:.5}#ci-start-room{padding-left:14px;color:#A5B4FC}#ci-start-room svg{width:18px}
+.ci-play{width:32px;height:32px;border-radius:50%;background:var(--ac);display:grid;place-items:center}.ci-play svg{width:14px;height:14px}
+.acct{padding:18px 14px 8px;display:flex;flex-direction:column;gap:16px}.acct-hero{display:flex;flex-direction:column;align-items:center;gap:6px}.acct-av{position:relative;width:132px;height:132px;border-radius:50%;margin-bottom:6px}.ringed.big{width:132px;height:132px;padding:4px;box-shadow:0 0 24px #6366F188}.ringed.big .avatar{font-size:46px}
+.cam-badge{position:absolute;right:2px;bottom:4px;width:42px;height:42px;border-radius:50%;background:var(--ac);display:grid;place-items:center;color:#fff;border:3px solid #09090B;box-shadow:0 0 14px #6366F199}.cam-badge svg{width:20px;height:20px}
+.acct-hero h2{font-size:26px}.form-card{padding:16px;display:flex;flex-direction:column;gap:14px}.form-card h3{font-size:13px;letter-spacing:.9px;color:var(--mut);text-transform:uppercase}
+.form-card label{display:flex;flex-direction:column;gap:8px;font-size:14px;color:var(--mut)}.inp{display:flex;align-items:center;gap:8px;min-height:50px;padding:0 14px;border-radius:12px;background:#09090B;border:1px solid var(--line)}.inp:focus-within{border-color:#6366F1aa}.inp input,.inp textarea{flex:1;min-width:0;background:none;border:0;outline:0;color:#fff;font-size:17px;padding:12px 0;resize:none;font-family:inherit}.inp i{color:var(--mut);display:grid}.inp i svg{width:18px;height:18px}.inp.ro input{color:#D4D4D8}
+.acct-foot{padding:6px 14px 10px;display:flex;flex-direction:column;gap:8px;margin-top:auto}.set-link{border-top:1px solid var(--line);padding:8px 4px}.set-link svg:last-child{color:var(--mut);width:18px}
+.st{padding:14px 14px 28px;display:flex;flex-direction:column;gap:8px}.st-prof{display:flex;align-items:center;gap:14px;padding:14px;text-align:left;min-height:84px}.st-prof .avatar{width:58px;height:58px;font-size:22px}.st-prof span{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}.st-prof strong{font-size:20px}.st-prof small{color:var(--mut);font-size:16px}.st-prof>svg{color:var(--mut);width:20px}
+.st-h{font-size:13px;letter-spacing:.9px;color:#A1A1AA;text-transform:uppercase;padding:18px 6px 4px;font-weight:600}.st-card{padding:0 14px}
+.st-row{display:flex;align-items:center;gap:14px;width:100%;min-height:68px;text-align:left}.st-row+.st-row{border-top:1px solid #1f1f23}.st-row>strong{flex:1;font-weight:500;font-size:19px}.st-row .ci-t strong{font-size:19px;font-weight:500}.st-row>svg:last-child{color:var(--mut);width:18px}
+.val-pill{padding:6px 14px;border-radius:9999px;background:#6366F11f;border:1px solid #6366F155;color:#A5B4FC;font-size:15px;white-space:nowrap}.val-pill.mute{background:#1f1f23;border-color:var(--line);color:var(--mut)}
+.st-out{margin-top:20px;height:62px;border-radius:16px;background:#EF44440f;border:1px solid #EF444444;color:#F87171;font-size:19px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:10px}
+.theme-list{display:flex;flex-direction:column;gap:10px}.theme-opt{display:flex;align-items:center;gap:14px;padding:12px;border-radius:16px;background:#09090B;border:1px solid var(--line);text-align:left}.theme-opt i{width:56px;height:56px;border-radius:14px;flex:none;border:1px solid #ffffff1a}.theme-opt span{flex:1;display:flex;flex-direction:column;gap:3px}.theme-opt small{color:var(--mut);font-size:13px}.theme-opt b{color:transparent;display:grid}.theme-opt[aria-pressed=true]{border-color:var(--ac);box-shadow:0 0 16px #6366F144}.theme-opt[aria-pressed=true] b{color:var(--ac)}
+.sec-line{display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-bottom:1px solid #1f1f23}.sec-line:last-child{border:0}.sec-line svg{flex:none;color:#818CF8;margin-top:2px}.sec-line span{display:flex;flex-direction:column;gap:4px}.sec-line small{color:var(--mut);line-height:1.45}
+/* ===== v3 · Splash ===== */
+#lolan-splash{background:#09090B}#lolan-splash:before{content:"";position:absolute;left:50%;top:44%;width:130vmax;height:130vmax;transform:translate(-50%,-50%);background:radial-gradient(circle,var(--ac,#6366F1) 0,#6366F100 28%);opacity:.32;pointer-events:none}
+#lolan-splash[data-theme=cinema]:before{background:radial-gradient(circle,#E11D48 0,#E11D4800 28%)}#lolan-splash[data-theme=aurora]:before{background:radial-gradient(circle,#34D399 0,#34D39900 28%)}
+.sp-stage{position:relative;transform:translateY(-4vh)}.sp-orbit{width:150px;height:150px}.sp-ring.r2{inset:-22px}.sp-ring.r3{inset:-46px;opacity:.14;animation-duration:14s}
+.sp-mark{width:96px;height:96px;border-radius:30px;font-size:54px;box-shadow:0 0 50px var(--ac,#6366F1),inset 0 0 24px #ffffff33;background:linear-gradient(145deg,#818CF8,var(--ac,#6366F1))}
+#lolan-splash[data-theme=cinema] .sp-mark{background:linear-gradient(145deg,#FB7185,#E11D48)}#lolan-splash[data-theme=aurora] .sp-mark{background:linear-gradient(145deg,#6EE7B7,#10B981)}
+.sp-word{font-size:34px;letter-spacing:7px}.sp-tag{font-size:14px}
+.sp-load{position:absolute;bottom:max(52px,calc(env(safe-area-inset-bottom) + 36px));left:0;right:0;display:flex;flex-direction:column;align-items:center;gap:14px}
+.sp-load .sp-bar{position:static;width:min(240px,62vw);height:4px;background:#1f1f23}.sp-conn{font-size:12px;letter-spacing:2.2px;color:#71717A;font-weight:600}
+#lolan-splash.leaving{transform:scale(1.03)}#lolan-splash{transition:opacity .7s,transform .7s}
+/* ===== v3 · fixes ===== */
+.section-view>div,.section-view>section{min-width:0;max-width:100%;width:100%}.mv-home,.calls-home,.sig-home{overflow-x:hidden}
+body.mobile-chat-open #fab,body.mobile-chat-open .floating-nav{display:none!important}
+.lc-avs .avatar{background:#27272A}.live-card .avatar{display:grid;place-items:center}
+.st-prof span.avatar{flex:0 0 58px;width:58px;height:58px;display:grid;flex-direction:row}.st-prof>span:not(.avatar){flex:1;min-width:0}.st-row>strong{white-space:nowrap;font-size:17px}.st-row .val-pill{flex:0 0 auto;max-width:48%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.st-row .ci-t{flex:1;min-width:0}
+.toast[hidden]{display:none!important}
+.toast{color:#FAFAFA!important;font-size:14px;font-weight:500;text-align:center}
+.st-row{padding-left:2px;padding-right:2px;gap:10px}.st-row>strong{min-width:0;overflow:hidden;text-overflow:ellipsis}.st-row .val-pill{max-width:42%;font-size:13px}.st-row>svg:last-child{flex:0 0 18px}
+.room-pill{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 20px;min-height:44px}
+#call-mini{background:#141417;border:1px solid #6366F188;box-shadow:0 6px 28px #6366F144,0 0 0 1px #09090B}
+.mini-main{min-width:0}.mini-main .mn{overflow:hidden;text-overflow:ellipsis;min-width:0}.mini-main .mt{color:#818CF8;font-variant-numeric:tabular-nums;flex:none}.mini-main i{background:#22C55E}
+.mini-b{background:#27272A}.mini-b.end{background:#EF4444}
+.cstat:empty{display:none}
+.ctitle{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;display:flex;align-items:center;justify-content:center;gap:6px}
+.msg-sk{padding:8px 0}.msg-sk .sk-row:nth-child(even){flex-direction:row-reverse}.sk.c{width:40px;height:40px;border-radius:50%;flex:none}.sk-row .l{flex:1;display:grid;gap:8px}.sk-row .l .sk:last-child{width:60%}
+.gp{padding:16px 16px calc(24px + env(safe-area-inset-bottom));display:grid;gap:14px;align-content:start}
+.gp-field{display:grid;gap:8px}.gp-field label,.gp-h{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#A1A1AA;margin:0}
+.gp-field input,.gp-field textarea{background:#141417;border:1px solid #27272A;border-radius:14px;color:#FAFAFA;padding:14px 16px;font-size:16px;min-height:48px;width:100%}.gp-field textarea{min-height:84px;resize:none}
+.gp-field input:focus,.gp-field textarea:focus{outline:none;border-color:#6366F1;box-shadow:0 0 0 3px #6366F133}
+.gp-h{display:flex;justify-content:space-between;margin-top:6px}.gp-h span{color:#818CF8;text-transform:none;letter-spacing:0}
+.gp-list{display:grid;gap:8px}
+.gp-row{display:flex;align-items:center;gap:12px;background:#141417;border:1px solid #27272A;border-radius:14px;padding:10px 14px;min-height:60px;text-align:left;width:100%;color:#FAFAFA}
+.gp-row.on{border-color:#6366F1;background:#6366F114}
+.gp-av{width:42px;height:42px;flex:none;display:grid;place-items:center}.gp-av .avatar{width:42px;height:42px;background:#27272A}
+.gp-t{flex:1;min-width:0;display:grid}.gp-t b{font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.gp-t small{color:#A1A1AA;font-size:13px}
+.gp-ck{width:26px;height:26px;border-radius:50%;border:2px solid #3F3F46;display:grid;place-items:center;color:transparent;flex:none}.gp-ck svg{width:14px;height:14px}
+.gp-row.on .gp-ck{background:#6366F1;border-color:#6366F1;color:#fff;box-shadow:0 0 14px #6366F188}
+.gp-row.static{flex-wrap:wrap}.gp-admin{font-style:normal;font-size:12px;font-weight:600;color:#818CF8;background:#6366F122;border-radius:99px;padding:4px 10px}
+.gp-mini{min-height:36px;padding:0 14px;border-radius:99px;background:#27272A;color:#FAFAFA;font-size:13px;font-weight:600}.gp-mini.red{color:#EF4444;background:#EF444418}
+.gp-go{min-height:52px;border-radius:99px;background:#6366F1;color:#fff;font-size:16px;font-weight:700;box-shadow:0 0 24px #6366F166;position:sticky;bottom:12px}.gp-go:disabled{opacity:.6}
+.gp-empty{color:#A1A1AA;text-align:center;padding:20px}
+.gp-hero{display:grid;justify-items:center;gap:6px;text-align:center;padding:10px 0}.gp-hero h2{margin:6px 0 0;font-size:22px}.gp-hero p{margin:0;color:#A1A1AA}.gp-hero small{color:#A1A1AA}
+.gp-big{width:84px;height:84px;border-radius:50%;background:#141417;border:2px solid #6366F1;box-shadow:0 0 28px #6366F155;display:grid;place-items:center;color:#818CF8}.gp-big svg{width:36px;height:36px}
+.gp-add,.gp-leave{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;border-radius:16px;font-size:16px;font-weight:600;width:100%}
+.gp-add{background:#141417;border:1px solid #27272A;color:#FAFAFA}.gp-add svg,.gp-leave svg{width:20px;height:20px}
+.gp-leave{background:#EF444414;border:1px solid #EF444455;color:#EF4444}
+.live-contact{padding:4px 8px 4px 4px;gap:4px}.live-contact .contact-row{background:none;border:0;margin:0;min-height:52px;border-radius:12px}
+.live-contact>.icon-button{width:44px;height:44px;border-radius:50%;background:#27272A;border:0;color:#818CF8;display:grid;place-items:center}
+#contact-dialog .gp-add{margin:12px 16px 4px;width:calc(100% - 32px)}
+.gp-row.static .gp-t{flex:1 1 55%}.gp-row.static .gp-mini{flex:none}
+#contact-dialog .live-contact{border-radius:14px!important;margin:8px 0 0!important}
+#contact-dialog #contact-newgroup{margin:12px 16px 4px!important;width:calc(100% - 32px)!important;box-sizing:border-box}
+body:has(#auth-view:not([hidden])) #fab,body:has(#auth-view:not([hidden])) .floating-nav{display:none!important}
+.auth-card button,.auth-card .auth-submit{display:flex;align-items:center;justify-content:center;min-height:48px;line-height:1.2}
+/* ---- strict pass 1: proportions vs mockups ---- */
+.chat-row{min-height:68px;gap:12px}.chat-row .avatar{width:46px;height:46px;font-size:17px}.chat-row .row-content{padding:10px 16px 10px 0;gap:3px}
+.row-name{font-size:16px}.row-preview{font-size:14px}.row-time{font-size:12px}.on-dot{width:12px;height:12px;border-width:2px}
+.unread-badge{min-width:22px;height:22px;font-size:12px}
+.filters button{height:38px;min-height:38px;padding:0 18px;font-size:14px}.search-box{height:44px}.search-box input{font-size:15px}
+.sidebar-brand .brand-mark{width:40px;height:40px;border-radius:12px;font-size:21px}
+.live-card{min-height:68px;padding:12px 14px}.lc-body strong{font-size:15px}.lc-body small{font-size:12.5px}
+.bubble:has(.thumb),.bubble:has(.vthumb){background:transparent!important;box-shadow:none!important;padding:0!important;min-width:0}
+.bubble:has(.thumb) .thumb{border-radius:20px;border:2px solid #27272A;overflow:hidden}
+.bubble:has(.thumb) .bubble-meta{color:var(--mut)!important;margin-top:4px}
+.message:not(.mine) .vn-wave i{background:#52525B}.message:not(.mine) .vn-wave i.on{background:#818CF8}
+.message.mine .vn-wave i{background:#ffffff66}
+.bubble{border-radius:20px 20px 20px 6px}.message.mine .bubble{border-radius:20px 20px 6px 20px}
+.bubble:has(.opened-media){background:transparent!important;box-shadow:none!important;padding:0!important;min-width:0}
+.bubble .opened-media{border-radius:20px;display:block;max-width:100%;border:2px solid #27272A}
+.bubble:has(.opened-media) .bubble-meta{color:var(--mut)!important;margin-top:4px}
+/* room strict pass */
+.wr-bar{gap:10px;padding-bottom:8px}.wr-ic{width:40px;height:40px}.wr-t strong,.wr-t b,.wr-t h1,.wr-t h2{font-size:17px;font-weight:600}
+.wr-inv{height:40px;border-radius:10px;font-size:15px;padding:0 16px}
+.rc-b{font-size:15px;line-height:1.35;padding:8px 13px;border-radius:14px}.rc-b b,.rc-b strong,.rc-b small{font-size:14px}
+.rc-sys{padding:7px 16px;border-radius:99px;background:#141417;border:1px solid #6366F188;box-shadow:0 0 16px #6366F133;color:#A1A1AA;font-size:13px}
+.wr-react button{width:46px;height:46px;font-size:22px}
+/* calls + movies strict pass */
+.crow .avatar{width:44px;height:44px;font-size:16px}.crow{min-height:68px;gap:12px}.qc{width:56px}.qc .avatar{width:52px;height:52px;font-size:18px}.quick{gap:14px}
+.crow .icon-button,.crow button[data-call]{color:#8B8B94}.crow .icon-button svg{fill:currentColor;fill-opacity:.0}
+.sel-bar{bottom:calc(14px + env(safe-area-inset-bottom))}.sel-bar button{white-space:nowrap;flex:none;padding:0 14px}
+body:has(.sel-bar) .floating-nav{display:none!important}
+.pc{width:118px}.pc strong{font-size:13px;padding:8px 9px 2px}.pc small{font-size:11.5px;padding:0 9px 9px}
+.cinfo{flex:1;min-width:0}.cinfo strong{display:block;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cinfo small{display:flex;white-space:nowrap;overflow:hidden;font-size:13px}.cinfo small>span:last-child{overflow:hidden;text-overflow:ellipsis;min-width:0}
+.crow .cb{flex:none;width:36px;height:44px;color:#A1A1AA}.crow .cb svg{width:20px;height:20px}
+.sel-bar>i{flex:none}.sel-bar strong{min-width:0;font-size:17px}
+.crow{gap:10px;padding-right:6px}.crow .cb{width:32px}.cinfo small{font-size:12.5px}.sel-bar strong{font-size:16px;flex:1 1 auto}.sel-bar button{padding:0 11px;font-size:15px}.sel-bar{padding-left:14px;gap:8px}
+.av-wrap.big .avatar{width:96px;height:96px;font-size:36px}.av-wrap.big .on-dot{width:20px;height:20px;right:4px;bottom:4px;border-width:3px}
+.ci-link{width:100%;background:none;border:0;color:#FAFAFA;text-align:left;border-top:1px solid #1f1f23;border-radius:0;min-height:52px}.ci-link>svg:last-child{width:18px;height:18px;color:#71717A;flex:none}
+.ci-actions button{min-height:60px;padding:8px 4px;font-size:12px}
+.acc-av,.ac-av{width:112px;height:112px}
+.acct-av{width:112px;height:112px}.acct-av .avatar{width:100%;height:100%}
+.acct textarea,#acct-about,textarea[name=bio]{min-height:48px!important;height:48px;resize:none;padding-top:12px}
+.acct-av .avatar{font-size:42px}.acct-av .cam,.acct-av .camera-badge,.acct-av .badge-plus,.acct-av button{width:34px;height:34px;right:2px;bottom:4px}
+.sig-row{min-height:66px;gap:12px}.ringed{width:48px;height:48px;padding:2.5px}.ringed .avatar{font-size:17px}
+.my-signal .av-wrap .avatar{width:50px;height:50px}
+.sv-bg:before{content:"";position:absolute;inset:0;background:radial-gradient(120% 60% at 0% 0%,#0f766e55,#0000 60%);z-index:1;pointer-events:none}
+.acct-av .ringed.big{width:112px;height:112px}.acct-av .cam-badge{width:34px;height:34px;right:0;bottom:2px;font-size:0}.acct-av .cam-badge svg{width:16px;height:16px}
+.install-card{display:flex;align-items:center;gap:12px;margin:10px 16px 0;padding:12px 8px 12px 14px;background:linear-gradient(135deg,#6366F122,#141417);border:1px solid #6366F166;border-radius:16px;box-shadow:0 0 22px #6366F122}
+.ic-logo{width:40px;height:40px;border-radius:12px;background:#09090B;border:1.5px solid #818CF8;color:#FAFAFA;font-weight:800;font-size:20px;display:grid;place-items:center;flex:none;box-shadow:0 0 14px #6366F188}
+.ic-t{flex:1;min-width:0;display:grid}.ic-t strong{font-size:15px}.ic-t small{color:#A1A1AA;font-size:12.5px}
+.ic-btn{min-height:40px;padding:0 18px;border-radius:99px;background:#6366F1;color:#fff;font-weight:700;font-size:14px;flex:none}
+.ic-x{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#A1A1AA;flex:none}.ic-x svg{width:18px;height:18px}
+.inst-steps{margin:8px 0 4px;padding-left:22px;display:grid;gap:12px;color:#FAFAFA;font-size:15px;line-height:1.4}.inst-steps b{color:#818CF8}
+/*END-V3*/
+
+</style>
+<body>
+<div id="lolan-splash" role="status" aria-label="Opening LOLAN" data-theme="obsidian">
+  <div class="sp-stage"><div class="sp-orbit" aria-hidden="true"><span class="sp-ring"></span><span class="sp-ring r2"></span><span class="sp-ring r3"></span><div class="sp-mark">L</div></div>
+  <div class="sp-word">LOLAN</div><div class="sp-tag">Your social lounge · Chats, Signals &amp; Watch Nights</div></div>
+  <div class="sp-load" aria-hidden="true"><div class="sp-bar"><i></i></div><div class="sp-conn">CONNECTING TO THE LOUNGE...</div></div>
+</div>
+<script>try{var t=localStorage.getItem('lolan.openTheme');if(t)document.getElementById('lolan-splash').dataset.theme=t}catch(e){}</script>
+<script>
+(function(){
+  var el=document.getElementById('lolan-splash');if(!el)return;
+  var start=Date.now(),MIN=2600,MAX=12000,done=false;
+  function leave(){if(done)return;done=true;el.classList.add('leaving');setTimeout(function(){el.remove();},700);}
+  function ready(){
+    var ws=document.getElementById('workspace'),av=document.getElementById('auth-view');
+    if(ws&&!ws.hidden)return true;
+    return !!(av&&av.textContent&&av.textContent.indexOf('Opening LOLAN')===-1);
+  }
+  function check(){if(done)return;var wait=MIN-(Date.now()-start);if(ready()){wait>0?setTimeout(leave,wait):leave();return;}if(Date.now()-start>MAX){leave();return;}setTimeout(check,150);}
+  check();
+})();
+</script>
+  <a class="skip-link" href="#main-content">Skip to conversations</a>
+  <section id="auth-view" class="auth-view" aria-live="polite"><div class="auth-card"><a class="brand" href="#/chats"><span class="brand-mark">L</span>LOLAN</a><p>Opening LOLAN…</p></div></section>
+  <div id="workspace" hidden>
+    <main id="main-content" tabindex="-1">
+      <div id="chats-view" class="chat-workspace">
+        <aside class="conversation-sidebar" aria-label="Your conversations">
+          <div class="sidebar-brand"><a class="brand" href="#/chats" aria-label="LOLAN home"><span class="brand-mark" aria-hidden="true">L</span><span class="brand-text"><b>LOLAN</b><span id="connection-state" class="connection-state" role="status">Connecting…</span></span></a><span class="brand-actions"><button id="toggle-search" class="icon-button ring-btn" aria-label="Search chats"></button><button id="mobile-profile" class="icon-button profile-dp" aria-label="My account"></button></span></div>
+          <h1 class="sr-only">Chats</h1>
+          <div class="search-toolbar"><label class="search-box"><span id="search-icon" aria-hidden="true"></span><input id="chat-search" type="search" placeholder="Search chats" aria-label="Search chats" autocomplete="off"></label></div>
+          <div class="filters" aria-label="Filter conversations"><button data-filter="all" aria-pressed="true">All</button><button data-filter="unread" aria-pressed="false">Unread</button><button data-filter="contacts" aria-pressed="false">Contacts</button><button data-filter="groups" aria-pressed="false">Groups</button><button id="contacts-button" hidden aria-hidden="true"></button></div>
+          <div id="install-slot"></div>
+          <div id="live-room-slot"></div>
+          <div id="chat-list" class="chat-list"></div>
+        </aside>
+        <section id="conversation" class="conversation" aria-label="Conversation"></section>
+      </div>
+      <section id="section-view" class="section-view" hidden></section>
+    </main>
+    <nav id="floating-nav" class="floating-nav" aria-label="Main navigation"></nav>
+  </div>
+  <dialog id="contact-dialog" aria-labelledby="contact-title"></dialog>
+  <dialog id="profile-dialog" aria-labelledby="profile-title"></dialog>
+  <dialog id="message-dialog" aria-labelledby="message-title"></dialog>
+  <dialog id="settings-dialog" aria-labelledby="settings-title"></dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <noscript><p class="noscript">Enable JavaScript to sign in to LOLAN.</p></noscript>
+  <script type="module">
+// ======================= CONFIG / AUTH / FEATURES / APP =======================
+// PUBLIC browser configuration. Never put MongoDB passwords or Firebase
+// service-account keys here.
+const config = {
+  CHAT_SERVER: 'https://lolan-chat.onrender.com', // Your Render URL, e.g. https://YOUR-SERVICE.onrender.com
+  FIREBASE: {
+    apiKey: 'AIzaSyCBQrLS0KgrNyZBLqSVHWudBoJU3LzHjuk',
+    authDomain: 'lolan-f1834.firebaseapp.com',
+    projectId: 'lolan-f1834',
+    storageBucket: 'lolan-f1834.firebasestorage.app',
+    messagingSenderId: '684551981217',
+    appId: '1:684551981217:web:ad8b7e8d5b570575c608e0',
+    measurementId: 'G-51L8CN0S2F'
+  },
+  // Existing VIDROOM metadata service; player sources live in features.js.
+  // Base URL of the Videasy embed player. Paths used: /movie/{tmdbId} and /tv/{tmdbId}/{season}/{episode}.
+  // Change this one line if Videasy's documented embed host differs.
+  MOVIE_SERVER: 'https://vidroom-backend-1.onrender.com'
+};
+
+async function createAuth(config) {
+  if (!['apiKey', 'authDomain', 'projectId', 'appId'].every(key => config.FIREBASE?.[key])) throw new Error('Add your Firebase web configuration in config.js, then redeploy.');
+  let server = null;
+  if (config.CHAT_SERVER) {
+    server = new URL(config.CHAT_SERVER);
+    if (server.username || server.password || (server.protocol !== 'https:' && !(server.protocol === 'http:' && ['localhost', '127.0.0.1'].includes(server.hostname)))) throw new Error('Use your HTTPS Render address in config.js.');
+  }
+  const [{ initializeApp }, sdk] = await Promise.all([
+    import('https://www.gstatic.com/firebasejs/12.19.0/firebase-app.js'),
+    import('https://www.gstatic.com/firebasejs/12.19.0/firebase-auth.js')
+  ]);
+  const firebase = sdk.getAuth(initializeApp(config.FIREBASE));
+  try { await sdk.setPersistence(firebase, sdk.browserLocalPersistence); }
+  catch { await sdk.setPersistence(firebase, sdk.inMemoryPersistence); }
+  const pending = new Set();
+  let phoneConfirmation = null;
+  let recaptcha = null;
+  let previousUid;
+  const observers = new Set();
+  sdk.onAuthStateChanged(firebase, user => {
+    if (previousUid !== user?.uid) for (const request of pending) request.abort();
+    previousUid = user?.uid;
+    for (const listener of observers) listener(user);
+  });
+  await firebase.authStateReady();
+
+  async function token(force = false) {
+    if (!firebase.currentUser) throw new Error('Sign in to continue.');
+    return firebase.currentUser.getIdToken(force);
+  }
+
+  async function request(path, options = {}, retry = true) {
+    if (!server) throw new Error('Chat sync is not connected yet. Deploy the LOLAN chat server on Render, add its HTTPS URL to CHAT_SERVER in config.js.');
+    const user = firebase.currentUser;
+    const idToken = await token();
+    if (user !== firebase.currentUser) throw new Error('Account changed. Please retry.');
+    const controller = new AbortController(); pending.add(controller);
+    const timeout = setTimeout(() => controller.abort(), 60000); // Allows a Render cold start.
+    let response;
+    try {
+      const headers = new Headers({ Authorization: `Bearer ${idToken}` });
+      if (!options.binaryBody) headers.set('Content-Type', 'application/json');
+      else headers.set('Content-Type', options.binaryBody.type);
+      response = await fetch(`${server.origin}/api/v1${path}`, {
+        method: options.method || 'GET', headers, cache: 'no-store', credentials: 'omit', signal: controller.signal,
+        body: options.binaryBody || (options.body === undefined ? undefined : JSON.stringify(options.body))
+      });
+      if (user !== firebase.currentUser) throw new Error('Account changed. Please retry.');
+      if (response.status === 401 && retry) {
+        await user.getIdToken(true);
+        if (user !== firebase.currentUser) throw new Error('Account changed. Please retry.');
+        return request(path, options, false);
+      }
+      if (options.blob && response.ok) {
+        const blob = await response.blob();
+        if (user !== firebase.currentUser) throw new Error('Account changed. Please retry.');
+        return blob;
+      }
+      const result = await response.json().catch(() => ({}));
+      if (user !== firebase.currentUser) throw new Error('Account changed. Please retry.');
+      if (!response.ok) {
+        const error = new Error(result.error?.message || `Request failed (${response.status}).`);
+        error.code = result.error?.code; error.status = response.status; throw error;
+      }
+      return result;
+    } catch (error) {
+      if (error.name === 'AbortError') throw new Error('The request took too long or the account changed. Please retry.');
+      if (error instanceof TypeError) throw new Error('Cannot reach LOLAN. Check your connection and try again.');
+      throw error;
+    } finally { clearTimeout(timeout); pending.delete(controller); }
+  }
+
+  return {
+    get user() { return firebase.currentUser; },
+    get server() { return server?.origin || ''; },
+    onChange(listener) { observers.add(listener); listener(firebase.currentUser); return () => observers.delete(listener); },
+    signInGoogle() {
+      const provider = new sdk.GoogleAuthProvider(); provider.setCustomParameters({ prompt: 'select_account' });
+      return sdk.signInWithPopup(firebase, provider);
+    },
+    signInEmail(email, password) {
+      return sdk.signInWithEmailAndPassword(firebase, String(email).trim(), password);
+    },
+    signUpEmail(email, password) {
+      return sdk.createUserWithEmailAndPassword(firebase, String(email).trim(), password);
+    },
+    async sendPhoneCode(phoneNumber, containerId) {
+      if (recaptcha) recaptcha.clear();
+      recaptcha = new sdk.RecaptchaVerifier(firebase, containerId, { size: 'normal' });
+      phoneConfirmation = await sdk.signInWithPhoneNumber(firebase, String(phoneNumber).trim(), recaptcha);
+      return true;
+    },
+    async confirmPhoneCode(code) {
+      if (!phoneConfirmation) throw new Error('Request a verification code first.');
+      const result = await phoneConfirmation.confirm(String(code).trim());
+      phoneConfirmation = null;
+      if (recaptcha) { recaptcha.clear(); recaptcha = null; }
+      return result;
+    },
+    resetPhone() {
+      phoneConfirmation = null;
+      if (recaptcha) { recaptcha.clear(); recaptcha = null; }
+    },
+    async signOut() { for (const controller of pending) controller.abort(); await sdk.signOut(firebase); },
+    get account() { const u = firebase.currentUser; return u ? (u.email || u.phoneNumber || '') : ''; },
+    request, token
+  };
+}
+
+function createFeatures(ctx) {
+  const {s,$,esc,icon,toast,config}=ctx;
+  const api=(...args)=>ctx.auth().request(...args);
+  let preparing=null,eventQueue=Promise.resolve(),activeCall=null,pc=null,local=null,ice=[],recorder=null,recordStream=null,roomToken='',timer=null;
+  const blobs=new Set();
+  const safe=fn=>async(...args)=>{try{return await fn(...args);}catch(e){toast(e.message||'Please try again.');}};
+  function modal(title,content){
+    let d=$('#feature-dialog');if(!d){d=document.createElement('dialog');d.id='feature-dialog';document.body.append(d);}
+    d.innerHTML=`<div class="dialog-heading"><h2>${esc(title)}</h2><button id="feature-close" class="icon-button" aria-label="Close">${icon('close')}</button></div>${content}`;
+    $('#feature-close').onclick=()=>d.close();if(!d.open)d.showModal();return d;
+  }
+  function linkify(value){return String(value||'').split(/(https?:\/\/[^\s<>]+)/gi).map(part=>/^https?:\/\//i.test(part)?`<a href="${esc(part)}" target="_blank" rel="noopener noreferrer">${esc(part)}</a>`:esc(part)).join('');}
+  function mediaMarkup(m){
+    if(m.deleted)return '';
+    let out='';const a=m.attachment;
+    if(a){const sz=a.size>1048576?(a.size/1048576).toFixed(1)+' MB':Math.max(1,Math.round(a.size/1024))+' KB';
+      if(a.kind==='audio'){let x=0;for(const c of String(a.id))x=(x*33+c.charCodeAt(0))>>>0;const bars=Array.from({length:30},(_,k)=>{x=(x*1103515245+12345)>>>0;const v=20+((x>>>8)%72);return `<i style="height:${v}%"></i>`;}).join('');
+        out=`<div class="vn" data-vn="${esc(a.id)}"><button type="button" class="vn-play" aria-label="Play voice note"><svg viewBox="0 0 24 24"><path class="p1" d="m8 5 11 7-11 7Z" fill="currentColor"/><path class="p2" d="M8 5v14M16 5v14" stroke-width="3.2"/></svg></button><span class="vn-wave">${bars}</span><span class="vn-dur">0:00</span></div>`;}
+      else if(a.kind==='image')out=`<button type="button" class="thumb" data-media="${esc(a.id)}" data-kind="image" data-auto="1" aria-label="Open photo"><span class="skel"></span></button>`;
+      else if(a.kind==='video')out=`<button type="button" class="thumb video" data-media="${esc(a.id)}" data-kind="video" aria-label="Play video"><svg viewBox="0 0 24 24"><path d="m8 5 11 7-11 7Z" fill="currentColor"/></svg><small>Video · ${sz}</small></button>`;
+      else out=`<button type="button" class="file-card" data-download="${esc(a.id)}" data-name="${esc(a.name)}"><svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6Z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg><span><strong>${esc(a.name)}</strong><small>${sz} · Tap to download</small></span></button>`;}
+    if(m.location)out+=`<a target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps?q=${encodeURIComponent(m.location.latitude+','+m.location.longitude)}">View shared location ↗</a>`;
+    return out;
+  }
+  let curVn=null;const vnTime=t=>{if(!isFinite(t)||t<0)return '0:00';t=Math.round(t);return Math.floor(t/60)+':'+String(t%60).padStart(2,'0');};
+  const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);e.target.__go&&e.target.__go();}}),{rootMargin:'200px'}):null;
+  function bindMedia(root=document){
+    root.querySelectorAll('[data-vn]').forEach(el=>{if(el.__b)return;el.__b=1;const btn=el.querySelector('.vn-play'),bars=[...el.querySelectorAll('.vn-wave i')],dur=el.querySelector('.vn-dur');let audio=null;
+      const paint=()=>{if(!audio)return;const d=audio.duration,p=isFinite(d)&&d?audio.currentTime/d:0;bars.forEach((b,i)=>b.classList.toggle('on',i/bars.length<p));dur.textContent=audio.paused&&!audio.currentTime?vnTime(d):vnTime(isFinite(d)?d-audio.currentTime:audio.currentTime);};
+      const load=async()=>{if(audio)return;const blob=await api(`/uploads/${el.dataset.vn}`,{blob:true});const url=URL.createObjectURL(blob);blobs.add(url);audio=new Audio(url);audio.preload='metadata';audio.ontimeupdate=paint;audio.onloadedmetadata=paint;audio.onended=()=>{el.classList.remove('playing');audio.currentTime=0;paint();};audio.onpause=()=>el.classList.remove('playing');audio.onplay=()=>el.classList.add('playing');};
+      el.__go=()=>load().catch(()=>{});io&&io.observe(el);if(!io)el.__go();
+      btn.onclick=safe(async()=>{btn.disabled=true;try{await load();}finally{btn.disabled=false;}if(audio.paused){if(curVn&&curVn!==audio)curVn.pause();curVn=audio;await audio.play();}else audio.pause();});
+    });
+    root.querySelectorAll('[data-auto]').forEach(b=>{if(b.__b)return;b.__b=1;b.__go=()=>b.click();io?io.observe(b):b.click();});
+    root.querySelectorAll('[data-media]').forEach(b=>b.onclick=safe(async()=>{
+      b.disabled=true;try{const blob=await api(`/uploads/${b.dataset.media}`,{blob:true});const url=URL.createObjectURL(blob);blobs.add(url);
+      const tag=b.dataset.kind==='image'?'img':b.dataset.kind==='audio'?'audio':b.dataset.kind==='video'?'video':null;
+      if(!tag){toast('Use Download to save this file.');URL.revokeObjectURL(url);blobs.delete(url);return;}
+      const el=document.createElement(tag);el.src=url;el.className='opened-media';el.alt='Shared image';if(tag!=='img'){el.controls=true;el.preload='metadata';}
+      b.replaceWith(el);
+      }finally{b.disabled=false;}
+    }));
+    root.querySelectorAll('[data-download]').forEach(b=>b.onclick=safe(async()=>{
+      b.disabled=true;try{const blob=await api(`/uploads/${b.dataset.download}?download=1`,{blob:true});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=b.dataset.name||'download';a.click();setTimeout(()=>URL.revokeObjectURL(url),10000);}finally{b.disabled=false;}
+    }));
+  }
+  async function upload(file){
+    if(!file||file.size>10*1024*1024||!file.size)throw new Error('Choose a file between 1 byte and 10 MB.');
+    toast('Uploading…');const blob=new Blob([file],{type:'application/octet-stream'});
+    return (await api(`/uploads?name=${encodeURIComponent(file.name||'voice-note.webm')}&mime=${encodeURIComponent(file.type||'application/octet-stream')}`,{method:'POST',binaryBody:blob})).attachment;
+  }
+  async function sendExtra(chatId,extra){
+    const result=await api(`/chats/${chatId}/messages`,{method:'POST',body:{text:'',clientMessageId:crypto.randomUUID(),...extra}});
+    ctx.putMessage(chatId,result.message);ctx.renderMessages(chatId,true);ctx.queueRefresh();toast('Sent.');
+  }
+  function pick(accept,capture){return new Promise(res=>{const i=document.createElement('input');i.type='file';i.accept=accept;if(capture)i.setAttribute('capture',capture);i.hidden=true;i.onchange=()=>{res(i.files[0]||null);i.remove();};i.oncancel=()=>{res(null);i.remove();};document.body.append(i);i.click();});}
+  async function sendFile(chatId,file){if(!file)return;const a=await upload(file);await sendExtra(chatId,{attachmentId:a.id});}
+  function camera(chatId){return safe(async()=>{await sendFile(chatId,await pick('image/*,video/*','environment'));})();}
+  function attach(chatId){
+    const d=sheet(`<h3 class="sheet-title">Share in chat</h3><div class="attach-grid"><button id="at-photo"><span class="at-ic">${ctx.icon('image')}</span>Photo</button><button id="at-video"><span class="at-ic">${ctx.icon('video')}</span>Video</button><button id="at-doc"><span class="at-ic">${ctx.icon('doc')}</span>Document</button><button id="at-loc"><span class="at-ic">${ctx.icon('signals')}</span>Location</button></div><p class="sheet-note">Files up to 10 MB.</p>`);
+    const go=(sel,accept)=>$(sel).onclick=safe(async()=>{d.close();await sendFile(chatId,await pick(accept));});
+    go('#at-photo','image/*');go('#at-video','video/*');go('#at-doc','.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.zip,application/*,text/*');
+    $('#at-loc').onclick=()=>{d.close();if(!navigator.geolocation){toast('Location is unavailable.');return;}navigator.geolocation.getCurrentPosition(safe(async p=>{await sendExtra(chatId,{location:{latitude:p.coords.latitude,longitude:p.coords.longitude}});}),()=>toast('Location permission was denied or location is unavailable.'),{timeout:15000});};
+  }
+  async function voice(chatId){
+    if(recorder){recorder.stop();return;}
+    if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder)throw new Error('Voice recording is unavailable in this browser.');
+    recordStream=await navigator.mediaDevices.getUserMedia({audio:true});const chunks=[];let size=0;
+    const type=['audio/webm;codecs=opus','audio/mp4'].find(t=>MediaRecorder.isTypeSupported(t));
+    recorder=new MediaRecorder(recordStream,type?{mimeType:type}:{});const current=recorder;const uid=s.self?.id;
+    $('#voice-button')?.classList.add('recording');toast('Recording. Press the microphone again to send.');
+    current.ondataavailable=e=>{chunks.push(e.data);size+=e.data.size;if(size>=9*1024*1024&&current.state==='recording')current.stop();};
+    const stop=setTimeout(()=>{if(current.state==='recording')current.stop();},120000);
+    current.onstop=safe(async()=>{clearTimeout(stop);recordStream?.getTracks().forEach(t=>t.stop());recordStream=null;recorder=null;$('#voice-button')?.classList.remove('recording');if(s.self?.id!==uid)return;const blob=new File(chunks,type?.includes('mp4')?'voice-note.m4a':'voice-note.webm',{type:current.mimeType});const a=await upload(blob);await sendExtra(chatId,{attachmentId:a.id});});current.start(1000);
+  }
+  async function presence(){if(!s.self||!s.socket?.authenticated)return;try{const data=await api('/presence');s.online=new Set(data.online);window.dispatchEvent(new Event('lolan:presence'));const target=$('#peer-presence');if(target){const on=data.online.includes(target.dataset.user);target.textContent=on?'Online':'Offline';target.dataset.on=on?'1':'';}}catch{}}
+  setInterval(presence,15000);
+  function mountChat(chat,user){
+    if(chat.kind==='group')$('#chat-profile').onclick=$('#chat-info').onclick=safe(()=>groupInfo(chat.id));
+    $('#audio-call').onclick=safe(()=>startCall(chat.id,'audio'));$('#video-call').onclick=safe(()=>startCall(chat.id,'video'));
+    $('#attach-button').onclick=()=>attach(chat.id);$('#camera-button').onclick=()=>camera(chat.id);$('#voice-button').onclick=safe(()=>voice(chat.id));
+    const el=document.createElement('span');el.id='peer-presence';el.dataset.user=user.id;el.className='presence-label';$('.conversation-person').append(el);presence();
+  }
+  const SIGNAL_THEMES=[['#2b1055','#7597de'],['#0f2027','#2c5364'],['#41295a','#2f0743'],['#42275a','#734b6d'],['#134e5e','#71b280'],['#3a1c71','#d76d77'],['#232526','#414345'],['#1d2b64','#f8cdda'],['#0b486b','#f56217'],['#4b134f','#c94b4b']];
+  function themeFor(id){let h=0;for(const ch of String(id))h=(h*31+ch.charCodeAt(0))>>>0;const t=SIGNAL_THEMES[h%SIGNAL_THEMES.length];return `linear-gradient(155deg,${t[0]},${t[1]})`;}
+  function wordsSize(text){const n=String(text||'').length;return n<=40?'xl':n<=120?'lg':n<=280?'md':'sm';}
+  function hoursLeft(a){return Math.max(1,Math.ceil((new Date(a.expiresAt)-Date.now())/3600000));}
+  // ================= Signals: DP list -> full-screen single-user viewer =================
+  const MOODS=[['watch','🎬','Watch Night'],['gaming','🎮','Gaming'],['chill','😌','Chill'],['music','🎧','Music'],['food','🍕','Food'],['hype','🔥','Hype'],['travel','✈️','Travel'],['study','📚','Study']];
+  const BGS=[['g1','linear-gradient(155deg,#134e5e,#1e1b4b 60%,#4c1d95)'],['g2','linear-gradient(155deg,#2b1055,#7597de)'],['g3','linear-gradient(155deg,#7f1d1d,#f97316)'],['g4','linear-gradient(155deg,#064e3b,#22c55e)'],['g5','linear-gradient(155deg,#1e3a8a,#06b6d4)'],['g6','linear-gradient(155deg,#831843,#6366F1)'],['g7','linear-gradient(155deg,#18181b,#3f3f46)'],['s1','radial-gradient(circle,#ffffff2e 1.5px,transparent 2.5px) 0 0/20px 20px,linear-gradient(155deg,#312e81,#0f172a)'],['s2','repeating-linear-gradient(45deg,#ffffff14 0 2px,transparent 2px 14px),linear-gradient(155deg,#4c1d95,#be185d)'],['s3','radial-gradient(circle at 80% 15%,#fbbf2466,transparent 42%),radial-gradient(circle at 10% 90%,#6366F166,transparent 46%),#0b0b12']];
+  const bgOf=(a,meta)=>BGS.find(b=>b[0]===meta.bg)?.[1]||themeFor(a.id);
+  function sigParse(text){const m=String(text||'').match(/^⁣⁣(\{[^⁣]*\})⁣⁣\n?/);if(!m)return {meta:{},text:String(text||'')};let meta={};try{meta=JSON.parse(m[1])||{};}catch{}return {meta,text:String(text).slice(m[0].length)};}
+  const sigPack=(meta,text)=>{const o={};for(const k in meta)if(meta[k])o[k]=meta[k];return Object.keys(o).length?`⁣⁣${JSON.stringify(o)}⁣⁣\n${text}`:text;};
+  const created=a=>a.createdAt||new Date(new Date(a.expiresAt)-864e5).toISOString();
+  const agoTxt=d=>{const m=Math.max(1,Math.round((Date.now()-new Date(d))/60000));return m<60?`${m}m ago`:m<1440?`${Math.round(m/60)}h ago`:`${Math.round(m/1440)}d ago`;};
+  const seenSet=()=>{try{return new Set(JSON.parse(localStorage.getItem('lolan.sigSeen')||'[]'));}catch{return new Set();}};
+  const markSeen=id=>{try{const x=seenSet();x.add(id);localStorage.setItem('lolan.sigSeen',JSON.stringify([...x].slice(-400)));}catch{}};
+  const blobCache=new Map();
+  async function blobUrl(id){if(blobCache.has(id))return blobCache.get(id);const b=await api(`/uploads/${id}`,{blob:true});const u=URL.createObjectURL(b);blobCache.set(id,u);return u;}
+  async function dm(userId,text,extra){const {chat}=await api('/chats/direct',{method:'POST',body:{userId}});await api(`/chats/${chat.id}/messages`,{method:'POST',body:{text:text||'',clientMessageId:crypto.randomUUID(),...(extra||{})}});}
+  const skRows=n=>Array.from({length:n},()=>'<div class="sk-row"><span class="sk c"></span><span class="l"><span class="sk"></span><span class="sk"></span></span></div>').join('');
+  async function signals(){
+    const root=$('#section-view');
+    root.innerHTML=`<div class="sig-home"><header class="tab-head"><div><h1>Signals</h1><p>Small moments · 24h</p></div><button id="new-signal" class="pill-btn">${icon('plus')} Signal</button></header><div id="my-slot"><div class="sk-row"><span class="sk c"></span><span class="l"><span class="sk"></span><span class="sk"></span></span></div></div><div class="sec-label" style="text-transform:none;letter-spacing:0;font-size:15px">Recent Signals</div><div id="sig-list" class="sig-list">${skRows(5)}</div></div>`;
+    $('#new-signal').onclick=()=>sharePage(()=>signals());
+    const data=await api('/signals');if(!$('#sig-list'))return;ctx.storeUsers(data.users);
+    const byOwner=new Map();for(const sig of data.signals){if(!byOwner.has(sig.ownerId))byOwner.set(sig.ownerId,[]);byOwner.get(sig.ownerId).push(sig);}
+    const mk=(ownerId,list)=>{list.sort((a,b)=>new Date(created(a))-new Date(created(b)));return {ownerId,list,mine:ownerId===s.self.id,user:s.users.get(ownerId)||{id:ownerId,name:'LOLAN user',username:'user'},last:created(list.at(-1))};};
+    const all=[...byOwner].map(([o,l])=>mk(o,l));
+    const mine=all.find(g=>g.mine);const others=all.filter(g=>!g.mine).sort((a,b)=>new Date(b.last)-new Date(a.last));
+    const groupsArr=mine?[mine,...others]:others;const seen=seenSet();
+    $('#my-slot').innerHTML=`<button class="my-signal" id="my-signal"><span class="av-wrap">${ctx.avatar(s.self)}<i class="badge-plus">${icon('plus')}</i></span><span class="t"><strong>My Signal</strong><small>${mine?`${agoTxt(mine.last)} · ${mine.list.length} ${mine.list.length===1?'Signal':'Signals'}`:'Tap to add a Signal'}</small></span>${icon('chev')}</button>`;
+    $('#my-signal').onclick=()=>mine?viewer(groupsArr,0,()=>signals()):sharePage(()=>signals());
+    $('#sig-list').innerHTML=others.length?others.map(g=>{const unseen=g.list.some(a=>!seen.has(a.id));const parsed=g.list.map(a=>sigParse(a.text).meta);const hasRoom=parsed.some(m=>m.mv),hasVoice=g.list.some(a=>a.attachment?.kind==='audio');
+      return `<button class="sig-row" data-owner="${esc(g.ownerId)}"><span class="ringed${unseen?' unseen':''}">${ctx.avatar(g.user)}</span><span class="rb"><span class="rt"><strong>${esc(g.user.name||'LOLAN user')}</strong><small>${agoTxt(g.last)} · ${g.list.length} ${g.list.length===1?'Signal':'Signals'}</small></span>${hasRoom?`<span class="st-pill">Watch Room</span>`:hasVoice?`<span class="st-pill">${icon('mic')}Voice</span>`:unseen?'<span class="u-dot"><i></i></span>':''}</span></button>`;}).join(''):'<div class="empty-state"><strong>No Signals yet</strong>Signals from your saved contacts show up here for 24 hours.</div>';
+    ctx.paintAvatars();
+    $('#sig-list').querySelectorAll('[data-owner]').forEach(b=>b.onclick=()=>viewer(groupsArr,groupsArr.findIndex(g=>g.ownerId===b.dataset.owner),()=>signals()));
+  }
+  function viewer(groups,start,refresh){
+    let gi=Math.max(0,start),pi=0,raf=0,token=0,paused=false,dur=6000,elapsed=0,last=0,stopped=false,vrec=null;
+    const startIdx=groups[gi].list.findIndex(a=>!seenSet().has(a.id));pi=groups[gi].mine||startIdx<0?0:startIdx;
+    const el=Pages.open({id:'sig-view',bare:true,html:'<div class="sv"></div>',onClose:()=>{stopped=true;cancelAnimationFrame(raf);vrec?.stop?.();if(refresh)setTimeout(()=>{if($('#sig-list'))refresh();},50);}});
+    const root=el.querySelector('.sv');
+    const closeNow=()=>Pages.dismiss('sig-view');
+    const pauseMedia=on=>root.querySelectorAll('video,audio').forEach(m=>{try{on?m.pause():m.play().catch(()=>{});}catch{}});
+    function next(){const g=groups[gi];if(pi<g.list.length-1){pi++;render(1);}else if(gi<groups.length-1){gi++;pi=0;render(1);}else closeNow();}
+    function prev(){if(pi>0){pi--;render(-1);}else if(gi>0){gi--;pi=0;render(-1);}else{elapsed=0;}}
+    function render(dir){
+      cancelAnimationFrame(raf);root.querySelectorAll('video,audio').forEach(m=>{try{m.pause();}catch{}});const my=++token;const g=groups[gi],a=g.list[pi];const {meta,text}=sigParse(a.text);markSeen(a.id);
+      const mood=MOODS.find(m=>m[0]===meta.mood),att=a.attachment,kind=att?.kind;
+      root.className='sv'+(dir>0?' slide-l':dir<0?' slide-r':'');
+      root.innerHTML=`<div class="sv-bg" style="background:${att?'#09090B':bgOf(a,meta)}"></div><div class="sv-top"><div class="sv-bars">${g.list.map((_,i)=>`<i class="${i<pi?'done':''}"><b></b></i>`).join('')}</div><div class="sv-head">${ctx.avatar(g.user)}<div class="sv-id"><strong>${esc(g.mine?'My Signal':g.user.name||'LOLAN user')}</strong><span class="sv-sub"><span>${agoTxt(created(a))}</span>${mood?`<span class="mood-tag">${mood[1]} ${esc(mood[2])}</span>`:''}</span></div>${g.mine?`<button class="fr-btn del" id="sv-del" aria-label="Delete Signal">${icon('trash')}</button>`:''}<button class="fr-btn" id="sv-x" aria-label="Close">${icon('close')}</button></div></div><div class="sv-stage" id="sv-stage"></div><div class="sv-tap"><i></i><i></i></div><div class="sv-bottom">${g.mine?`<div class="sv-views">${icon('eye')}<span>${a.viewCount!=null?`Views · ${a.viewCount}`:`${hoursLeft(a)}h left`}</span></div>`:`<div class="sv-reacts" id="sv-reacts">${['🔥','😂','❤️'].map(e=>`<button data-e="${e}">${e}</button>`).join('')}<button id="sv-more" aria-label="More reactions">${icon('plus')}</button></div><form class="sv-reply" id="sv-reply"><input id="sv-in" placeholder="Reply to ${esc((g.user.name||'').split(' ')[0]||'them')}…" maxlength="500" autocomplete="off"><button type="button" id="sv-mic" aria-label="Voice reply">${icon('mic')}</button></form>`}</div>`;
+      ctx.paintAvatars();const stage=$('#sv-stage');
+      const words=()=>`<p class="sv-words${text.length>140?' sm':''}">${linkify(text)}</p>`;
+      dur=6000;elapsed=0;
+      if(att&&kind==='image'){stage.innerHTML=`<div class="sv-media"><span class="skel" style="position:relative;display:block;width:70vw;height:50dvh;border-radius:18px"></span></div>${text?words():''}`;blobUrl(att.id).then(u=>{if(my!==token)return;const m=stage.querySelector('.sv-media');m.innerHTML=`<img alt="" src="${u}">`;}).catch(()=>{});}
+      else if(att&&kind==='video'){stage.innerHTML=`<div class="sv-media"><span class="skel" style="position:relative;display:block;width:70vw;height:50dvh;border-radius:18px"></span></div>${text?words():''}`;dur=1e9;blobUrl(att.id).then(u=>{if(my!==token)return;const m=stage.querySelector('.sv-media');m.innerHTML=`<video src="${u}" playsinline autoplay></video>`;const v=m.firstChild;v.onloadedmetadata=()=>{dur=Math.min(30000,(v.duration||6)*1000);};v.onended=()=>{elapsed=dur;};if(paused)v.pause();}).catch(()=>{dur=6000;});}
+      else if(att&&kind==='audio'){stage.innerHTML=`<div class="sv-voice"><span class="fr-btn" style="background:var(--ac)">${icon('mic')}</span><span style="font-size:17px">Voice Signal</span></div>${text?words():''}`;dur=1e9;blobUrl(att.id).then(u=>{if(my!==token)return;const au=new Audio(u);au.autoplay=true;au.id='sv-audio';root.append(au);au.onloadedmetadata=()=>{dur=Math.min(60000,(au.duration||6)*1000);};au.onended=()=>{elapsed=dur;};if(paused)au.pause();}).catch(()=>{dur=6000;});}
+      else stage.innerHTML=words();
+      if(meta.mv){stage.insertAdjacentHTML('beforeend',`<div class="room-embed"><span class="noimg" style="display:${meta.mv.p?'none':'block'}"></span>${meta.mv.p?`<img alt="" src="https://image.tmdb.org/t/p/w185${esc(meta.mv.p)}">`:''}<div class="re"><strong>${esc(meta.mv.t||'Watch Room')}</strong><span class="live-chip" id="sv-live"><i></i>LIVE</span><button class="join-btn" id="sv-join">${icon('movies')}Join Watch Room</button></div></div>`);
+        api(`/rooms/${encodeURIComponent(meta.mv.k)}`).then(r=>{if(my!==token)return;const n=r.room.memberIds.length;$('#sv-live').innerHTML=`<i></i>LIVE · ${n===1?'1 person watching':n+' watching'}`;}).catch(()=>{if(my===token&&$('#sv-live'))$('#sv-live').innerHTML='Room may have ended';});
+        $('#sv-join').onclick=()=>{Pages.close('sig-view');location.hash=`/lolan-cinema/${meta.mv.k}`;};}
+      $('#sv-x').onclick=closeNow;
+      if($('#sv-del'))$('#sv-del').onclick=()=>{paused=true;pauseMedia(true);const d=sheet(`<h3 class="sheet-title">Delete this Signal?</h3><p class="sheet-text">It disappears for everyone right away.</p><div class="sheet-actions"><button class="btn-ghost" data-close>Cancel</button><button class="btn-danger" id="sv-del-ok">Delete</button></div>`);d.onclose=()=>{if(!d.__ok){paused=false;pauseMedia(false);}};$('#sv-del-ok').onclick=safe(async()=>{d.__ok=true;d.close();await api(`/signals/${a.id}`,{method:'DELETE'});g.list.splice(pi,1);paused=false;if(!g.list.length){groups.splice(gi,1);if(!groups.length){closeNow();return;}gi=Math.min(gi,groups.length-1);pi=0;}else pi=Math.min(pi,g.list.length-1);render(0);toast('Signal deleted.');});};
+      // tap zones + press-and-hold
+      let hold=0,held=false,sx=0;const zone=root.querySelector('.sv-tap');
+      zone.onpointerdown=e=>{held=false;sx=e.clientX;hold=setTimeout(()=>{held=true;paused=true;pauseMedia(true);},220);};
+      const rel=e=>{clearTimeout(hold);if(held){paused=false;pauseMedia(false);held=false;return;}const w=root.clientWidth;(sx<w*.38)?prev():next();};
+      zone.onpointerup=rel;zone.onpointercancel=()=>{clearTimeout(hold);if(held){paused=false;pauseMedia(false);held=false;}};
+      if(!g.mine){
+        const input=$('#sv-in');input.onfocus=()=>{paused=true;pauseMedia(true);};input.onblur=()=>{paused=false;pauseMedia(false);};
+        const sendReply=safe(async t=>{await dm(g.ownerId,t);toast('Sent.');});
+        $('#sv-reply').onsubmit=e=>{e.preventDefault();const v=input.value.trim();if(!v)return;input.value='';sendReply(`↩ Signal: “${(text||(att?'Media':'Watch Room')).slice(0,60)}”\n${v}`);};
+        root.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>sendReply(`${b.dataset.e} reacted to your Signal: “${(text||'Signal').slice(0,50)}”`));
+        $('#sv-more').onclick=()=>{const r=$('#sv-reacts');r.innerHTML=['🥳','🙌','😮','🎉','👏','🍿'].map(e=>`<button data-e="${e}">${e}</button>`).join('');r.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>sendReply(`${b.dataset.e} reacted to your Signal: “${(text||'Signal').slice(0,50)}”`));};
+        $('#sv-mic').onclick=safe(async()=>{const b=$('#sv-mic');if(vrec){vrec.stop();return;}const stream=await navigator.mediaDevices.getUserMedia({audio:true});const chunks=[];const type=['audio/webm;codecs=opus','audio/mp4'].find(t=>MediaRecorder.isTypeSupported(t));vrec=new MediaRecorder(stream,type?{mimeType:type}:{});paused=true;pauseMedia(true);b.style.color='#EF4444';toast('Recording… tap the mic again to send.');vrec.ondataavailable=e=>chunks.push(e.data);const cur=vrec;vrec.onstop=safe(async()=>{stream.getTracks().forEach(t=>t.stop());vrec=null;paused=false;pauseMedia(false);b.style.color='';const f=new File(chunks,type?.includes('mp4')?'voice-reply.m4a':'voice-reply.webm',{type:cur.mimeType});const up=await upload(f);await dm(g.ownerId,'',{attachmentId:up.id});toast('Voice reply sent.');});vrec.start(1000);});
+      }
+      // progress
+      const bars=[...root.querySelectorAll('.sv-bars i b')];last=performance.now();
+      const tick=now=>{if(my!==token||stopped)return;if(!paused)elapsed+=now-last;last=now;const f=Math.min(1,elapsed/dur);if(bars[pi])bars[pi].style.transform=`scaleX(${f})`;if(f>=1){next();return;}raf=requestAnimationFrame(tick);};
+      raf=requestAnimationFrame(tick);
+    }
+    render(0);
+  }
+  async function pickMovie(){
+    return new Promise(res=>{
+      let picked=false;const d=sheet(`<h3 class="sheet-title">Attach a movie</h3><div class="sheet-search">${icon('search')}<input id="mp-q" placeholder="Search movies & series" aria-label="Search movies"></div><div id="mp-res"><div class="sk-row"><span class="sk c"></span><span class="l"><span class="sk"></span><span class="sk"></span></span></div></div>`);
+      d.onclose=()=>{if(!picked)res(null);};
+      const draw=list=>{const box=$('#mp-res');if(!box)return;box.innerHTML=list.slice(0,10).map((m,i)=>`<button class="mv-res" data-i="${i}">${m.poster_path?`<img alt="" src="https://image.tmdb.org/t/p/w92${esc(m.poster_path)}">`:'<span class="noimg"></span>'}<span><strong>${esc(m.title||m.name)}</strong><small>${esc((m.release_date||m.first_air_date||'').slice(0,4))} · ${m.media_type==='tv'?'Series':'Movie'}</small></span></button>`).join('')||'<p class="sheet-note">No titles found.</p>';
+        box.querySelectorAll('[data-i]').forEach(b=>b.onclick=safe(async()=>{const m=list[Number(b.dataset.i)];b.disabled=true;const type=m.media_type==='tv'?'tv':'movie';const r=await api('/rooms',{method:'POST',body:{movie:{id:m.id,type,title:m.title||m.name,season:1,episode:1}}});picked=true;d.close();res({t:m.title||m.name,p:m.poster_path||'',k:r.room.token});}));};
+      const load=safe(async q=>{const r=q?await tmdb(`/search/multi?query=${encodeURIComponent(q)}&include_adult=false`):await tmdb('/trending/all/week');draw(r.results.filter(m=>['tv','movie'].includes(m.media_type)));});
+      let tm;$('#mp-q').oninput=e=>{clearTimeout(tm);tm=setTimeout(()=>load(e.target.value.trim()),350);};load('');
+    });
+  }
+  function sharePage(done){
+    let mood='',bg='g1',file=null,voice=null,mv=null,rec=null,recTimer=0,previewUrl='';
+    const el=Pages.open({id:'share-signal',title:'Share a Signal',html:`<div class="sh-body"><div class="sh-preview" id="sh-prev"><span id="sh-pt" style="opacity:.6">Your words appear here</span></div><div class="sh-field"><textarea id="sh-text" maxlength="1800" placeholder="What’s on your mind?" aria-label="Signal text"></textarea></div><div><div class="sec-label" style="padding:0 0 8px">Mood</div><div class="chips" id="sh-moods">${MOODS.map(m=>`<button type="button" class="chip" data-m="${m[0]}" aria-pressed="false">${m[1]} ${esc(m[2])}</button>`).join('')}</div></div><div><div class="sec-label" style="padding:0 0 8px">Background · words-only Signals</div><div class="swatches" id="sh-bgs">${BGS.map(b=>`<button type="button" class="sw" data-b="${b[0]}" style="background:${b[1]}" aria-label="Background ${b[0]}" aria-pressed="${b[0]==='g1'}"></button>`).join('')}</div></div><div><div class="sec-label" style="padding:0 0 8px">Photo, video or audio</div><button type="button" class="dz" id="sh-dz">${icon('image')}<strong>Tap to upload</strong><small>Photo, video or audio · up to 10 MB</small></button></div><button type="button" class="row-btn" id="sh-rec">${icon('mic')}<span>Record Voice Signal</span><small></small></button><button type="button" class="row-btn" id="sh-mv">${icon('movies')}<span>Attach Movie / Watch Room</span><small></small></button></div><div class="sh-foot"><button class="btn-primary" id="sh-pub">Publish Signal</button></div>`,onClose:()=>{clearInterval(recTimer);try{rec?.stop();}catch{}if(previewUrl)URL.revokeObjectURL(previewUrl);}});
+    const prev=()=>{const t=$('#sh-text').value;const box=el.querySelector('#sh-prev');box.style.background=file||voice?'#141417':(BGS.find(b=>b[0]===bg)||BGS[0])[1];const span=el.querySelector('#sh-pt');
+      if(file&&file.type.startsWith('image/')){if(previewUrl)URL.revokeObjectURL(previewUrl);previewUrl=URL.createObjectURL(file);box.style.background=`#000 center/cover no-repeat url(${previewUrl})`;span.textContent=t;span.style.opacity=1;return;}
+      span.style.opacity=t?1:.6;span.textContent=t||(file?file.name:voice?'Voice Signal ready':'Your words appear here');};
+    const q=sel=>el.querySelector(sel);
+    q('#sh-text').oninput=prev;
+    q('#sh-moods').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;mood=mood===b.dataset.m?'':b.dataset.m;q('#sh-moods').querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',String(c.dataset.m===mood)));};
+    q('#sh-bgs').onclick=e=>{const b=e.target.closest('[data-b]');if(!b)return;bg=b.dataset.b;q('#sh-bgs').querySelectorAll('.sw').forEach(c=>c.setAttribute('aria-pressed',String(c.dataset.b===bg)));prev();};
+    q('#sh-dz').onclick=safe(async()=>{const f=await pick('image/jpeg,image/png,image/webp,image/gif,video/*,audio/*');if(!f)return;if(f.size>10*1024*1024)throw new Error('Choose a file up to 10 MB.');file=f;voice=null;q('#sh-rec small').textContent='';const dz=q('#sh-dz');dz.classList.add('has');dz.innerHTML=`${icon('check')}<strong>${esc(f.name)}</strong><small>${(f.size/1048576).toFixed(1)} MB · tap to replace</small>`;prev();});
+    q('#sh-rec').onclick=safe(async()=>{const btn=q('#sh-rec');if(rec){rec.stop();return;}if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder)throw new Error('Voice recording is unavailable in this browser.');const stream=await navigator.mediaDevices.getUserMedia({audio:true});const chunks=[];const type=['audio/webm;codecs=opus','audio/mp4'].find(t=>MediaRecorder.isTypeSupported(t));const r=rec=new MediaRecorder(stream,type?{mimeType:type}:{});const t0=Date.now();btn.classList.add('rec');btn.querySelector('span').textContent='Stop recording';recTimer=setInterval(()=>{const sec=Math.floor((Date.now()-t0)/1000);btn.querySelector('small').textContent=`${Math.floor(sec/60)}:${String(sec%60).padStart(2,'0')}`;if(sec>=60)r.stop();},400);r.ondataavailable=e=>chunks.push(e.data);r.onstop=()=>{clearInterval(recTimer);stream.getTracks().forEach(t=>t.stop());rec=null;btn.classList.remove('rec');btn.querySelector('span').textContent='Record Voice Signal';voice=new File(chunks,type?.includes('mp4')?'voice-signal.m4a':'voice-signal.webm',{type:r.mimeType});file=null;const dz=q('#sh-dz');dz.classList.remove('has');dz.innerHTML=`${icon('image')}<strong>Tap to upload</strong><small>Photo, video or audio · up to 10 MB</small>`;btn.querySelector('small').textContent='Ready ✓';prev();};r.start(1000);});
+    q('#sh-mv').onclick=safe(async()=>{const m=await pickMovie();if(!m)return;mv=m;q('#sh-mv small').textContent=m.t;});
+    q('#sh-pub').onclick=safe(async()=>{const b=q('#sh-pub');const txt=q('#sh-text').value.trim();const f=file||voice;if(!f&&!txt&&!mv)throw new Error('Add words, media, a voice note or a movie first.');b.disabled=true;b.textContent='Publishing…';try{const a=f?await upload(f):null;await api('/signals',{method:'POST',body:{text:sigPack({mood,bg:f?'':bg,mv},txt),attachmentId:a?.id}});toast('Signal shared for 24 hours.');Pages.dismiss('share-signal');done&&setTimeout(done,350);}finally{b.disabled=false;b.textContent='Publish Signal';}});
+    prev();
+  }
+  async function groups(){
+    const {users}=await api('/contacts');const sel=new Set();
+    const el=Pages.open({id:'group-new',title:'New group',html:`<form id="group-create" class="gp"><div class="gp-field"><label for="gp-name">Group name</label><input id="gp-name" name="name" required maxlength="80" placeholder="Weekend movie crew" autocomplete="off"></div><div class="gp-field"><label for="gp-desc">Description</label><textarea id="gp-desc" name="description" maxlength="300" placeholder="What is this group about?"></textarea></div><h3 class="gp-h">Add members <span id="gp-n">0 selected</span></h3><div class="gp-list">${users.length?users.map(u=>`<button type="button" class="gp-row" data-id="${esc(u.id)}" aria-pressed="false"><span class="gp-av">${ctx.avatar(u)}</span><span class="gp-t"><b>${esc(u.name)}</b><small>@${esc(u.username)}</small></span><i class="gp-ck">${icon('check')}</i></button>`).join(''):'<p class="gp-empty">Save contacts to create a group.</p>'}</div><button class="gp-go" type="submit">Create group</button></form>`});
+    ctx.paintAvatars?.();
+    el.querySelectorAll('.gp-row').forEach(b=>b.onclick=()=>{const id=b.dataset.id;const on=!sel.has(id);on?sel.add(id):sel.delete(id);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);el.querySelector('#gp-n').textContent=`${sel.size} selected`;});
+    el.querySelector('#group-create').onsubmit=safe(async e=>{e.preventDefault();const f=e.currentTarget;const btn=f.querySelector('.gp-go');btn.disabled=true;try{const data=new FormData(f);const r=await api('/groups',{method:'POST',body:{name:data.get('name'),description:data.get('description'),memberIds:[...sel]}});Pages.close('group-new');await ctx.syncChats();location.hash=`/chats/${r.id}`;}finally{btn.disabled=false;}});
+  }
+  async function groupInfo(chatId){
+    const data=await api(`/groups/${chatId}`);const g=data.group;const admin=g.adminIds.includes(s.self.id);
+    const row=u=>{const isA=g.adminIds.includes(u.id);return `<div class="gp-row static"><span class="gp-av">${ctx.avatar(u)}</span><span class="gp-t"><b>${esc(u.name)}${u.id===s.self.id?' (You)':''}</b><small>@${esc(u.username||'')}</small></span>${isA?'<em class="gp-admin">Admin</em>':''}${admin&&u.id!==s.self.id?`<button type="button" class="gp-mini" data-member="${esc(u.id)}" data-action="${isA?'demote':'promote'}">${isA?'Remove admin':'Make admin'}</button><button type="button" class="gp-mini red" data-member="${esc(u.id)}" data-action="remove">Remove</button>`:''}</div>`;};
+    const el=Pages.open({id:'group-info',title:'Group info',html:`<div class="gp"><div class="gp-hero"><span class="gp-big">${icon('users')}</span><h2>${esc(g.name)}</h2>${g.description?`<p>${esc(g.description)}</p>`:''}<small>${data.users.length} ${data.users.length===1?'member':'members'}</small></div><h3 class="gp-h">Members</h3><div class="gp-list">${data.users.map(row).join('')}</div>${admin?`<button id="add-member" class="gp-add" type="button">${icon('userplus')}<span>Add contact</span></button>`:''}<button id="leave-group" class="gp-leave" type="button">${icon('logout')}<span>Leave group</span></button></div>`});
+    ctx.paintAvatars?.();
+    const change=async(uid,action)=>{await api(`/groups/${chatId}/members`,{method:'POST',body:{userId:uid,action}});await ctx.syncChats();if(uid===s.self.id&&action==='remove'){Pages.close('group-info');location.hash='/chats';}else await groupInfo(chatId);};
+    el.querySelectorAll('[data-member]').forEach(b=>b.onclick=safe(()=>change(b.dataset.member,b.dataset.action)));
+    el.querySelector('#leave-group').onclick=()=>confirmSheet('Leave this group?','You will stop receiving messages from it.',safe(()=>change(s.self.id,'remove')),'Leave');
+    const add=el.querySelector('#add-member');
+    if(add)add.onclick=safe(async()=>{const {users}=await api('/contacts');const rest=users.filter(u=>!g.memberIds.includes(u.id));const d=sheet(`<h3 class="sheet-title">Add contact</h3><div class="gp-list">${rest.map(u=>`<button type="button" class="gp-row" data-add="${esc(u.id)}"><span class="gp-av">${ctx.avatar(u)}</span><span class="gp-t"><b>${esc(u.name)}</b><small>@${esc(u.username)}</small></span></button>`).join('')||'<p class="gp-empty">No more saved contacts.</p>'}</div>`);ctx.paintAvatars?.();d.querySelectorAll('[data-add]').forEach(b=>b.onclick=safe(async()=>{d.close();await change(b.dataset.add,'add');}));});
+  }
+  // ================= Calls page (list, quick call, edit/delete mode) =================
+  const hidKey=()=>`lolan.hiddenCalls.${s.self.id}`;
+  const callDate=d=>{const dt=new Date(d),now=new Date(),t0=x=>new Date(x.getFullYear(),x.getMonth(),x.getDate()).getTime();const days=Math.round((t0(now)-t0(dt))/864e5);const tm=dt.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});return days===0?`Today, ${tm}`:days===1?`Yesterday, ${tm}`:days<7?`${dt.toLocaleDateString([],{weekday:'long'})}, ${tm}`:`${dt.toLocaleDateString([],{month:'short',day:'numeric'})}, ${tm}`;};
+  async function quickCall(userId,mode){const r=await api('/chats/direct',{method:'POST',body:{userId}});await startCall(r.chat.id,mode);}
+  async function callView(){
+    const root=$('#section-view');
+    root.innerHTML=`<div class="calls-home"><header class="tab-head calls-head"><h1>Calls</h1><span class="ch-r"><button id="calls-edit" class="link-btn">Edit</button><button id="calls-new" class="mv-ic" style="color:#818CF8" aria-label="New call">${icon('phoneplus')}</button></span></header><div class="seg" role="tablist"><button role="tab" data-f="all" aria-selected="true">All</button><button role="tab" data-f="missed" aria-selected="false">Missed<em id="missed-n" hidden></em></button></div><div class="sec-label">Quick call</div><div id="quick" class="quick">${'<span class="qc"><i class="sk"></i><b class="sk"></b></span>'.repeat(5)}</div><div class="sec-label">Recent calls</div><div id="call-history" class="call-list">${skRows(5)}</div><div id="sel-bar" class="sel-bar" hidden><i></i><strong id="sel-n">0 selected</strong><button id="sel-del" class="sb-del">${icon('trash')}Delete</button><button id="sel-clear" class="sb-clear">${icon('trash')}Clear All</button></div></div>`;
+    $('#calls-new').onclick=ctx.showContacts;
+    let calls=[],filter='all',edit=false;const sel=new Set();
+    const hidden=()=>{try{return new Set(JSON.parse(localStorage.getItem(hidKey())||'[]'));}catch{return new Set();}};
+    const hide=ids=>{try{const h=hidden();ids.forEach(i=>h.add(i));localStorage.setItem(hidKey(),JSON.stringify([...h].slice(-500)));}catch{}};
+    const cid=c=>c._id||c.id;
+    const info=c=>{const uid=c.memberIds.find(i=>i!==s.self.id)||c.memberIds[0];const incoming=c.callerId&&c.callerId!==s.self.id;const answered=c.status==='accepted'||c.status==='ended'||c.acceptedAt||c.answeredAt;const missed=incoming&&!answered&&c.status!=='ringing';return {uid,incoming,missed,user:s.users.get(uid)||{id:uid,name:'LOLAN contact',username:'user'}};};
+    function draw(){
+      const h=hidden();const list=calls.filter(c=>!h.has(cid(c)));const shown=filter==='missed'?list.filter(c=>info(c).missed):list;
+      const mc=list.filter(c=>info(c).missed).length;const mn=$('#missed-n');if(mn){mn.hidden=!mc;mn.textContent=mc;}
+      $('#call-history').classList.toggle('editing',edit);
+      $('#call-history').innerHTML=shown.map(c=>{const i=info(c);const id=cid(c);const dir=i.missed?`<span class="cd miss">${icon('arrowin')}Missed</span>`:i.incoming?`<span class="cd in">${icon('arrowin')}Incoming</span>`:`<span class="cd out">${icon('arrowout')}Outgoing</span>`;
+        return `<div class="crow-wrap" data-id="${esc(id)}"><button class="crow-del" data-del="${esc(id)}" aria-label="Delete call">${icon('trash')}Delete</button><div class="crow${sel.has(id)?' sel':''}"><span class="cbox${sel.has(id)?' on':''}" aria-hidden="true">${icon('check')}</span><span class="av-wrap">${ctx.avatar(i.user)}${s.online.has(i.uid)?'<i class="on-dot"></i>':''}</span><span class="cinfo"><strong>${esc(i.user.name||'LOLAN contact')}</strong><small>${dir}<span>&nbsp;·&nbsp;${esc(callDate(c.createdAt))}</span></small></span><button class="cb" data-recall="${esc(c.chatId)}" data-mode="audio" aria-label="Audio call">${icon('calls')}</button><button class="cb" data-recall="${esc(c.chatId)}" data-mode="video" aria-label="Video call">${icon('video')}</button></div></div>`;}).join('')||`<div class="empty-state"><strong>${filter==='missed'?'No missed calls':'No calls yet'}</strong>${filter==='missed'?'You’re all caught up.':'Start one from Quick call, or open a chat.'}</div>`;
+      ctx.paintAvatars();bind();updateBar();
+    }
+    function updateBar(){$('#sel-bar').hidden=!edit;$('#sel-n').textContent=`${sel.size} selected`;$('#sel-del').disabled=!sel.size;$('#calls-edit').textContent=edit?'Done':'Edit';}
+    async function remove(ids){hide(ids);ids.forEach(id=>api(`/calls/${id}`,{method:'DELETE'}).catch(()=>{}));ids.forEach(id=>sel.delete(id));draw();toast(ids.length===1?'Call deleted.':`${ids.length} calls deleted.`);}
+    function bind(){
+      const box=$('#call-history');
+      box.querySelectorAll('[data-recall]').forEach(b=>b.onclick=e=>{e.stopPropagation();if(edit)return;safe(()=>startCall(b.dataset.recall,b.dataset.mode))();});
+      box.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>remove([b.dataset.del]));
+      box.querySelectorAll('.crow-wrap').forEach(w=>{const row=w.querySelector('.crow');const id=w.dataset.id;let sx=0,sy=0,dx=0,mode='',open=false;
+        row.onclick=()=>{if(open){row.style.transform='';open=false;return;}if(!edit)return;sel.has(id)?sel.delete(id):sel.add(id);row.classList.toggle('sel',sel.has(id));row.querySelector('.cbox').classList.toggle('on',sel.has(id));updateBar();};
+        row.addEventListener('touchstart',e=>{const t=e.touches[0];sx=t.clientX;sy=t.clientY;dx=0;mode='';row.style.transition='none';},{passive:true});
+        row.addEventListener('touchmove',e=>{if(edit)return;const t=e.touches[0],mx=t.clientX-sx,my=t.clientY-sy;if(!mode&&(Math.abs(mx)>8||Math.abs(my)>8))mode=Math.abs(mx)>Math.abs(my)?'x':'y';if(mode==='x'){dx=Math.max(-96,Math.min(0,(open?-96:0)+mx));row.style.transform=`translateX(${dx}px)`;}},{passive:true});
+        row.addEventListener('touchend',()=>{row.style.transition='transform .2s';if(mode==='x'){open=dx<-48;row.style.transform=open?'translateX(-96px)':'';}});
+      });
+    }
+    $('.seg').onclick=e=>{const b=e.target.closest('[data-f]');if(!b)return;filter=b.dataset.f;root.querySelectorAll('.seg [data-f]').forEach(x=>x.setAttribute('aria-selected',String(x===b)));draw();};
+    $('#calls-edit').onclick=()=>{edit=!edit;sel.clear();draw();};
+    $('#sel-del').onclick=()=>{const ids=[...sel];if(!ids.length)return;confirmSheet(`Delete ${ids.length} ${ids.length===1?'call':'calls'}?`,'This removes them from your call history.',()=>{remove(ids);},'Delete');};
+    $('#sel-clear').onclick=()=>{confirmSheet('Clear all calls?','Your entire call history will be removed.',()=>{remove(calls.map(cid).filter(id=>!hidden().has(id)));edit=false;draw();},'Clear All');};
+    const [data,contacts]=await Promise.all([api('/calls'),api('/contacts').catch(()=>({users:[]}))]);if(!$('#call-history'))return;
+    ctx.storeUsers(contacts.users);calls=data.calls;draw();
+    $('#quick').innerHTML=contacts.users.slice(0,10).map(u=>`<button class="qc" data-q="${esc(u.id)}"><span class="av-wrap">${ctx.avatar(u)}${s.online.has(u.id)?'<i class="on-dot"></i>':''}</span><b>${esc((u.name||u.username).split(' ')[0])}</b></button>`).join('')||'<p class="quick-empty">Save contacts to call them in one tap.</p>';ctx.paintAvatars();
+    $('#quick').querySelectorAll('[data-q]').forEach(b=>b.onclick=safe(()=>quickCall(b.dataset.q,'audio')));
+  }
+  let tick=null,t0=0,facing='user',hideT=null;
+  const other=()=>{const id=(activeCall?.memberIds||[]).find(i=>i!==s.self.id)||activeCall?.callerId;return s.users.get(id)||{id:'',name:'LOLAN contact'};};
+  const mmss=ms=>{const t=Math.floor(ms/1000);return String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0');};
+  function callStatus(incoming){
+    if(!activeCall)return;const live=activeCall.status==='accepted';if(live&&!t0)t0=Date.now();
+    const txt=live?mmss(Date.now()-t0):(incoming?'Incoming '+activeCall.mode+' call':(activeCall.status==='ringing'?'Ringing…':'Calling…'));
+    const el=$('#call-timer');if(el)el.innerHTML=live?`${txt} · <b class="hd">HD</b> ${activeCall.mode==='video'?'Video':'Voice'}`:txt;
+    const m=$('#mini-timer');if(m)m.textContent=live?txt:'Calling…';
+    const d=$('#live-call-dialog');if(d)d.classList.toggle('is-live',live);
+  }
+  function showMini(){
+    const d=$('#live-call-dialog');d?.close();let m=$('#call-mini');if(!m){m=document.createElement('div');m.id='call-mini';document.body.append(m);}
+    m.innerHTML=`<button class="mini-main" id="mini-open"><i></i><span class="mn">${esc(other().name)}</span><span id="mini-timer" class="mt"></span></button><button id="mini-mute" class="mini-b" aria-label="Mute">${icon('mic')}</button><button id="mini-end" class="mini-b end" aria-label="End call">${icon('calls')}</button>`;
+    $('#mini-open').onclick=()=>{m.remove();d?.showModal();};
+    $('#mini-mute').onclick=()=>{local?.getAudioTracks().forEach(t=>t.enabled=!t.enabled);m.classList.toggle('muted');};
+    $('#mini-end').onclick=safe(()=>endCall(activeCall?.status==='ringing'&&activeCall.callerId!==s.self.id?'decline':'end'));callStatus();
+  }
+  function wake(d){d.classList.remove('dim');clearTimeout(hideT);if(activeCall?.mode==='video')hideT=setTimeout(()=>d.classList.add('dim'),4000);}
+  function floatEmoji(e){const f=document.createElement('span');f.className='call-float';f.textContent=e;f.style.left=(20+Math.random()*60)+'%';$('#live-call-dialog').append(f);setTimeout(()=>f.remove(),2600);}
+  function dragPip(el,d){
+    let sx,sy,ox,oy,mv=false;el.style.touchAction='none';
+    el.onpointerdown=e=>{mv=false;sx=e.clientX;sy=e.clientY;const r=el.getBoundingClientRect();ox=r.left;oy=r.top;el.setPointerCapture(e.pointerId);el.style.transition='none';};
+    el.onpointermove=e=>{if(!el.hasPointerCapture(e.pointerId))return;mv=true;el.style.left=(ox+e.clientX-sx)+'px';el.style.top=(oy+e.clientY-sy)+'px';el.style.right='auto';el.style.bottom='auto';};
+    el.onpointerup=e=>{el.style.transition='.25s';const r=el.getBoundingClientRect(),W=innerWidth,H=innerHeight;const L=r.left+r.width/2<W/2,T=r.top+r.height/2<H/2;el.style.left=L?'14px':(W-r.width-14)+'px';el.style.top=T?'96px':(H-r.height-130)+'px';};
+  }
+  function callDialog(incoming=false){
+    let d=$('#live-call-dialog');if(!d){d=document.createElement('dialog');d.id='live-call-dialog';document.body.append(d);}
+    $('#call-mini')?.remove();t0=0;clearInterval(tick);const vid=activeCall.mode==='video',u=other();
+    d.className=(vid?'vid ':'aud ')+(incoming?'incoming':'');
+    const ctl=(id,ic,lb)=>`<div class="cc"><button id="${id}" class="cbtn" aria-label="${lb}">${icon(ic)}</button>${vid?'':`<span>${lb}</span>`}</div>`;
+    d.innerHTML=`<video id="remote-video" autoplay playsinline></video><div class="call-bg"></div>
+    <div class="call-top"><button id="call-min" class="ctop" aria-label="Minimize">${icon('back')}</button>${vid?`<div class="ctitle">${esc(u.name)} · <span id="call-timer-v"></span></div><button id="flip-call" class="ctop" aria-label="Flip camera">↻</button>`:`<span class="lpill"><i></i>LOLAN AUDIO</span><button id="call-add" class="ctop wide">+ Add</button><button id="call-chat" class="ctop" aria-label="Open chat">${icon('chats')}</button>`}</div>
+    ${vid?'<span class="hdpill">HD</span>':''}
+    <div class="call-center"><div class="rings"><i></i><i></i><i></i><i></i><div class="cav">${ctx.avatar(u)}</div></div><h2>${esc(u.name)}</h2><p id="call-timer" class="csub"></p><p id="rtc-status" class="cstat"></p></div>
+    <video id="local-video" autoplay playsinline muted class="pip"></video>
+    ${vid?'':'<button id="start-room" class="room-pill">▶ Start Watch Room</button>'}
+    ${incoming?`<div class="dock inc"><div class="cc"><button id="end-call" class="cbtn end" aria-label="Decline">${icon('calls')}</button><span>Decline</span></div><div class="cc"><button id="accept-call" class="cbtn ok" aria-label="Accept">${icon('calls')}</button><span>Accept</span></div></div>`:`<div class="dock">${ctl('mute-call','mic','Mute')}${vid?ctl('camera-call','video','Camera'):''}${ctl('speaker-call','speaker','Speaker')}${vid?ctl('fx-call','smile','Effects'):ctl('video-call','video','Video')}<div class="cc"><button id="end-call" class="cbtn end" aria-label="End call">${icon('calls')}</button>${vid?'':'<span>End</span>'}</div></div>`}
+    <div class="fx-strip" hidden>${['❤️','🔥','😂','👏','🎉'].map(e=>`<button data-e="${e}">${e}</button>`).join('')}</div>`;
+    ctx.paintAvatars?.();
+    d.oncancel=e=>{e.preventDefault();safe(()=>endCall(incoming&&activeCall?.status==='ringing'?'decline':'end'))();};
+    $('#end-call').onclick=safe(()=>endCall(incoming&&activeCall?.status==='ringing'?'decline':'end'));
+    $('#call-min').onclick=showMini;
+    if($('#call-add'))$('#call-add').onclick=()=>toast('Group calls aren’t available yet.');
+    if($('#call-chat'))$('#call-chat').onclick=()=>{showMini();location.hash='#/chats';};
+    if($('#start-room'))$('#start-room').onclick=()=>{showMini();location.hash='#/movies';toast('Pick a title and tap Watch Together.');};
+    {const vb=d.querySelector('#video-call');if(vb)vb.onclick=()=>toast('Switching to video mid-call isn’t supported yet. End and start a video call.');}
+    if($('#mute-call'))$('#mute-call').onclick=e=>{local?.getAudioTracks().forEach(t=>t.enabled=!t.enabled);e.currentTarget.classList.toggle('on',!(local?.getAudioTracks()[0]?.enabled??true));};
+    if($('#speaker-call'))$('#speaker-call').onclick=async e=>{const r=$('#remote-video');try{if(r.setSinkId){const dv=(await navigator.mediaDevices.enumerateDevices()).filter(x=>x.kind==='audiooutput');if(dv.length>1){const i=(Number(r.dataset.o||0)+1)%dv.length;await r.setSinkId(dv[i].deviceId);r.dataset.o=i;}}}catch{}e.currentTarget.classList.toggle('on');};
+    if($('#camera-call'))$('#camera-call').onclick=e=>{local?.getVideoTracks().forEach(t=>t.enabled=!t.enabled);e.currentTarget.classList.toggle('on',!(local?.getVideoTracks()[0]?.enabled??true));};
+    if($('#flip-call'))$('#flip-call').onclick=safe(async()=>{facing=facing==='user'?'environment':'user';const ns=await navigator.mediaDevices.getUserMedia({video:{facingMode:facing}});const nt=ns.getVideoTracks()[0];const old=local.getVideoTracks()[0];await pc?.getSenders().find(x=>x.track?.kind==='video')?.replaceTrack(nt);local.removeTrack(old);old.stop();local.addTrack(nt);$('#local-video').srcObject=local;});
+    if($('#fx-call'))$('#fx-call').onclick=()=>{const f=d.querySelector('.fx-strip');f.hidden=!f.hidden;};
+    d.querySelectorAll('.fx-strip button').forEach(b=>b.onclick=()=>{for(let i=0;i<6;i++)setTimeout(()=>floatEmoji(b.dataset.e),i*120);});
+    if(incoming)$('#accept-call').onclick=safe(async()=>{const b=$('#accept-call');b.disabled=true;try{await preparePeer();await callEvent('accept');activeCall.status='accepted';d.classList.remove('incoming');$('.dock').outerHTML=`<div class="dock">${ctl('mute-call','mic','Mute')}${vid?ctl('camera-call','video','Camera'):''}<div class="cc"><button id="end-call" class="cbtn end" aria-label="End call">${icon('calls')}</button>${vid?'':'<span>End</span>'}</div></div>`;$('#end-call').onclick=safe(()=>endCall('end'));$('#mute-call').onclick=e=>{local?.getAudioTracks().forEach(t=>t.enabled=!t.enabled);e.currentTarget.classList.toggle('on');};}catch(e){b.disabled=false;throw e;}});
+    d.onclick=e=>{if(vid&&!e.target.closest('button'))wake(d);};
+    tick=setInterval(()=>{callStatus(incoming);const v=$('#call-timer-v');if(v)v.textContent=t0?mmss(Date.now()-t0):(incoming?'Incoming':'Calling…');},500);callStatus(incoming);
+    if(vid){dragPip($('#local-video'),d);wake(d);}
+    if(!d.open)d.showModal();if(local)$('#local-video').srcObject=local;
+  }
+  async function callEvent(action,payload){if(!activeCall)return;return api(`/calls/${activeCall._id}/event`,{method:'POST',body:{action,payload}});}
+  async function preparePeer(){
+    if(preparing)return preparing;
+    preparing=preparePeerInner().finally(()=>{preparing=null;});return preparing;
+  }
+  async function preparePeerInner(){
+    if(pc)return;
+    const callId=activeCall?._id;
+    const settings=await api('/ice');const stream=await navigator.mediaDevices.getUserMedia({audio:true,video:activeCall.mode==='video'});
+    if(!activeCall||activeCall._id!==callId){stream.getTracks().forEach(t=>t.stop());return;}local=stream;pc=new RTCPeerConnection(settings);const current=pc;
+    local.getTracks().forEach(t=>pc.addTrack(t,local));if($('#local-video'))$('#local-video').srcObject=local;
+    pc.ontrack=e=>{if($('#remote-video')){$('#remote-video').srcObject=e.streams[0];$('#remote-video').play().catch(()=>toast('Press play to hear the call.'));}};
+    pc.onicecandidate=e=>{if(e.candidate)callEvent('ice',e.candidate.toJSON()).catch(()=>{});};
+    pc.onconnectionstatechange=()=>{if($('#rtc-status'))$('#rtc-status').textContent=current.connectionState==='connected'?'Connected':current.connectionState==='failed'?'Connection failed. End the call and try again.':current.connectionState;};
+  }
+  async function startCall(chatId,mode){
+    if(activeCall)throw new Error('End your current call first.');
+    if(!navigator.mediaDevices?.getUserMedia)throw new Error('This browser cannot make calls.');
+    await api('/ice');activeCall=(await api('/calls',{method:'POST',body:{chatId,mode}})).call;callDialog();timer=setTimeout(()=>safe(()=>endCall())(),65000);
+  }
+  function closeCall(){clearTimeout(timer);pc?.close();pc=null;local?.getTracks().forEach(t=>t.stop());local=null;ice=[];activeCall=null;clearInterval(tick);clearTimeout(hideT);t0=0;$('#call-mini')?.remove();$('#live-call-dialog')?.close();}
+  async function endCall(action='end'){try{await callEvent(action);}finally{closeCall();}}
+  async function event(data){
+    if(data.type==='presence.changed'){data.online?s.online.add(data.userId):s.online.delete(data.userId);window.dispatchEvent(new Event('lolan:presence'));}
+    if(data.type==='presence.changed' && $('#peer-presence')?.dataset.user===data.userId){$('#peer-presence').textContent=data.online?'Online':'Offline';$('#peer-presence').dataset.on=data.online?'1':'';}
+    if(data.type==='signals.changed'&&s.section==='signals')await signals();
+    if(data.type==='room.changed'&&data.token===roomToken)await refreshRoom();
+    if(data.type==='call.invite'&&data.call.callerId!==s.self.id){if(activeCall){api(`/calls/${data.call._id}/event`,{method:'POST',body:{action:'decline'}}).catch(()=>{});return;}activeCall=data.call;callDialog(true);timer=setTimeout(()=>{if(activeCall?.status==='ringing'){closeCall();toast('Missed call.');}},65000);}
+    if(data.type==='call.state'&&activeCall?._id===data.call._id){
+      activeCall=data.call;if(activeCall.status==='accepted'){clearTimeout(timer);await preparePeer();if(activeCall.callerId===s.self.id){const offer=await pc.createOffer();await pc.setLocalDescription(offer);await callEvent('offer',offer);}}
+      else{toast(`Call ${activeCall.status}.`);closeCall();if(s.section==='calls')await callView();}
+    }
+    if(data.type==='call.signal'&&activeCall?._id===data.callId){
+      if(data.action==='ice'){if(pc?.remoteDescription)await pc.addIceCandidate(data.payload);else ice.push(data.payload);return;}
+      await preparePeer();await pc.setRemoteDescription(data.payload);for(const candidate of ice)await pc.addIceCandidate(candidate);ice=[];
+      if(data.action==='offer'){const answer=await pc.createAnswer();await pc.setLocalDescription(answer);await callEvent('answer',answer);}
+    }
+  }
+  async function tmdb(path){const r=await fetch(`${config.MOVIE_SERVER}/api/tmdb${path}`,{signal:AbortSignal.timeout(30000)});if(!r.ok)throw new Error('The movie service is unavailable. Try again.');return r.json();}
+  function poster(m){return m.poster_path?`https://image.tmdb.org/t/p/w342${m.poster_path}`:'';}
+  // ================= Movies =================
+  const wlKey=()=>`lolan.watchlist.${s.self.id}`,recKey=()=>`lolan.recent.${s.self.id}`;
+  const lsRead=k=>{try{return JSON.parse(localStorage.getItem(k)||'[]');}catch{return [];}};
+  const lsWrite=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));}catch{toast('Storage is unavailable in this browser.');}};
+  const yearOf=m=>(m.release_date||m.first_air_date||'').slice(0,4);
+  const backdrop=m=>m.backdrop_path?`https://image.tmdb.org/t/p/w780${m.backdrop_path}`:poster(m);
+  const norm=list=>(list||[]).filter(m=>['tv','movie'].includes(m.media_type));
+  const posterCard=(m,i,k)=>`<button class="pc" data-i="${i}" data-k="${k}">${poster(m)?`<img loading="lazy" alt="" src="${esc(poster(m))}">`:'<span class="noimg">LOLAN</span>'}<strong>${esc(m.title||m.name)}</strong><small><span class="star">★</span> ${m.vote_average?m.vote_average.toFixed(1):'–'} · ${esc(yearOf(m)||(m.media_type==='tv'?'Series':'Movie'))}</small></button>`;
+  const roomMovie=item=>({id:item.id,type:item.media_type==='tv'?'tv':'movie',title:item.title||item.name,season:1,episode:1});
+  async function watchTogether(item){const r=await api('/rooms',{method:'POST',body:{movie:roomMovie(item)}});Pages.close('movie-detail');Pages.close('movie-list');location.hash=`/lolan-cinema/${r.room.token}`;}
+  function remember(item){const k=recKey();lsWrite(k,[item,...lsRead(k).filter(x=>!(x.id===item.id&&x.media_type===item.media_type))].slice(0,30));}
+  const roomLinks=()=>{const out=[];for(const c of s.chats){const m=(c.lastMessage?.text||'').match(/lolan-cinema\/([\w-]+)/);if(m&&Date.now()-new Date(c.lastMessage.createdAt)<24*36e5)out.push({token:m[1],chat:c});}return out;};
+  async function movies(){
+    const root=$('#section-view');
+    root.innerHTML=`<div class="mv-home"><header class="mv-bar"><a class="pb-back" href="#/chats" aria-label="Back to chats">${icon('back')}</a><h1>Movies &amp; series</h1><button id="mv-search-btn" class="mv-ic" aria-label="Search">${icon('search')}</button><button id="mv-invites" class="mv-ic" aria-label="Watch invites">${icon('userplus')}</button></header><form id="mv-search" class="mv-searchbar" hidden><span>${icon('search')}</span><input name="q" placeholder="Search movies &amp; series" aria-label="Search movies" autocomplete="off"><button type="button" id="mv-search-x" aria-label="Close search">${icon('close')}</button></form><div id="mv-main"><div class="sk" style="height:250px;margin:6px 16px 20px;border-radius:20px"></div><div class="sh-row sk-posters">${'<span class="sk"></span>'.repeat(4)}</div></div></div>`;
+    let trend=[];const lists={};
+    const grid=(list,k)=>`<div class="grid2">${list.map((m,i)=>posterCard(m,i,k)).join('')||'<p class="empty-state">No titles found.</p>'}</div>`;
+    function renderMain(){
+      const wl=lsRead(wlKey()),rc=lsRead(recKey());lists.trend=trend;lists.wl=wl;lists.rc=rc;
+      const shelf=(title,k,items,all)=>items.length?`<section class="shelf"><div class="sh-h"><h2>${title}</h2><button data-all="${k}">See all</button></div><div class="sh-row">${items.slice(0,12).map((m,i)=>posterCard(m,i,k)).join('')}</div></section>`:'';
+      const hero=trend[0];
+      $('#mv-main').innerHTML=(hero?`<section class="hero" id="hero" role="button" tabindex="0" style="background-image:url(${esc(backdrop(hero))})"><span class="hero-badge">TRENDING #1</span><div class="hero-b"><h2>${esc(hero.title||hero.name)}</h2><p id="hero-meta">${esc(yearOf(hero))} · ${hero.media_type==='tv'?'Series':'Movie'}</p><button class="hero-btn" id="hero-wt">${icon('users')}Watch Together</button></div></section>`:'')+shelf('Trending Now','trend',trend.slice(1))+shelf('Your Watchlist','wl',wl)+shelf('Recently Opened','rc',rc);
+      if(hero){tmdb(`/${hero.media_type==='tv'?'tv':'movie'}/${hero.id}`).then(d=>{const el=$('#hero-meta');if(!el)return;const rt=d.runtime?`${Math.floor(d.runtime/60)}h ${d.runtime%60}m`:d.number_of_seasons?`${d.number_of_seasons} ${d.number_of_seasons===1?'season':'seasons'}`:'';el.textContent=[yearOf(hero),d.genres?.[0]?.name,rt].filter(Boolean).join(' · ');}).catch(()=>{});
+        $('#hero-wt').onclick=e=>{e.stopPropagation();safe(()=>watchTogether(hero))();};$('#hero').onclick=()=>movieDetails(hero);}
+    }
+    $('#mv-main').onclick=e=>{const pc=e.target.closest('.pc');if(pc){const item=lists[pc.dataset.k]?.[Number(pc.dataset.i)];if(item)safe(()=>movieDetails(item))();return;}const all=e.target.closest('[data-all]');if(all){const k=all.dataset.all;const titles={trend:'Trending Now',wl:'Your Watchlist',rc:'Recently Opened'};const el=Pages.open({id:'movie-list',title:titles[k],html:`<div style="padding:12px 16px">${grid(lists[k],k)}</div>`});el.querySelector('.page-body').onclick=ev=>{const c=ev.target.closest('.pc');if(c)safe(()=>movieDetails(lists[c.dataset.k][Number(c.dataset.i)]))();};}};
+    const bar=$('#mv-search');let tm;
+    $('#mv-search-btn').onclick=()=>{bar.hidden=false;bar.elements.q.focus();};
+    $('#mv-search-x').onclick=()=>{bar.hidden=true;bar.elements.q.value='';renderMain();};
+    const doSearch=safe(async()=>{const q=bar.elements.q.value.trim();if(!q){renderMain();return;}const r=await tmdb(`/search/multi?query=${encodeURIComponent(q)}&include_adult=false`);if(bar.elements.q.value.trim()!==q)return;const list=norm(r.results);lists.sr=list;$('#mv-main').innerHTML=grid(list,'sr');});
+    bar.onsubmit=e=>{e.preventDefault();doSearch();};bar.elements.q.oninput=()=>{clearTimeout(tm);tm=setTimeout(doSearch,400);};
+    $('#mv-invites').onclick=()=>{const links=roomLinks();sheet(`<h3 class="sheet-title">Watch invites</h3>${links.length?`<div class="sheet-list">${links.map(l=>`<button data-t="${esc(l.token)}">${icon('movies')}<span>Room from ${esc(chatName(l.chat))}</span></button>`).join('')}</div>`:'<p class="sheet-text">No watch invites right now. Invites sent in your chats show up here.</p>'}`).querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{$('#sheet-dialog').close();location.hash=`/lolan-cinema/${b.dataset.t}`;});};
+    try{trend=norm((await tmdb('/trending/all/week')).results);}catch(e){if($('#mv-main'))$('#mv-main').innerHTML=`<div class="empty-state"><strong>Movies are unavailable</strong>${esc(e.message)}</div>`;return;}
+    if($('#mv-main'))renderMain();
+  }
+  async function movieDetails(item){
+    const type=item.media_type==='tv'?'tv':'movie';
+    const el=Pages.open({id:'movie-detail',title:item.title||item.name,html:`<div class="md"><div class="md-hero" style="background-image:url(${esc(backdrop(item))})"></div><div class="md-b"><div class="sk" style="height:30px;width:70%;margin-bottom:14px"></div><div class="sk" style="height:90px"></div></div></div>`});
+    let m;try{m=await tmdb(`/${type}/${item.id}`);}catch(e){Pages.dismiss('movie-detail');throw e;}
+    if(!Pages.get('movie-detail'))return;
+    const movie={id:m.id,type,title:m.title||m.name,season:1,episode:1};
+    const rt=m.runtime?`${Math.floor(m.runtime/60)}h ${m.runtime%60}m`:m.number_of_seasons?`${m.number_of_seasons} ${m.number_of_seasons===1?'season':'seasons'}`:'';
+    const saved=()=>lsRead(wlKey()).some(x=>x.id===item.id&&x.media_type===item.media_type);
+    el.querySelector('.md-b').innerHTML=`<h2 class="md-t">${esc(movie.title)}</h2><div class="md-pills">${yearOf(m)?`<span>${esc(yearOf(m))}</span>`:''}<span>${type==='tv'?'Series':'Movie'}</span>${m.vote_average?`<span><b class="star">★</b> ${m.vote_average.toFixed(1)}</span>`:''}${rt?`<span>${esc(rt)}</span>`:''}${(m.genres||[]).slice(0,2).map(g=>`<span>${esc(g.name)}</span>`).join('')}</div><p class="md-o">${esc(m.overview||'No description available.')}</p>${type==='tv'?`<div class="md-sel"><label>Season<select id="season-select">${(m.seasons||[]).filter(a=>a.season_number>0).map(a=>`<option value="${a.season_number}">${esc(a.name)}</option>`).join('')}</select></label><label>Episode<select id="episode-select"></select></label></div>`:''}<div class="md-actions"><button class="btn-primary" id="md-together">${icon('users')}Watch Together</button><div class="md-row"><button class="btn-primary ghost" id="md-alone">${icon('play')}Watch Alone</button><button class="btn-primary ghost" id="md-trailer">Trailer</button><button class="md-wl" id="md-wl" aria-label="Watchlist" aria-pressed="${saved()}">${icon(saved()?'check':'plus')}</button></div></div>`;
+    el.querySelector('.md-hero').insertAdjacentHTML('beforeend','<i class="md-grad"></i>');
+    if(type==='tv'){const load=async()=>{movie.season=Number($('#season-select').value)||1;const season=await tmdb(`/tv/${m.id}/season/${movie.season}`);if(!$('#episode-select'))return;$('#episode-select').innerHTML=season.episodes.map(e=>`<option value="${e.episode_number}">${e.episode_number}. ${esc(e.name)}</option>`).join('');movie.episode=Number($('#episode-select').value)||1;};$('#season-select').onchange=safe(load);$('#episode-select').onchange=e=>movie.episode=Number(e.target.value);load().catch(()=>{});}
+    $('#md-alone').onclick=()=>{remember(item);player(movie);};
+    $('#md-together').onclick=safe(async()=>{remember(item);const r=await api('/rooms',{method:'POST',body:{movie}});Pages.close('movie-detail');Pages.close('movie-list');location.hash=`/lolan-cinema/${r.room.token}`;});
+    $('#md-wl').onclick=()=>{const k=wlKey(),list=lsRead(k);const ex=saved();lsWrite(k,ex?list.filter(x=>!(x.id===item.id&&x.media_type===item.media_type)):[item,...list].slice(0,200));$('#md-wl').setAttribute('aria-pressed',String(!ex));$('#md-wl').innerHTML=icon(ex?'plus':'check');toast(ex?'Removed from watchlist.':'Added to watchlist.');};
+    $('#md-trailer').onclick=safe(async()=>{const v=(await tmdb(`/${type}/${item.id}/videos`)).results.find(x=>x.site==='YouTube'&&x.type==='Trailer');if(!v)throw new Error('No trailer available.');Pages.open({id:'trailer',title:'Trailer',html:`<iframe class="movie-frame" src="https://www.youtube.com/embed/${encodeURIComponent(v.key)}" title="Trailer" allow="autoplay; fullscreen; encrypted-media" allowfullscreen></iframe>`});});
+  }
+  function embed(m){return `https://vidsrc.mov/embed/${m.type==='tv'?`tv/${m.id}/${m.season}/${m.episode}`:`movie/${m.id}`}`;}
+  function player(movie){const d=modal(movie.title,`<iframe id="movie-frame" class="movie-frame" title="Movie player" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><div class="button-row"><button id="player-full" class="secondary-button">Fullscreen</button></div>`);d.classList.add('wide-dialog');$('#movie-frame').src=embed(movie);$('#player-full').onclick=safe(async()=>{await $('#movie-frame').requestFullscreen();try{await screen.orientation?.lock('landscape');}catch{}});d.addEventListener('close',()=>{d.querySelectorAll('iframe').forEach(f=>f.remove());d.classList.remove('wide-dialog');},{once:true});}
+  // ================= Watch Room / Theater mode =================
+  let roomMembers=null,roomCount=-1,roomNotes=[];
+  const EMOJI_ONLY=/^(?:\p{Extended_Pictographic}|‍|️)+$/u;
+  function roomBurst(emoji){const box=$('#wr-burst');if(!box)return;const sp=document.createElement('span');sp.textContent=emoji;sp.style.setProperty('--dx',`${Math.round(Math.random()*34-17)}px`);sp.style.right=`${8+Math.random()*26}px`;box.append(sp);setTimeout(()=>sp.remove(),2400);}
+  async function room(token){
+    roomToken=token;roomMembers=null;roomCount=-1;roomNotes=[];
+    const result=await api(`/rooms/${encodeURIComponent(token)}/join`,{method:'POST'});
+    const movie=result.room.movie;
+    const url=`${location.origin}${location.pathname.replace(/index\.html$/,'')}#/lolan-cinema/${token}`;
+    const el=Pages.open({id:'watch-room',hash:true,bare:true,html:`<div class="wr"><header class="wr-bar"><button id="wr-back" class="wr-ic" aria-label="Leave room">${icon('back')}</button><div class="wr-t"><strong>${esc(movie.title)}</strong><span class="wr-pill" id="wr-count"><i></i>…</span></div><button id="wr-invite" class="wr-inv">${icon('userplus')}Invite</button></header><div class="wr-stage" id="wr-stage"><button class="wr-start" id="wr-start" aria-label="Start player">${icon('play')}<span>Tap to start the player</span></button><span class="wr-live"><b>LIVE</b>${movie.type==='tv'?` · S${movie.season} E${movie.episode}`:''}</span><button class="wr-fs" id="wr-fs" aria-label="Fullscreen">${icon('doc')}</button></div><p class="wr-note">Room chat is live. Playback is individual — automatic sync isn’t available yet.</p><section class="wr-chat"><h3>Live room chat</h3><div id="room-log" class="wr-log"></div><div class="wr-burst" id="wr-burst" aria-hidden="true"></div></section><div class="wr-bottom"><div class="wr-react">${['🔥','😂','❤️','😮','👏','🍿','🚀'].map(e=>`<button data-e="${e}" aria-label="React ${e}">${e}</button>`).join('')}</div><form id="room-form" class="wr-form"><button type="button" id="wr-mic" class="wr-ic" aria-label="Voice to text">${icon('mic')}</button><input name="text" maxlength="2000" placeholder="Chat with your room..." aria-label="Room message" autocomplete="off"><button class="wr-send" aria-label="Send">${icon('plane')}</button></form></div></div>`});
+    const q=sel=>el.querySelector(sel);
+    q('#wr-start').onclick=()=>{const f=document.createElement('iframe');f.className='wr-frame';f.title='Movie player';f.allow='autoplay; fullscreen; encrypted-media; picture-in-picture';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';f.src=embed(movie);q('#wr-stage').prepend(f);q('#wr-start').remove();};
+    q('#wr-fs').onclick=safe(async()=>{await q('#wr-stage').requestFullscreen();try{await screen.orientation?.lock('landscape');}catch{}});
+    const post=safe(async text=>{await api(`/rooms/${token}/chat`,{method:'POST',body:{text}});});
+    q('#room-form').onsubmit=e=>{e.preventDefault();const i=e.currentTarget.elements.text;const v=i.value.trim();if(!v)return;i.value='';if(EMOJI_ONLY.test(v))roomBurst(v.slice(0,2));post(v);};
+    q('.wr-react').onclick=e=>{const b=e.target.closest('[data-e]');if(!b)return;roomBurst(b.dataset.e);post(b.dataset.e);};
+    q('#wr-mic').onclick=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){toast('Voice input isn’t supported in this browser.');return;}const r=new SR();r.interimResults=false;r.onresult=e=>{q('#room-form').elements.text.value=e.results[0][0].transcript;};r.onerror=()=>toast('Couldn’t hear that. Try again.');r.start();toast('Listening…');};
+    q('#wr-back').onclick=safe(async()=>{try{await api(`/rooms/${token}/membership`,{method:'DELETE'});}catch{}roomToken='';Pages.dismiss('watch-room');});
+    q('#wr-invite').onclick=()=>{
+      const d=sheet(`<h3 class="sheet-title">Invite to the room</h3><div class="sheet-list"><button id="iv-copy">${icon('link')}Copy link</button><button id="iv-wa">${icon('share')}WhatsApp</button><button id="iv-ct">${icon('userplus')}Invite contact</button></div>`);
+      $('#iv-copy').onclick=safe(async()=>{d.close();try{await navigator.clipboard.writeText(url);toast('Invite link copied.');}catch{if(navigator.share)await navigator.share({title:'Join my LOLAN watch room',url});else toast(url);}});
+      $('#iv-wa').onclick=()=>{d.close();window.open(`https://wa.me/?text=${encodeURIComponent('Join my LOLAN watch room: '+url)}`,'_blank','noopener');};
+      $('#iv-ct').onclick=safe(async()=>{const data=await api('/contacts');d.innerHTML=`<div class="sheet-grip"></div><h3 class="sheet-title">Invite a contact</h3><div class="sheet-list">${data.users.map(u=>`<button data-u="${esc(u.id)}">${ctx.avatar(u)}<span>${esc(u.name)} <small style="color:var(--mut)">@${esc(u.username)}</small></span></button>`).join('')||'<p class="sheet-text">Save a contact first.</p>'}</div>`;ctx.paintAvatars();d.querySelectorAll('[data-u]').forEach(b=>b.onclick=safe(async()=>{await dm(b.dataset.u,`Join my watch room: ${url}`);toast('Invitation sent.');d.close();}));});
+    };
+    await refreshRoom();
+  }
+  async function refreshRoom(){
+    if(!roomToken||!$('#room-log'))return;
+    const {room}=await api(`/rooms/${roomToken}`);if(!$('#room-log'))return;
+    const n=room.memberIds.length;$('#wr-count').innerHTML=`<i></i>${n===1?'1 person':`${n} watching`}`;
+    if(roomMembers){for(const id of room.memberIds)if(!roomMembers.has(id)){const u=s.users.get(id);roomNotes.push(`${u?.name||'Someone'} joined the room`);}}
+    roomMembers=new Set(room.memberIds);
+    const log=$('#room-log');const stick=log.scrollHeight-log.scrollTop-log.clientHeight<90;
+    const userOf=m=>(m.userId&&s.users.get(m.userId))||[...s.users.values()].find(u=>u.username===m.username)||{id:m.username,name:m.username,username:m.username};
+    const fresh=roomCount>=0?room.chat.slice(roomCount):[];roomCount=room.chat.length;
+    for(const m of fresh){if(userOf(m).id!==s.self.id&&EMOJI_ONLY.test(String(m.text).trim()))roomBurst(String(m.text).trim().slice(0,2));}
+    log.innerHTML=room.chat.map(m=>{const u=userOf(m);const mine=u.id===s.self.id;return `<div class="rc${mine?' mine':''}">${mine?'':ctx.avatar(u)}<div class="rc-b"><b>${esc(mine?'You':u.name||m.username)}</b><span>${linkify(m.text)}</span></div></div>`;}).join('')+roomNotes.map(t=>`<div class="rc-sys"><span>${esc(t)}</span></div>`).join('');
+    ctx.paintAvatars();if(stick||!fresh.length)log.scrollTop=log.scrollHeight;
+  }
+  async function enablePush(enabled){
+    if(!('serviceWorker'in navigator)||!('PushManager'in window))throw new Error('Background notifications are unavailable in this browser.');
+    const reg=await navigator.serviceWorker.register('./sw.js').catch(()=>{throw new Error('Background notifications need sw.js to be uploaded next to index.html (and the site must use HTTPS).');});await navigator.serviceWorker.ready;
+    const existing=await reg.pushManager.getSubscription();
+    if(!enabled){if(existing){await api('/push',{method:'DELETE',body:{endpoint:existing.endpoint}});await existing.unsubscribe();}return;}
+    const f=await api('/features');if(!f.push)throw new Error('Add the VAPID notification settings on Render first.');
+    const k=f.vapidPublicKey;const bytes=Uint8Array.from(atob(k.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+    const sub=existing||await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:bytes});await api('/push',{method:'POST',body:sub.toJSON()});toast('Background notifications enabled.');
+  }
+  async function signOut(){
+    try{if('serviceWorker' in navigator){const reg=await navigator.serviceWorker.getRegistration();const sub=await reg?.pushManager.getSubscription();if(sub){await api('/push',{method:'DELETE',body:{endpoint:sub.endpoint}});await sub.unsubscribe();}}}catch{toast('Could not remove this device’s notification subscription.');}
+    if(activeCall)try{await endCall();}catch{}
+    await ctx.auth().signOut();
+  }
+  function reset(){closeCall();if(recorder?.state==='recording')recorder.stop();recordStream?.getTracks().forEach(t=>t.stop());for(const url of blobs)URL.revokeObjectURL(url);blobs.clear();roomToken='';}
+  return {signOut,startCall:safe(startCall),watchWith:safe(async user=>{const m=await pickMovie();if(!m)return;await dm(user.id,`Join my watch room: ${location.origin}${location.pathname.replace(/index\.html$/,'')}#/lolan-cinema/${m.k}`);location.hash=`/lolan-cinema/${m.k}`;}),groups:safe(groups),linkify,mediaMarkup,bindMedia,mountChat,event:data=>{eventQueue=eventQueue.then(()=>event(data)).catch(e=>toast(e.message));},presence,enablePush,reset,section:safe(async(name,parts)=>{roomToken='';if(name==='signals')return signals();if(name==='calls')return callView();if(parts[1]==='room'&&parts[2])return room(parts[2]);return movies();})};
+}
+
+
+const $ = selector => document.querySelector(selector);
+const esc = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
+const paths = {speaker:'<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>',smile:'<circle cx="12" cy="12" r="9"/><path d="M8 14c1 1.6 2.4 2.4 4 2.4s3-.8 4-2.4M9 9.5h.01M15 9.5h.01"/>',
+  search: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/>',
+  chats: '<path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H4l-1 2V11.5A8.5 8.5 0 0 1 11.5 3h1a8.5 8.5 0 0 1 8.5 8.5Z"/><path d="M8 10h8M8 14h5"/>',
+  movies: '<rect x="3" y="4" width="18" height="16" rx="3"/><path d="m10 8 6 4-6 4Z"/>',
+  calls: '<path d="m6 3 4 4-2 3a14 14 0 0 0 6 6l3-2 4 4-2 3C10 22 2 14 3 5Z"/>',
+  signals: '<circle cx="12" cy="12" r="3"/><path d="M6 6a8.5 8.5 0 0 0 0 12M18 6a8.5 8.5 0 0 1 0 12M3 3a13 13 0 0 0 0 18M21 3a13 13 0 0 1 0 18"/>',
+  video: '<rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3Z"/>',
+  back: '<path d="m14 5-7 7 7 7"/>', send: '<path d="m5 12 7-7 7 7M12 5v15"/>',
+  close: '<path d="m6 6 12 12M18 6 6 18"/>', info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7h.01"/>',
+  group: '<circle cx="9" cy="8" r="3"/><path d="M3 21v-3a6 6 0 0 1 12 0v3M16 5a3 3 0 0 1 0 6M21 21v-3a6 6 0 0 0-3-5"/>',
+  contacts: '<rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="9" r="3"/><path d="M7 18a5 5 0 0 1 10 0M2 7h3M2 12h3M2 17h3"/>',
+  settings: '<path d="M12 3v2M12 19v2M3 12h2M19 12h2M6 6l1 1M17 17l1 1M18 6l-1 1M7 17l-1 1"/><circle cx="12" cy="12" r="4"/>',
+  dots: '<circle cx="5" cy="12" r="1" fill="currentColor"/><circle cx="12" cy="12" r="1" fill="currentColor"/><circle cx="19" cy="12" r="1" fill="currentColor"/>',
+  reply: '<path d="m9 8-5 4 5 4M4 12h9a7 7 0 0 1 7 7"/>',
+  edit: '<path d="m4 20 4-1L19 8a2.1 2.1 0 0 0-3-3L5 16ZM13 7l4 4"/>',
+  trash: '<path d="M4 7h16M10 11v6M14 11v6M6 7l1 14h10l1-14M9 7V4h6v3"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>', mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"/>'
+};
+Object.assign(paths, {
+  plane: '<path d="m21 3-9.5 18-2.5-7.5L3 11Z"/><path d="m21 3-12 10.5"/>',
+  chat: '<path d="M5 5h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-7l-5 4v-4H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z"/>',
+  camera: '<path d="M4 8h3l2-3h6l2 3h3v11H4Z"/><circle cx="12" cy="13" r="3.5"/>',
+  chev: '<path d="m9 5 7 7-7 7"/>', down: '<path d="m5 9 7 7 7-7"/>', check: '<path d="m5 12 5 5 9-10"/>',
+  bell: '<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4ZM10 21h4"/>', palette: '<path d="M12 3a9 9 0 1 0 0 18c1.5 0 2-1 1.5-2s0-2 1.5-2h2a3 3 0 0 0 3-3C20 8 16.5 3 12 3Z"/><path d="M7.5 11h.01M10 7.5h.01M15 7.5h.01"/>',
+  shield: '<path d="M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6Z"/><path d="m9 12 2 2 4-4"/>', lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+  link: '<path d="M10 14a4 4 0 0 0 5.6 0l3-3a4 4 0 0 0-5.6-5.6l-1 1M14 10a4 4 0 0 0-5.6 0l-3 3a4 4 0 0 0 5.6 5.6l1-1"/>', doc: '<path d="M6 3h8l4 4v14H6Z"/><path d="M14 3v4h4M9 12h6M9 16h6"/>',
+  logout: '<path d="M10 4H5v16h5M15 8l4 4-4 4M19 12H9"/>', warn: '<path d="M12 4 3 20h18Z"/><path d="M12 10v4M12 17h.01"/>', flip: '<path d="M4 9a8 8 0 0 1 14-3l2 2M20 15a8 8 0 0 1-14 3l-2-2M20 4v4h-4M4 20v-4h4"/>',
+  image: '<rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="m4 18 5-5 4 4 3-3 4 4"/>', star: '<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9Z"/>',
+  phoneplus: '<path d="m5 3 4 4-2 3a14 14 0 0 0 6 6l3-2 4 4-2 3C9 22 2 14 3 5Z"/><path d="M17 3v6M14 6h6"/>', userplus: '<circle cx="10" cy="8" r="3.5"/><path d="M3 20a7 7 0 0 1 14 0M19 5v6M16 8h6"/>',
+  mutebell: '<path d="M6 16V11a6 6 0 0 1 9-5M18 11v5l2 2H8M10 21h4M4 4l16 16"/>', file: '<path d="M6 3h8l4 4v14H6Z"/>', users: '<circle cx="9" cy="8" r="3"/><path d="M3 21v-3a6 6 0 0 1 12 0v3M16 5a3 3 0 0 1 0 6M21 21v-3a6 6 0 0 0-3-5"/>',
+  share: '<path d="M12 3v12M7 8l5-5 5 5M5 14v7h14v-7"/>', eye: '<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>',
+  mood: '<circle cx="12" cy="12" r="9"/><path d="M8 14c1 1.6 2.4 2.4 4 2.4s3-.8 4-2.4M9 9.5h.01M15 9.5h.01"/>', arrowin: '<path d="M7 7v10h10M7 17 18 6"/>', arrowout: '<path d="M7 17 17 7M8 7h9v9"/>', play: '<path d="m8 5 11 7-11 7Z" fill="currentColor"/>'
+});
+const icon = name => `<svg viewBox="0 0 24 24" aria-hidden="true">${paths[name] || paths.chats}</svg>`;
+const brand = '<a class="brand" href="#/chats"><span class="brand-mark" aria-hidden="true">L</span>LOLAN</a>';
+function lsGet(k){try{return JSON.parse(localStorage.getItem(k)||'[]')}catch{return []}}
+function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify([...v]))}catch{}}
+const s = { self: null, users: new Map(), chats: [], messages: new Map(), older: new Map(), drafts: new Map(), avatars: new Map(), hidden: new Set(), selected: '', section: 'chats', filter: 'all', search: '', contacts: new Set(), reply: null, socket: null, reconnect: null, epoch: 0, sync: null, notify: false, online: new Set(), live: null, seenAt: new Map(), pinned: new Set(lsGet('lolan.pinned')), muted: new Set(lsGet('lolan.muted')) };
+let auth;
+let retryCount = 0;
+let refreshTimer;
+let lastTyping = 0;
+let typingTimer;
+const pendingAvatars = new Set();
+const readPositions = new Map();
+const loadingMessages = new Map();
+let mutationTick = 0;
+function toast(message) { $('#toast').textContent = message; $('#toast').hidden = false; clearTimeout(toast.timer); toast.timer = setTimeout(() => { $('#toast').hidden = true; }, 5000); }
+function receiptState(chat, message) {
+  if (!message || message.local) return 'sent';
+  const others = (chat?.memberIds || []).filter(id => id !== s.self.id);
+  if ((message.readBy || []).some(id => id !== s.self.id) || (s.seenAt.get(chat?.id) || 0) >= new Date(message.createdAt).getTime()) return 'seen';
+  if (message.deliveredTo?.length || others.some(id => s.online.has(id))) return 'delivered';
+  return 'sent';
+}
+function fmt(value) { return new Date(value).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }); }
+function peer(chat) { return s.users.get(chat?.memberIds.find(id => id !== s.self?.id)) || { id: '', name: 'LOLAN user', username: 'user' }; }
+function chatName(chat) { return chat.kind === 'group' ? chat.name : peer(chat).name; }
+function preview(message) { return message?.deleted ? 'Message deleted' : message?.text || message?.attachment?.name || (message?.location ? 'Shared location' : 'Start a conversation'); }
+function dialog(name, html) { const element = $(`#${name}-dialog`); element.innerHTML = html; element.querySelectorAll('[data-close]').forEach(button => button.onclick = () => element.close()); if (!element.open) element.showModal(); return element; }
+function heading(title, id) { return `<div class="dialog-heading"><h2 id="${id}">${esc(title)}</h2><button class="icon-button" data-close aria-label="Close">${icon('close')}</button></div>`; }
+function avatar(user) {
+  const key = `${user.id}:${user.avatarVersion || 0}`; const url = s.avatars.get(key);
+  return `<span class="avatar" data-avatar="${esc(key)}" aria-hidden="true">${url ? `<img src="${esc(url)}" alt="">` : esc(user.name?.slice(0, 1).toUpperCase() || 'L')}</span>`;
+}
+function paintAvatars() {
+  for (const user of s.users.values()) {
+    const key = `${user.id}:${user.avatarVersion || 0}`;
+    if (!user.avatarVersion || s.avatars.has(key) || pendingAvatars.has(key)) continue;
+    pendingAvatars.add(key); const epoch = s.epoch;
+    auth.request(`/avatars/${encodeURIComponent(user.id)}`, { blob: true }).then(blob => {
+      if (epoch !== s.epoch) return;
+      const url = URL.createObjectURL(blob); s.avatars.set(key, url);
+      document.querySelectorAll('[data-avatar]').forEach(element => { if (element.dataset.avatar === key) element.innerHTML = `<img src="${esc(url)}" alt="">`; });
+    }).catch(() => {}).finally(() => pendingAvatars.delete(key));
+  }
+}
+
+const features = createFeatures({ s, $, esc, icon, toast, config, avatar, paintAvatars, auth: () => auth, putMessage, renderMessages, queueRefresh, storeUsers, showContacts, syncChats });
+function clearAccount() {
+  s.epoch++; features.reset(); disconnect(); clearTimeout(refreshTimer); clearTimeout(typingTimer);
+  for (const url of s.avatars.values()) URL.revokeObjectURL(url);
+  Object.assign(s, { self: null, chats: [], selected: '', reply: null, sync: null });
+  for (const map of [s.users, s.messages, s.older, s.drafts, s.avatars, s.contacts, s.hidden]) map.clear();
+  pendingAvatars.clear(); readPositions.clear(); loadingMessages.clear();
+  document.querySelectorAll('dialog[open]').forEach(element => element.close());
+  $('#workspace').hidden = true; $('#conversation').innerHTML = ''; $('#chat-list').innerHTML = '';
+  $('#chat-search').value = ''; s.search = ''; s.filter = 'all';
+}
+function authScreen(content) { $('#auth-view').hidden = false; $('#auth-view').innerHTML = `<div class="auth-layout"><aside class="auth-brand-panel"><span class="auth-monogram">L</span><h2>LOLAN</h2><p>Conversations. Moments. Together.</p></aside><div class="auth-card">${brand}${content}</div></div>`; }
+function authMessage(error) {
+  const messages = {
+    'auth/popup-blocked': 'Allow the sign-in pop-up, then try again.',
+    'auth/popup-closed-by-user': 'Sign-in was closed. Try again when you are ready.',
+    'auth/unauthorized-domain': 'Add this website’s hostname in Firebase Authentication → Settings → Authorized domains.',
+    'auth/invalid-credential': 'The email or password is incorrect.',
+    'auth/email-already-in-use': 'An account already uses this email. Choose Sign in.',
+    'auth/invalid-email': 'Enter a valid email address.',
+    'auth/weak-password': 'Use a password with at least 6 characters.',
+    'auth/invalid-phone-number': 'Use a full phone number with country code, for example +256…',
+    'auth/invalid-verification-code': 'That verification code is incorrect.',
+    'auth/code-expired': 'That code expired. Request a new one.',
+    'auth/too-many-requests': 'Too many attempts. Wait a while before trying again.',
+    'auth/operation-not-allowed': 'Enable this sign-in provider in Firebase Authentication → Sign-in method.'
+  };
+  return messages[error?.code] || error?.message || 'Sign-in could not finish. Please retry.';
+}
+function showLogin() {
+  auth?.resetPhone?.();
+  authScreen(`<h1>Your conversations.<br>Your LOLAN identity.</h1><p>Sign in, then choose the unique username people will use to find you.</p>
+    <div class="auth-tabs" role="tablist" aria-label="Sign-in method">
+      <button type="button" role="tab" aria-selected="true" data-auth-tab="email">Email</button>
+      <button type="button" role="tab" aria-selected="false" data-auth-tab="phone">Phone</button>
+    </div>
+    <section id="email-auth" class="auth-panel">
+      <form id="email-form" class="account-form">
+        <label>Email address<input name="email" type="email" required autocomplete="email" placeholder="you@example.com"></label>
+        <label>Password<input name="password" type="password" minlength="6" required autocomplete="current-password" placeholder="At least 6 characters"></label>
+        <div class="auth-actions"><button class="primary-button" type="submit" data-email-action="signin">Sign in</button><button class="secondary-button" type="button" data-email-action="signup">Create account</button></div>
+      </form>
+    </section>
+    <section id="phone-auth" class="auth-panel" hidden>
+      <form id="phone-form" class="account-form">
+        <label>Phone number<input name="phone" type="tel" required autocomplete="tel" placeholder="+256 700 000000"></label>
+        <p class="form-hint">Use the complete number with country code. Firebase may send an SMS; your mobile provider's standard rates may apply.</p>
+        <div id="recaptcha-container" class="recaptcha-container"></div>
+        <button class="primary-button auth-submit" type="submit">Send verification code</button>
+      </form>
+      <form id="code-form" class="account-form" hidden>
+        <label>Verification code<input name="code" type="text" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required autocomplete="one-time-code" placeholder="6-digit code"></label>
+        <button class="primary-button auth-submit" type="submit">Verify and continue</button>
+        <button id="change-phone" class="text-button" type="button">Use a different number</button>
+      </form>
+    </section>
+    <div class="auth-divider"><span>or</span></div>
+    <button id="google-login" class="secondary-button auth-submit">Continue with Google</button>
+    <p id="auth-error" class="form-error" role="alert"></p>`);
+
+  const setError = value => { if ($('#auth-error')) $('#auth-error').textContent = value || ''; };
+  document.querySelectorAll('[data-auth-tab]').forEach(button => button.onclick = () => {
+    const phone = button.dataset.authTab === 'phone';
+    document.querySelectorAll('[data-auth-tab]').forEach(item => item.setAttribute('aria-selected', String(item === button)));
+    $('#email-auth').hidden = phone; $('#phone-auth').hidden = !phone; setError('');
+    if (!phone) auth.resetPhone();
+  });
+
+  $('#email-form').onsubmit = event => submitEmail(event, 'signin');
+  $('[data-email-action="signup"]').onclick = event => submitEmail(event, 'signup');
+  async function submitEmail(event, action) {
+    event.preventDefault(); const form = $('#email-form');
+    if (!form.reportValidity()) return;
+    const controls = form.querySelectorAll('button'); controls.forEach(button => { button.disabled = true; }); setError('');
+    const values = new FormData(form);
+    try {
+      if (action === 'signup') await auth.signUpEmail(values.get('email'), values.get('password'));
+      else await auth.signInEmail(values.get('email'), values.get('password'));
+    } catch (error) { setError(authMessage(error)); controls.forEach(button => { button.disabled = false; }); }
+  }
+
+  $('#phone-form').onsubmit = async event => {
+    event.preventDefault(); const form = event.currentTarget; const button = form.querySelector('button[type="submit"]');
+    if (!form.reportValidity()) return;
+    button.disabled = true; setError('');
+    try { await auth.sendPhoneCode(new FormData(form).get('phone'), 'recaptcha-container'); form.hidden = true; $('#code-form').hidden = false; $('#code-form input').focus(); }
+    catch (error) { setError(authMessage(error)); button.disabled = false; }
+  };
+  $('#code-form').onsubmit = async event => {
+    event.preventDefault(); const form = event.currentTarget; const button = form.querySelector('button[type="submit"]');
+    if (!form.reportValidity()) return;
+    button.disabled = true; setError('');
+    try { await auth.confirmPhoneCode(new FormData(form).get('code')); }
+    catch (error) { setError(authMessage(error)); button.disabled = false; }
+  };
+  $('#change-phone').onclick = () => { auth.resetPhone(); $('#code-form').hidden = true; $('#phone-form').hidden = false; $('#phone-form button').disabled = false; setError(''); };
+  $('#google-login').onclick = async () => {
+    const button = $('#google-login'); button.disabled = true; setError('');
+    try { await auth.signInGoogle(); }
+    catch (error) { setError(authMessage(error)); if (button.isConnected) button.disabled = false; }
+  };
+}
+
+async function preparePhoto(file) {
+  if (!file || !['image/jpeg', 'image/png', 'image/webp'].includes(file.type) || file.size > 10000000) throw new Error('Choose a JPEG, PNG or WebP photo under 10 MB.');
+  const image = await createImageBitmap(file);
+  try {
+    const canvas = document.createElement('canvas'); canvas.width = canvas.height = 256;
+    const context = canvas.getContext('2d'); context.fillStyle = '#202328'; context.fillRect(0, 0, 256, 256);
+    const size = Math.min(image.width, image.height);
+    context.drawImage(image, (image.width - size) / 2, (image.height - size) / 2, size, size, 0, 0, 256, 256);
+    const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/jpeg', .86));
+    if (!blob) throw new Error('Could not prepare that photo.');
+    return blob;
+  } finally { image.close(); }
+}
+function showOnboarding() {
+  let photo = null; let photoUrl; let checkTimer; let revision = 0;
+  authScreen(`<h1>Make it yours.</h1><p>Your username is how people find you on LOLAN.</p><form id="profile-create" class="account-form"><label class="photo-choice"><span id="photo-preview" class="avatar">${esc(auth.user?.displayName?.slice(0, 1) || 'L')}</span><span>Choose profile photo<small>Optional · JPEG, PNG or WebP</small></span><input id="photo-file" type="file" accept="image/jpeg,image/png,image/webp"></label><label>Display name<input name="name" maxlength="60" required autocomplete="nickname" value="${esc(auth.user?.displayName || '')}"></label><label>Username<div class="username-field"><span>@</span><input id="username" name="username" pattern="[a-zA-Z][a-zA-Z0-9_]{2,23}" maxlength="24" minlength="3" required autocomplete="off" placeholder="rajola"></div></label><p id="username-state" class="form-hint">3–24 letters, numbers or underscores.</p><label>About you<textarea name="bio" maxlength="240" rows="2" placeholder="A little about you"></textarea></label><p id="profile-error" class="form-error" role="alert"></p><button class="primary-button auth-submit" type="submit">Create my profile</button></form><button id="switch-account" class="text-button">Use another Google account</button>`);
+  $('#switch-account').onclick = () => auth.signOut().catch(error => toast(error.message));
+  $('#photo-file').onchange = async event => {
+    const current = ++revision;
+    try { const prepared = await preparePhoto(event.target.files[0]); if (current !== revision || !$('#photo-preview')) return; photo = prepared; if (photoUrl) URL.revokeObjectURL(photoUrl); photoUrl = URL.createObjectURL(photo); $('#photo-preview').innerHTML = `<img src="${esc(photoUrl)}" alt="Selected profile photo">`; }
+    catch (error) { if ($('#profile-error')) $('#profile-error').textContent = error.message; }
+  };
+  $('#username').oninput = event => {
+    clearTimeout(checkTimer); const input = event.target.value; $('#username-state').textContent = '3–24 letters, numbers or underscores.';
+    if (!/^[a-z][a-z0-9_]{2,23}$/i.test(input)) return;
+    checkTimer = setTimeout(async () => {
+      try { const result = await auth.request(`/usernames/${encodeURIComponent(input)}`); if ($('#username')?.value === input) $('#username-state').textContent = result.available ? `@${result.username} is available.` : 'That username is already taken.'; }
+      catch (error) { if ($('#username')?.value === input) $('#username-state').textContent = error.message; }
+    }, 350);
+  };
+  $('#profile-create').onsubmit = async event => {
+    event.preventDefault(); const form = event.currentTarget; const button = form.querySelector('button[type="submit"]');
+    button.disabled = true; $('#profile-error').textContent = ''; clearTimeout(checkTimer);
+    try {
+      const values = new FormData(form);
+      await auth.request('/me', { method: 'POST', body: { username: values.get('username'), name: values.get('name'), bio: values.get('bio') } });
+      if (photo) { try { await auth.request('/me/avatar', { method: 'PUT', binaryBody: photo }); } catch { toast('Profile created. You can retry the photo from your profile.'); } }
+      if (photoUrl) URL.revokeObjectURL(photoUrl); await bootAccount(auth.user);
+    } catch (error) {
+      if (error.code === 'profile_exists') { await bootAccount(auth.user); return; }
+      if ($('#profile-error')) $('#profile-error').textContent = error.message;
+    } finally { if (button.isConnected) button.disabled = false; }
+  };
+}
+
+async function bootAccount(user) {
+  clearAccount(); const epoch = s.epoch;
+  if (!user) { showLogin(); return; }
+  authScreen('<span class="loading-ring" aria-hidden="true"></span><h1>Opening your account…</h1><p>This can take a moment when the server is starting.</p>');
+  try {
+    const result = await auth.request('/me'); if (epoch !== s.epoch) return;
+    if (!result.user) { showOnboarding(); return; }
+    s.self = result.user; s.users.set(result.user.id, result.user);
+    try { s.notify = localStorage.getItem(`lolan.notifications.${s.self.id}`) === 'true'; } catch { s.notify = false; }
+    $('#auth-view').hidden = true; $('#workspace').hidden = false;
+    await syncChats(); if (epoch !== s.epoch) return;
+    refreshPresence(); route(); connect();
+  } catch (error) {
+    if (epoch !== s.epoch) return;
+    $('#workspace').hidden = true;
+    authScreen(`<h1>Couldn’t open LOLAN.</h1><p>${esc(error.message)}</p><button id="retry-account" class="primary-button">Retry</button><button id="logout-account" class="text-button">Sign out</button>`);
+    $('#retry-account').onclick = () => bootAccount(auth.user);
+    $('#logout-account').onclick = () => auth.signOut().catch(error => toast(error.message));
+  }
+}
+
+function storeUsers(users) { for (const user of users || []) s.users.set(user.id, user); }
+async function syncChats() {
+  if (!s.self) return;
+  if (s.sync) return s.sync;
+  const epoch = s.epoch;
+  const promise = auth.request('/chats').then(result => {
+    if (epoch !== s.epoch) return;
+    storeUsers(result.users); s.chats = result.chats; renderList(); renderNav();
+  }).finally(() => { if (s.sync === promise) s.sync = null; });
+  s.sync = promise; return promise;
+}
+function queueRefresh() {
+  clearTimeout(refreshTimer); refreshTimer = setTimeout(() => syncChats().catch(error => toast(error.message)), 250);
+}
+function renderList() {
+  if (!s.self) return;
+  const query = s.search.trim().toLowerCase().replace(/^@/, '');
+  document.querySelectorAll('[data-filter]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.filter === s.filter)));
+  const found = s.chats.filter(chat => (s.filter === 'all' || (s.filter === 'unread' && chat.unread) || (s.filter === 'groups' && chat.kind === 'group') || (s.filter === 'contacts' && chat.kind !== 'group')) && `${chatName(chat)} ${peer(chat).username}`.toLowerCase().includes(query));
+  found.sort((a, b) => (s.pinned.has(b.id) ? 1 : 0) - (s.pinned.has(a.id) ? 1 : 0));
+  $('#chat-list').innerHTML = found.length ? found.map(chat => `<button class="chat-row${s.selected === chat.id ? ' active' : ''}" data-chat="${esc(chat.id)}" aria-label="${esc(chatName(chat))}"><span class="av-wrap">${avatar(chat.kind === 'group' ? { id: chat.id, name: chat.name } : peer(chat))}${chat.kind !== 'group' && s.online.has(peer(chat).id) ? '<i class="on-dot"></i>' : ''}</span><span class="row-content"><span class="row-top"><span class="row-name">${esc(chatName(chat))}</span><time class="row-time">${chat.lastMessage ? esc(fmt(chat.lastMessage.createdAt)) : ''}</time></span><span class="row-bottom"><span class="row-preview">${esc(preview(chat.lastMessage))}</span>${!chat.unread && chat.lastMessage && chat.lastMessage.senderId === s.self.id ? `<span class="message-status ${receiptState(chat, chat.lastMessage)}"></span>` : ''}${chat.unread ? `<span class="unread-badge">${Math.min(chat.unread, 99)}</span>` : ''}</span></span></button>`).join('') : `<div class="empty-list"><strong>${query ? 'No matching chats' : s.filter === 'unread' ? 'You’re all caught up' : 'Your conversations start here'}</strong>${query ? 'Try another name.' : s.filter === 'unread' ? 'No unread messages.' : 'Open Contacts to find someone by their @username.'}</div>`;
+  $('#chat-list').querySelectorAll('[data-chat]').forEach(button => button.onclick = () => { location.hash = `/chats/${button.dataset.chat}`; });
+  paintAvatars(); renderLiveRoom();
+}
+function renderNav() {
+  if (!s.self) return;
+  $('#floating-nav').innerHTML = `<a class="rail-brand desktop-only" href="#/chats" aria-label="LOLAN home">L</a>` + ['chats', 'signals', 'movies', 'calls'].map(name => `<a class="nav-item" href="#/${name}" title="${name}" aria-label="${name}" ${s.section === name ? 'aria-current="page"' : ''}>${icon(name)}<span class="nav-label">${name[0].toUpperCase() + name.slice(1)}</span></a>`).join('') + `<button class="nav-item desktop-only" id="rail-contacts" aria-label="Contacts" title="Contacts">${icon('contacts')}</button><button class="nav-item desktop-only" id="rail-groups" aria-label="Groups" title="Groups">${icon('group')}</button><span class="rail-spacer desktop-only"></span><button class="nav-item desktop-only" id="rail-settings" aria-label="Settings" title="Settings">${icon('settings')}<span class="nav-label">Settings</span></button><button class="nav-item rail-profile desktop-only" id="rail-profile" aria-label="Your profile" title="Your profile">${avatar(s.self)}</button>`;
+  $('#rail-contacts').onclick = showContacts; $('#rail-groups').onclick = features.groups;
+  $('#mobile-profile').innerHTML = avatar(s.self); $('#mobile-profile').onclick = () => { location.hash = '/account'; }; wireHeader();
+  $('#rail-settings').onclick = () => { location.hash = '/settings'; }; $('#rail-profile').onclick = () => showProfile(s.self); paintAvatars();
+}
+
+
+// ---- Live Watch Room card (detects an active room invite in recent chats) ----
+const roomCache = new Map();
+// ---- PWA install ----
+const isStandalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+const isIOS = () => /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+async function installApp() {
+  const p = window.__pwa && window.__pwa.prompt;
+  if (p) {
+    p.prompt(); const r = await p.userChoice.catch(() => ({})); window.__pwa.prompt = null;
+    if (r.outcome === 'accepted') toast('Installing LOLAN…');
+    renderInstall(); return;
+  }
+  const steps = isIOS()
+    ? ['Tap the <b>Share</b> button in Safari.', 'Scroll and choose <b>Add to Home Screen</b>.', 'Tap <b>Add</b>. LOLAN opens like a normal app.']
+    : ['Open your browser menu (the three dots).', 'Choose <b>Install app</b> or <b>Add to Home screen</b>.', 'Confirm. LOLAN opens full screen like an app.'];
+  sheet(`<h3 class="sheet-title">Install LOLAN</h3><ol class="inst-steps">${steps.map(t => `<li>${t}</li>`).join('')}</ol><p class="sheet-note">The install option appears only on a secure (HTTPS) site.</p>`);
+}
+function renderInstall() {
+  const slot = $('#install-slot'); if (!slot) return;
+  const show = !isStandalone() && lsg('lolan.installDismiss') !== '1' && (isIOS() || (window.__pwa && window.__pwa.prompt));
+  if (!show) { slot.innerHTML = ''; return; }
+  slot.innerHTML = `<div class="install-card"><span class="ic-logo">L</span><span class="ic-t"><strong>Install LOLAN</strong><small>Get the full-screen app on your home screen.</small></span><button type="button" id="install-go" class="ic-btn">Install</button><button type="button" id="install-x" class="ic-x" aria-label="Dismiss">${icon('close')}</button></div>`;
+  $('#install-go').onclick = () => installApp();
+  $('#install-x').onclick = () => { lss('lolan.installDismiss', '1'); slot.innerHTML = ''; };
+}
+addEventListener('lolan:pwa', () => { renderInstall(); const r = $('#st-install'); if (r && isStandalone()) r.remove(); });
+setTimeout(renderInstall, 0);
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.addEventListener('message', e => { if (e.data && e.data.type === 'open') { try { const h = new URL(e.data.url).hash; if (h) location.hash = h.slice(1); } catch { /* ignore */ } } });
+  if (location.protocol === 'https:' || location.hostname === 'localhost') addEventListener('load', () => { navigator.serviceWorker.register('./sw.js').catch(() => {}); });
+}
+
+function renderLiveRoom() {
+  const slot = $('#live-room-slot'); if (!slot) return;
+  let found = null;
+  for (const chat of s.chats) {
+    const m = (chat.lastMessage?.text || '').match(/lolan-cinema\/([\w-]+)/);
+    if (m && Date.now() - new Date(chat.lastMessage.createdAt) < 6 * 3600e3) { found = { token: m[1], chat }; break; }
+  }
+  if (!found) { slot.innerHTML = ''; return; }
+  const c = roomCache.get(found.token);
+  if (c === undefined) { roomCache.set(found.token, null); auth.request(`/rooms/${encodeURIComponent(found.token)}`).then(r => { roomCache.set(found.token, r.room); renderLiveRoom(); }).catch(() => roomCache.set(found.token, false)); return; }
+  if (!c) { slot.innerHTML = ''; return; }
+  const n = c.memberIds.filter(id => id !== s.self.id).length; if (!n) { slot.innerHTML = ''; return; }
+  const poster = c.movie.poster_path ? `https://image.tmdb.org/t/p/w154${c.movie.poster_path}` : '';
+  const people = c.memberIds.filter(id => id !== s.self.id).slice(0, 2).map(id => s.users.get(id)).filter(Boolean);
+  slot.innerHTML = `<a class="live-card" href="#/lolan-cinema/${esc(found.token)}"><span class="lc-avs">${people.map(avatar).join('')}</span><span class="lc-body"><strong>Live Watch Room</strong><small>${n} ${n === 1 ? 'friend' : 'friends'} watching ${esc(c.movie.title)}</small><em class="lc-live">LIVE</em></span>${poster ? `<img class="lc-poster" src="${esc(poster)}" alt="">` : ''}<span class="lc-chev">${icon('chev')}</span></a>`;
+  paintAvatars();
+}
+window.addEventListener('lolan:presence', () => { try { renderList(); } catch {} });
+async function refreshPresence() { try { const d = await auth.request('/presence'); s.online = new Set(d.online); window.dispatchEvent(new Event('lolan:presence')); } catch { /* presence is best-effort */ } }
+setInterval(() => { if (s.self && document.visibilityState === 'visible') refreshPresence(); }, 45000);
+function wireHeader() {
+  $('#toggle-search').innerHTML = icon('search');
+  $('#toggle-search').onclick = () => { if (s.section !== 'chats' || s.selected) location.hash = '/chats'; $('#chat-search').focus(); };
+}
+
+// ---- full-screen page system: consistent top bar, slide-in, history-aware back ----
+const Pages = {
+  stack: [], layer: null, lastBase: '/chats',
+  ensure() { if (!this.layer) { this.layer = document.createElement('div'); this.layer.id = 'page-layer'; document.body.append(this.layer); } return this.layer; },
+  open({ id, title = '', html = '', right = '', hash = false, bare = false, onClose }) {
+    this.close(id);
+    const el = document.createElement('section'); el.className = 'page' + (bare ? ' bare' : ''); el.dataset.page = id;
+    el.innerHTML = bare ? `<div class="page-body">${html}</div>` : `<header class="page-bar"><button class="pb-back" type="button" aria-label="Back">${icon('back')}</button><h2 class="pb-title">${esc(title)}</h2><span class="pb-right">${right}</span></header><div class="page-body">${html}</div>`;
+    this.ensure().append(el); void el.offsetWidth; el.classList.add('in');
+    const entry = { id, el, hash, onClose, depth: 0 };
+    if (!hash) { entry.depth = (history.state?.lolanDepth || 0) + 1; history.pushState({ lolanDepth: entry.depth }, ''); }
+    this.stack.push(entry); document.body.classList.add('has-overlay');
+    const back = el.querySelector('.pb-back'); if (back) back.onclick = () => this.dismiss(id);
+    return el;
+  },
+  dismiss(id) { const e = this.stack.find(x => x.id === id); if (!e) return; if (e.hash) location.hash = this.lastBase || '/chats'; else history.back(); },
+  close(id) {
+    const i = this.stack.findIndex(x => x.id === id); if (i < 0) return; const [e] = this.stack.splice(i, 1);
+    e.el.classList.remove('in'); e.el.classList.add('out'); setTimeout(() => e.el.remove(), 260);
+    try { e.onClose && e.onClose(); } catch {} if (!this.stack.length) document.body.classList.remove('has-overlay');
+  },
+  closeHash() { this.stack.filter(e => e.hash).forEach(e => this.close(e.id)); },
+  get(id) { return this.stack.find(x => x.id === id)?.el; }
+};
+window.addEventListener('popstate', () => { const d = history.state?.lolanDepth || 0; for (let i = Pages.stack.length - 1; i >= 0; i--) { const e = Pages.stack[i]; if (!e.hash && e.depth > d) Pages.close(e.id); else break; } });
+window.__pages = Pages;
+
+// ---- shared bottom sheet (Invite, Attachments, Delete confirmation, chat menu) ----
+function sheet(html) {
+  let d = document.getElementById('sheet-dialog');
+  if (!d) { d = document.createElement('dialog'); d.id = 'sheet-dialog'; document.body.append(d); d.addEventListener('click', e => { if (e.target === d) d.close(); }); }
+  d.innerHTML = `<div class="sheet-grip"></div>${html}`;
+  d.querySelectorAll('[data-close]').forEach(b => b.onclick = () => d.close());
+  if (!d.open) d.showModal(); return d;
+}
+function confirmSheet(title, text, action, label = 'Delete') {
+  return new Promise(resolve => {
+    const d = sheet(`<h3 class="sheet-title">${esc(title)}</h3><p class="sheet-text">${esc(text)}</p><div class="sheet-actions"><button class="btn-ghost" data-close>Cancel</button><button class="btn-danger" id="sheet-ok">${esc(label)}</button></div>`);
+    let done = false; d.onclose = () => { if (!done) resolve(false); };
+    $('#sheet-ok').onclick = () => { done = true; d.close(); resolve(true); };
+  }).then(ok => ok && action());
+}
+function startReply(chatId, id) {
+  const item = (s.messages.get(chatId) || []).find(m => m.id === id); if (!item || item.deleted) return;
+  s.reply = { id: item.id, text: item.text || 'Attachment', username: s.users.get(item.senderId)?.username || 'user' }; renderReply(); $('#message-input')?.focus();
+}
+// long-press / tap menu + swipe-to-reply
+function gestures(chatId, log) {
+  log.querySelectorAll('.message').forEach(row => {
+    const id = row.dataset.id, bubble = row.querySelector('.bubble'); if (!bubble || row.classList.contains('message-deleted') && false) return;
+    let sx = 0, sy = 0, dx = 0, mode = '', timer = 0, moved = false;
+    const clear = () => { clearTimeout(timer); timer = 0; };
+    row.addEventListener('touchstart', e => { const t = e.touches[0]; sx = t.clientX; sy = t.clientY; dx = 0; mode = ''; moved = false; clear(); timer = setTimeout(() => { if (!moved) { navigator.vibrate?.(12); mode = 'menu'; showMessageActions(chatId, id); } }, 480); }, { passive: true });
+    row.addEventListener('touchmove', e => { const t = e.touches[0]; const mx = t.clientX - sx, my = t.clientY - sy;
+      if (!mode && (Math.abs(mx) > 8 || Math.abs(my) > 8)) { moved = true; clear(); mode = Math.abs(mx) > Math.abs(my) * 1.4 && mx > 0 ? 'swipe' : 'scroll'; }
+      if (mode === 'swipe') { dx = Math.min(mx, 84); row.style.transition = 'none'; row.style.transform = `translateX(${dx}px)`; row.classList.toggle('swipe-ready', dx > 56); } }, { passive: true });
+    const end = () => { clear(); if (mode === 'swipe') { row.style.transition = 'transform .2s'; row.style.transform = ''; row.classList.remove('swipe-ready'); if (dx > 56) { navigator.vibrate?.(8); startReply(chatId, id); } } };
+    row.addEventListener('touchend', end); row.addEventListener('touchcancel', end);
+    row.addEventListener('contextmenu', e => { e.preventDefault(); showMessageActions(chatId, id); });
+    bubble.addEventListener('click', e => { if (mode === 'menu' || mode === 'swipe' || e.target.closest('a,button,audio,video,.vn,img,.file-card')) return; showMessageActions(chatId, id); });
+  });
+}
+const EMOJI = '😀 😂 🥹 😍 🥰 😘 😎 🤩 🥳 😭 😅 🤔 😮 😴 🙄 😡 👍 👏 🙌 🙏 💪 👀 🔥 ❤️ 💜 💙 💯 🎉 🎂 ☀️ 🍿 🎬 🎮 🚀 ✨ 💬 😉 😊 🤣 😢'.split(' ');
+function chatChrome(chat, user) {
+  const isGroup = chat.kind === 'group';
+  const paint = () => {
+    if (!$('#chat-profile')) return; const on = !isGroup && s.online.has(user.id);
+    const dot = $('.conversation-header .on-dot'); if (dot) dot.hidden = !on;
+    const pr = $('#peer-presence'); if (pr) { pr.textContent = isGroup ? `${chat.memberIds.length} members` : on ? 'Online' : 'Offline'; pr.dataset.on = on ? '1' : ''; }
+  };
+  setTimeout(paint, 0); const handler = () => paint(); window.addEventListener('lolan:presence', handler);
+  const guard = setInterval(() => { if (!$('#chat-profile')) { window.removeEventListener('lolan:presence', handler); clearInterval(guard); } }, 3000);
+  // emoji panel
+  const panel = $('#emoji-panel'); panel.innerHTML = EMOJI.map(e => `<button type="button">${e}</button>`).join('');
+  $('#emoji-button').onclick = () => { panel.hidden = !panel.hidden; };
+  panel.onclick = e => { const b = e.target.closest('button'); if (!b) return; const ta = $('#message-input'); const a = ta.selectionStart ?? ta.value.length, z = ta.selectionEnd ?? a; ta.value = ta.value.slice(0, a) + b.textContent + ta.value.slice(z); ta.selectionStart = ta.selectionEnd = a + b.textContent.length; ta.dispatchEvent(new Event('input')); ta.focus(); };
+  // ... menu
+  $('#chat-menu').onclick = () => {
+    const pinned = s.pinned.has(chat.id), muted = s.muted.has(chat.id);
+    const d = sheet(`<h3 class="sheet-title">${esc(chatName(chat))}</h3><div class="sheet-list"><button id="m-search">${icon('search')}Search in chat</button><button id="m-pin">${icon('star')}${pinned ? 'Unpin chat' : 'Pin chat'}</button><button id="m-mute">${icon(muted ? 'bell' : 'mutebell')}${muted ? 'Unmute notifications' : 'Mute notifications'}</button><button id="m-info">${icon('info')}${isGroup ? 'Group info' : 'Contact info'}</button></div>`);
+    $('#m-search').onclick = () => { d.close(); toggleInChatSearch(); };
+    $('#m-pin').onclick = () => { pinned ? s.pinned.delete(chat.id) : s.pinned.add(chat.id); lsSet('lolan.pinned', s.pinned); d.close(); renderList(); toast(pinned ? 'Chat unpinned.' : 'Chat pinned to the top.'); };
+    $('#m-mute').onclick = () => { muted ? s.muted.delete(chat.id) : s.muted.add(chat.id); lsSet('lolan.muted', s.muted); d.close(); toast(muted ? 'Notifications on.' : 'Chat muted on this device.'); };
+    $('#m-info').onclick = () => { d.close(); $('#chat-profile').click(); };
+  };
+}
+function toggleInChatSearch() {
+  let bar = $('#in-chat-search');
+  if (bar) { bar.remove(); $('#message-log').querySelectorAll('.message').forEach(m => m.hidden = false); return; }
+  bar = document.createElement('div'); bar.id = 'in-chat-search'; bar.className = 'in-chat-search';
+  bar.innerHTML = `${icon('search')}<input type="search" placeholder="Search in chat" aria-label="Search in chat"><button type="button" aria-label="Close search">${icon('close')}</button>`;
+  $('.conversation-header').after(bar); const input = bar.querySelector('input'); input.focus();
+  input.oninput = () => { const q = input.value.trim().toLowerCase(); $('#message-log').querySelectorAll('.message').forEach(m => { m.hidden = Boolean(q) && !m.textContent.toLowerCase().includes(q); }); };
+  bar.querySelector('button').onclick = toggleInChatSearch;
+}
+
+async function route() {
+  if (!s.self) return;
+  const parts = location.hash.replace(/^#\/?/, '').split('/'); const old = s.selected;
+  if (parts[0] === 'lolan-cinema' && parts[1]) { const cinemaToken = parts[1]; parts.splice(0, 2, 'movies', 'room', cinemaToken); }
+  if (['account', 'settings', 'contact'].includes(parts[0])) {
+    Pages.closeHash();
+    if (parts[0] === 'account') showAccount(); else if (parts[0] === 'settings') showSettings(); else showContactInfo(parts[1]);
+    return;
+  }
+  Pages.closeHash(); if (parts[0] !== 'movies' || parts[1] !== 'room') Pages.lastBase = location.hash.replace(/^#/, '') || '/chats';
+  s.section = ['movies', 'calls', 'signals'].includes(parts[0]) ? parts[0] : 'chats';
+  $('#chats-view').hidden = s.section !== 'chats'; $('#section-view').hidden = s.section === 'chats';
+  document.body.classList.toggle('mobile-chat-open', s.section === 'chats' && Boolean(parts[1]));
+  renderNav(); document.title = `LOLAN · ${s.section[0].toUpperCase() + s.section.slice(1)}`;
+  if (s.section !== 'chats') {
+    await features.section(s.section, parts);
+    return;
+  }
+  s.selected = parts[1] || ''; if (old !== s.selected) s.reply = null;
+  renderList(); renderConversation();
+  if (s.selected) { try { await loadMessages(s.selected); } catch (error) { toast(error.message); } }
+}
+
+// Messages are kept only in this signed-in page's memory. MongoDB is the
+// source of history; localStorage contains only a notification preference.
+function putMessage(chatId, message) {
+  if (s.hidden.has(message.id)) return;
+  const list = s.messages.get(chatId) || [];
+  const index = list.findIndex(item => item.id === message.id || (item.senderId === message.senderId && item.clientMessageId === message.clientMessageId));
+  if (index >= 0 && !list[index].local && message.local) return;
+  if (index >= 0 && !list[index].local && (list[index].revision || 0) > (message.revision || 0)) return;
+  const value = { ...message, tick: ++mutationTick };
+  if (index < 0) list.push(value); else list[index] = value;
+  list.sort((a, b) => a.createdAt.localeCompare(b.createdAt) || a.id.localeCompare(b.id));
+  s.messages.set(chatId, list);
+}
+
+async function loadMessages(chatId, older = false) {
+  if (!s.self || !chatId) return;
+  const key = `${chatId}:${older}`; if (loadingMessages.has(key)) return loadingMessages.get(key);
+  const epoch = s.epoch; const tick = mutationTick; const cursor = older ? s.older.get(chatId) : null;
+  if (older && !cursor) return;
+  const task = auth.request(`/chats/${encodeURIComponent(chatId)}/messages${cursor ? `?before=${encodeURIComponent(cursor)}` : ''}`).then(result => {
+    if (epoch !== s.epoch) return;
+    const log = s.selected === chatId ? $('#message-log') : null;
+    const oldHeight = log?.scrollHeight || 0; const oldTop = log?.scrollTop || 0;
+    // Preserve events that arrived while this HTTP history request was running.
+    const changed = (s.messages.get(chatId) || []).filter(item => older || item.local || item.tick > tick);
+    s.messages.set(chatId, []);
+    for (const message of result.messages) putMessage(chatId, message);
+    for (const message of changed) putMessage(chatId, message);
+    s.older.set(chatId, result.before);
+    renderMessages(chatId, !older);
+    if (older && log) log.scrollTop = oldTop + log.scrollHeight - oldHeight;
+    if (!older) markRead();
+  }).finally(() => { if (loadingMessages.get(key) === task) loadingMessages.delete(key); });
+  loadingMessages.set(key, task); return task;
+}
+
+function renderConversation() {
+  const chat = s.chats.find(item => item.id === s.selected);
+  if (!chat) {
+    $('#conversation').innerHTML = `<div class="live-empty"><span class="empty-monogram">L</span><h2>${s.selected ? 'Conversation unavailable' : 'A little closer, wherever you are.'}</h2><p>${s.selected ? 'Open a conversation from your chats, or find a contact.' : 'Find a contact by their LOLAN username and say hello.'}</p><button id="empty-contacts" class="primary-button">Find a contact</button><a class="text-button" href="#/chats">Your chats</a></div>`;
+    $('#empty-contacts').onclick = showContacts; return;
+  }
+  const user = peer(chat);
+  const isGroup = chat.kind === 'group';
+  $('#conversation').innerHTML = `<header class="conversation-header"><a class="icon-button back-chat" href="#/chats" aria-label="Back to chats">${icon('back')}</a><button id="chat-profile" class="profile-link ch-id" aria-label="Contact info"><span class="av-wrap">${avatar(isGroup ? { id: chat.id, name: chat.name } : user)}<i class="on-dot" ${!isGroup && s.online.has(user.id) ? '' : 'hidden'}></i></span><span class="conversation-person"><span class="person-name">${esc(chatName(chat))}</span></span></button><div class="conversation-actions"><button class="conversation-action" id="audio-call" aria-label="Audio call">${icon('calls')}</button><button class="conversation-action" id="video-call" aria-label="Video call">${icon('video')}</button><button class="conversation-action" id="chat-menu" aria-label="More">${icon('dots')}</button><button id="chat-info" hidden aria-hidden="true"></button></div></header><div id="message-log" class="message-log" aria-label="Messages" tabindex="0"></div><div id="typing-status" class="typing-status" role="status"></div><div class="composer-section"><div id="reply-container"></div><div id="emoji-panel" class="emoji-panel" hidden></div><form id="composer-form" class="composer"><button type="button" id="attach-button" class="composer-tool" aria-label="Attach">${icon('plus')}</button><button type="button" id="camera-button" class="composer-tool" aria-label="Camera">${icon('camera')}</button><button type="button" id="voice-button" class="composer-tool" aria-label="Voice note">${icon('mic')}</button><span class="msg-field"><textarea id="message-input" rows="1" maxlength="4000" aria-label="Message" placeholder="Message..."></textarea><button type="button" id="emoji-button" class="composer-tool" aria-label="Emoji">${icon('smile')}</button></span><button type="submit" class="send-button" aria-label="Send message">${icon('plane')}</button></form></div>`;
+  $('#chat-profile').onclick = $('#chat-info').onclick = () => { location.hash = `/contact/${user.id}`; };
+  chatChrome(chat, user);
+  features.mountChat(chat, user);
+  $('#message-input').value = s.drafts.get(chat.id) || '';
+  $('#message-input').oninput = event => {
+    s.drafts.set(chat.id, event.target.value); event.target.style.height = 'auto'; event.target.style.height = `${Math.min(event.target.scrollHeight, 112)}px`;
+    if (Date.now() - lastTyping > 2500) { lastTyping = Date.now(); sendTyping(Boolean(event.target.value)); }
+  };
+  $('#message-input').onkeydown = event => {
+    if (event.key === 'Enter' && !event.shiftKey && !event.isComposing) { event.preventDefault(); $('#composer-form').requestSubmit(); }
+  };
+  $('#composer-form').onsubmit = event => { event.preventDefault(); sendMessage(); };
+  $('#message-log').onscroll = markRead;
+  renderReply(); renderMessages(chat.id, true); paintAvatars();
+}
+
+function renderReply() {
+  if (!$('#reply-container')) return;
+  $('#reply-container').innerHTML = s.reply ? `<div class="reply-preview"><span><small>Replying to @${esc(s.reply.username)}</small><strong>${esc(s.reply.text)}</strong></span><button id="cancel-reply" class="icon-button reply-cancel" aria-label="Cancel reply">${icon('close')}</button></div>` : '';
+  if ($('#cancel-reply')) $('#cancel-reply').onclick = () => { s.reply = null; renderReply(); };
+}
+
+function renderMessages(chatId, bottom = false) {
+  if (s.section !== 'chats' || s.selected !== chatId || !$('#message-log')) return;
+  const log = $('#message-log'); const nearBottom = log.scrollHeight - log.scrollTop - log.clientHeight < 90;
+  const list = s.messages.get(chatId) || [];
+  let day = '';
+  log.innerHTML = (s.older.get(chatId) ? '<button id="load-older" class="text-button load-older">Load earlier messages</button>' : '') + list.map(message => {
+    const mine = message.senderId === s.self.id; const date = new Date(message.createdAt).toLocaleDateString([], { month: 'short', day: 'numeric', year: 'numeric' });
+    const divider = date === day ? '' : `<div class="day-divider">${esc(date)}</div>`; day = date;
+    const source = list.find(item => item.id === message.replyTo?.id);
+    const quoted = source?.deleted ? 'Message deleted' : message.replyTo?.text;
+    const reactions = new Map(); for (const reaction of message.reactions || []) reactions.set(reaction.emoji, (reactions.get(reaction.emoji) || 0) + 1);
+    const chatObj = s.chats.find(item => item.id === chatId); const rs = mine ? receiptState(chatObj, message) : '';
+    const meta = `<span class="bubble-meta"><time datetime="${esc(message.createdAt)}">${esc(fmt(message.createdAt))}</time>${message.edited && !message.deleted ? '<span>Edited</span>' : ''}${mine ? (message.local === 'failed' ? '<span class="failed-note">Not sent</span>' : `<span class="message-status ${message.local ? 'sent sending' : rs}" role="img" aria-label="${message.local ? 'Sending' : rs === 'seen' ? 'Seen' : rs === 'delivered' ? 'Delivered' : 'Sent'}"></span>`) : ''}</span>`;
+    const sender = chatObj?.kind === 'group' && !mine ? `<div class="sender-name">${esc(s.users.get(message.senderId)?.name || 'Member')}</div>` : '';
+    return divider + `<article class="message${mine ? ' mine' : ''}${message.deleted ? ' message-deleted' : ''}" data-id="${esc(message.id)}"><div class="bubble-wrap">${sender}<div class="bubble${message.deleted ? ' deleted-bubble' : ''}">${message.replyTo ? `<div class="reply-quote"><b>${esc(s.users.get(source?.senderId)?.name || '@' + message.replyTo.username)}</b><span>${esc(quoted)}</span></div>` : ''}<span class="btxt">${features.linkify(message.deleted ? 'Message deleted' : message.text)}</span>${features.mediaMarkup(message)}${meta}</div>${reactions.size ? `<div class="reaction-row">${[...reactions].map(([emoji, count]) => `<button class="reaction" data-react-message="${esc(message.id)}" data-emoji="${esc(emoji)}" aria-label="React ${esc(emoji)}">${esc(emoji)}${count > 1 ? ' ' + count : ''}</button>`).join('')}</div>` : ''}${message.local === 'failed' ? `<button class="retry-message" data-retry="${esc(message.id)}">Retry</button>` : ''}</div></article>`;
+  }).join('') || (loadingMessages.has(`${chatId}:false`) ? `<div class="msg-sk">${'<div class="sk-row"><span class="sk c"></span><span class="l"><span class="sk"></span><span class="sk"></span></span></div>'.repeat(4)}</div>` : `<div class="empty-list">Say hello to start this conversation.</div>`);
+  features.bindMedia(log);
+  gestures(chatId, log);
+  log.querySelectorAll('[data-retry]').forEach(button => button.onclick = () => deliver(chatId, button.dataset.retry));
+  log.querySelectorAll('[data-react-message]').forEach(button => button.onclick = () => react(chatId, button.dataset.reactMessage, button.dataset.emoji));
+  if ($('#load-older')) $('#load-older').onclick = async event => { event.target.disabled = true; try { await loadMessages(chatId, true); } catch (error) { toast(error.message); if (event.target.isConnected) event.target.disabled = false; } };
+  if (bottom || nearBottom) log.scrollTop = log.scrollHeight;
+}
+
+function sendMessage() {
+  const input = $('#message-input'); const content = input?.value.trim();
+  if (!content || !s.selected || content.length > 4000) return;
+  const nonce = crypto.randomUUID(); const chatId = s.selected;
+  putMessage(chatId, { id: `local-${nonce}`, chatId, senderId: s.self.id, clientMessageId: nonce, text: content, createdAt: new Date().toISOString(), local: 'sending', replyTo: s.reply ? { ...s.reply } : null, reactions: [] });
+  s.drafts.delete(chatId); input.value = ''; input.style.height = 'auto'; s.reply = null; renderReply(); sendTyping(false);
+  renderMessages(chatId, true); deliver(chatId, `local-${nonce}`);
+}
+
+async function deliver(chatId, messageId) {
+  const item = (s.messages.get(chatId) || []).find(message => message.id === messageId);
+  if (!item?.local || item.inflight) return;
+  item.inflight = true; item.local = 'sending'; renderMessages(chatId);
+  const epoch = s.epoch;
+  try {
+    const result = await auth.request(`/chats/${chatId}/messages`, { method: 'POST', body: { clientMessageId: item.clientMessageId, text: item.text, ...(item.replyTo ? { replyId: item.replyTo.id } : {}) } });
+    if (epoch !== s.epoch) return;
+    putMessage(chatId, result.message); renderMessages(chatId, true); queueRefresh(); markRead();
+  } catch (error) {
+    if (epoch !== s.epoch) return;
+    // A WebSocket acknowledgement may already have replaced this optimistic
+    // item even if the HTTP response was interrupted. Never mark that failed.
+    const pending = (s.messages.get(chatId) || []).find(message => message.id === messageId && message.local);
+    if (pending) { pending.inflight = false; pending.local = 'failed'; toast(error.message); renderMessages(chatId); }
+  }
+}
+
+async function markRead() {
+  if (document.visibilityState !== 'visible' || s.section !== 'chats') return;
+  const chatId = s.selected; const log = $('#message-log');
+  if (!chatId || !log || log.scrollHeight - log.scrollTop - log.clientHeight > 90) return;
+  const last = (s.messages.get(chatId) || []).filter(item => !item.local).at(-1);
+  if (!last || readPositions.get(chatId) === last.id) return;
+  const epoch = s.epoch; readPositions.set(chatId, last.id);
+  try {
+    await auth.request(`/chats/${chatId}/read`, { method: 'PUT', body: { messageId: last.id } });
+    if (epoch !== s.epoch) return;
+    const chat = s.chats.find(item => item.id === chatId); if (chat) chat.unread = 0; renderList();
+  } catch { if (epoch === s.epoch && readPositions.get(chatId) === last.id) readPositions.delete(chatId); }
+}
+
+async function react(chatId, messageId, emoji) {
+  const item = (s.messages.get(chatId) || []).find(message => message.id === messageId); if (!item || item.deleted) return;
+  const selected = item.reactions?.some(reaction => reaction.userId === s.self.id && reaction.emoji === emoji);
+  const epoch = s.epoch;
+  try {
+    const result = await auth.request(`/chats/${chatId}/messages/${messageId}/reaction`, { method: 'PUT', body: { emoji: selected ? '' : emoji } });
+    if (epoch !== s.epoch) return; putMessage(chatId, result.message); renderMessages(chatId);
+  } catch (error) { if (epoch === s.epoch) toast(error.message); }
+}
+
+function showMessageActions(chatId, messageId) {
+  const item = (s.messages.get(chatId) || []).find(message => message.id === messageId); if (!item) return;
+  const mine = item.senderId === s.self.id; const epoch = s.epoch;
+  const element = dialog('message', heading('Message', 'message-title') + `<p class="action-excerpt">${esc(item.deleted ? 'Message deleted' : item.text)}</p><div class="message-action-list">${!item.deleted ? `<button id="reply-action">${icon('reply')}Reply</button><button id="copy-action">Copy text</button><div class="reaction-picker">${['👍', '❤️', '😂', '👏', '😮', '😢'].map(emoji => `<button data-reaction="${emoji}" aria-label="React ${emoji}">${emoji}</button>`).join('')}</div>${mine ? `<button id="edit-action">${icon('edit')}Edit message</button>` : ''}` : ''}<button id="delete-me">${icon('trash')}Delete for me</button>${mine && !item.deleted ? `<button id="delete-all" class="danger-action">${icon('trash')}Delete for everyone</button>` : ''}</div><p class="form-error" id="action-error" role="alert"></p>`);
+  if ($('#reply-action')) $('#reply-action').onclick = () => { element.close(); startReply(chatId, item.id); };
+  if ($('#copy-action')) $('#copy-action').onclick = async () => { try { await navigator.clipboard.writeText(item.text); element.close(); toast('Copied.'); } catch { toast('Copy is unavailable in this browser. You can select the message text.'); } };
+  element.querySelectorAll('[data-reaction]').forEach(button => button.onclick = () => { element.close(); react(chatId, messageId, button.dataset.reaction); });
+  if ($('#edit-action')) $('#edit-action').onclick = () => {
+    element.innerHTML = heading('Edit message', 'message-title') + `<form id="edit-form" class="account-form"><label>Message<textarea id="edit-content" maxlength="4000" required rows="4">${esc(item.text)}</textarea></label><p id="action-error" class="form-error" role="alert"></p><button class="primary-button" type="submit">Save changes</button></form>`;
+    element.querySelector('[data-close]').onclick = () => element.close();
+    $('#edit-form').onsubmit = async event => {
+      event.preventDefault(); const button = event.currentTarget.querySelector('button'); button.disabled = true;
+      try { const result = await auth.request(`/chats/${chatId}/messages/${messageId}`, { method: 'PATCH', body: { text: $('#edit-content').value } }); if (epoch !== s.epoch) return; putMessage(chatId, result.message); element.close(); renderMessages(chatId); queueRefresh(); }
+      catch (error) { if (epoch === s.epoch && $('#action-error')) $('#action-error').textContent = error.message; }
+      finally { button.disabled = false; }
+    };
+  };
+  const remove = scope => async event => {
+    const ok = await new Promise(res => { element.close(); const d = sheet(`<h3 class="sheet-title">${scope === 'everyone' ? 'Delete for everyone?' : 'Delete for you?'}</h3><p class="sheet-text">${scope === 'everyone' ? 'Copies already seen or saved cannot be recalled.' : 'This hides the message from your account only.'}</p><div class="sheet-actions"><button class="btn-ghost" data-close>Cancel</button><button class="btn-danger" id="del-ok">Delete</button></div>`); let done = false; d.onclose = () => { if (!done) res(false); }; $('#del-ok').onclick = () => { done = true; d.close(); res(true); }; });
+    if (!ok) return;
+    const button = event.currentTarget; button.disabled = true;
+    try {
+      const result = await auth.request(`/chats/${chatId}/messages/${messageId}?scope=${scope}`, { method: 'DELETE' });
+      if (epoch !== s.epoch) return;
+      if (scope === 'me') hideMessage(chatId, messageId); else putMessage(chatId, result.message);
+      renderMessages(chatId); queueRefresh();
+    } catch (error) { if (epoch === s.epoch) toast(error.message); if (false && $('#action-error')) $('#action-error').textContent = error.message; }
+    finally { button.disabled = false; }
+  };
+  $('#delete-me').onclick = remove('me'); if ($('#delete-all')) $('#delete-all').onclick = remove('everyone');
+}
+
+function hideMessage(chatId, id) { s.hidden.add(id); s.messages.set(chatId, (s.messages.get(chatId) || []).filter(item => item.id !== id)); }
+
+function disconnect() {
+  clearTimeout(s.reconnect); s.reconnect = null;
+  const socket = s.socket; s.socket = null; socket?.close();
+}
+function sendTyping(active) { if (s.socket?.readyState === WebSocket.OPEN && s.socket.authenticated && s.selected) s.socket.send(JSON.stringify({ type: 'typing', chatId: s.selected, active })); }
+function connect() {
+  if (!s.self || s.socket) return;
+  const url = new URL('/ws', auth.server); url.protocol = url.protocol === 'https:' ? 'wss:' : 'ws:';
+  const socket = new WebSocket(url); s.socket = socket; const epoch = s.epoch;
+  $('#connection-state').textContent = 'Connecting…';
+  socket.onopen = async () => {
+    try { const token = await auth.token(); if (s.socket === socket && socket.readyState === WebSocket.OPEN) socket.send(JSON.stringify({ type: 'auth', token })); }
+    catch { socket.close(); }
+  };
+  socket.onerror = () => {}; // The close handler owns retries and user status.
+  socket.onclose = event => {
+    if (s.socket !== socket || epoch !== s.epoch) return;
+    s.socket = null;
+    if (event.code === 4008) { $('#connection-state').textContent = 'Close another LOLAN tab, then reload.'; return; }
+    $('#connection-state').textContent = 'Reconnecting…';
+    s.reconnect = setTimeout(() => connect(), Math.min(30000, 1000 * 2 ** Math.min(retryCount++, 5)) + Math.random() * 500);
+  };
+  socket.onmessage = event => {
+    if (s.socket !== socket || epoch !== s.epoch) return;
+    let data; try { data = JSON.parse(event.data); } catch { return; }
+    if (data.type === 'ready') {
+      if (data.userId !== s.self.id) { socket.close(); return; }
+      socket.authenticated = true; retryCount = 0; $('#connection-state').textContent = 'Online/Connected'; $('#connection-state').dataset.ok = '1';
+      syncChats().then(async () => {
+        if (epoch !== s.epoch) return;
+        if (s.selected && s.section === 'chats') { if (!$('#message-log')) renderConversation(); await loadMessages(s.selected); }
+      }).catch(error => { if (epoch === s.epoch) toast(error.message); }); return;
+    }
+    if (!socket.authenticated) return;
+    features.event(data);
+    if (['message.created', 'message.updated'].includes(data.type) && data.message) {
+      const known = (s.messages.get(data.chatId) || []).some(item => item.id === data.message.id);
+      putMessage(data.chatId, data.message); renderMessages(data.chatId); markRead(); queueRefresh();
+      if (data.type === 'message.created' && !known && data.message.senderId !== s.self.id) notifyMessage(data);
+    } else if (data.type === 'message.hidden') { hideMessage(data.chatId, data.messageId); renderMessages(data.chatId); queueRefresh(); }
+    else if (data.type === 'chats.changed') queueRefresh();
+    else if (data.type === 'chats.read') { if (data.userId && data.userId !== s.self.id) { s.seenAt.set(data.chatId, Date.now()); renderMessages(data.chatId); } else { const chat = s.chats.find(item => item.id === data.chatId); if (chat) chat.unread = 0; } renderList(); }
+    else if (data.type === 'typing' && data.chatId === s.selected && $('#typing-status')) {
+      clearTimeout(typingTimer); $('#typing-status').classList.toggle('is-typing',data.active === true); $('#typing-status').textContent = data.active ? `@${s.users.get(data.userId)?.username || 'Contact'} is typing` : '';
+      typingTimer = setTimeout(() => { if ($('#typing-status')) { $('#typing-status').textContent = ''; $('#typing-status').classList.remove('is-typing'); } }, 4000);
+    }
+  };
+}
+
+function notifyMessage(event) {
+  if (s.muted.has(event.chatId)) return;
+  if (!s.notify || document.visibilityState === 'visible' || !('Notification' in window) || Notification.permission !== 'granted') return;
+  try {
+    const notification = new Notification('New message on LOLAN', { body: `@${s.users.get(event.message.senderId)?.username || 'A contact'} sent you a message.`, tag: `lolan-${event.chatId}` });
+    notification.onclick = () => { window.focus(); location.hash = `/chats/${event.chatId}`; notification.close(); };
+    setTimeout(() => notification.close(), 12000);
+  } catch { /* Some mobile browsers require service-worker push instead. */ }
+}
+
+async function openDirect(user) {
+  const epoch = s.epoch;
+  try {
+    const result = await auth.request('/chats/direct', { method: 'POST', body: { userId: user.id } });
+    if (epoch !== s.epoch) return;
+    storeUsers(result.users); s.chats = [result.chat, ...s.chats.filter(item => item.id !== result.chat.id)];
+    document.querySelectorAll('dialog[open]').forEach(element => element.close());
+    const hash = `#/chats/${result.chat.id}`;
+    if (location.hash === hash) route(); else location.hash = hash;
+    renderList();
+  } catch (error) { if (epoch === s.epoch) toast(error.message); }
+}
+
+async function saveContact(user, save) {
+  const epoch = s.epoch;
+  await auth.request(`/contacts/${encodeURIComponent(user.id)}`, { method: save ? 'PUT' : 'DELETE' });
+  if (epoch !== s.epoch) return;
+  if (save) s.contacts.add(user.id); else s.contacts.delete(user.id);
+  toast(save ? 'Contact saved.' : 'Contact removed.');
+}
+
+async function showContacts() {
+  const epoch = s.epoch;
+  const element = dialog('contact', heading('Contacts', 'contact-title') + `<label class="search-box">${icon('search')}<input id="contact-search" type="search" placeholder="Find @username" aria-label="Find a LOLAN username" maxlength="25" autocomplete="off"></label><button id="contact-newgroup" class="gp-add" type="button" style="margin:12px 0 4px">${icon('users')}<span>New group</span></button><p id="contact-status" class="form-hint"></p><div id="contact-results" class="contact-list">${'<div class="sk-row"><span class="sk c"></span><span class="l"><span class="sk"></span><span class="sk"></span></span></div>'.repeat(4)}</div>`);
+  $('#contact-newgroup').onclick = () => { element.close(); features.groups(); };
+  let timer; let revision = 0; let saved = [];
+  const draw = users => {
+    if (epoch !== s.epoch || !element.open || !$('#contact-results')) return;
+    storeUsers(users);
+    $('#contact-results').innerHTML = users.map(user => `<div class="live-contact"><button class="contact-row" data-person="${esc(user.id)}">${avatar(user)}<span><strong>${esc(user.name)}</strong><span class="person-handle">@${esc(user.username)}</span></span></button><button class="icon-button" data-open="${esc(user.id)}" aria-label="Message ${esc(user.name)}" title="Message">${icon('chats')}</button></div>`).join('');
+    element.querySelectorAll('[data-person]').forEach(button => button.onclick = () => { element.close(); showProfile(s.users.get(button.dataset.person)); });
+    element.querySelectorAll('[data-open]').forEach(button => button.onclick = async () => { button.disabled = true; await openDirect(s.users.get(button.dataset.open)); if (button.isConnected) button.disabled = false; });
+    paintAvatars();
+  };
+  $('#contact-search').oninput = event => {
+    clearTimeout(timer); const current = ++revision; const query = event.target.value.trim().replace(/^@/, '');
+    if (!query) { draw(saved); $('#contact-status').textContent = saved.length ? 'Saved contacts' : 'Search a username to find your first contact.'; return; }
+    if (query.length < 2) { draw([]); $('#contact-status').textContent = 'Enter at least two characters.'; return; }
+    $('#contact-status').textContent = 'Searching…';
+    timer = setTimeout(async () => {
+      try {
+        const result = await auth.request(`/users?q=${encodeURIComponent(query)}`);
+        if (epoch !== s.epoch || current !== revision || !element.open || !$('#contact-status')) return;
+        draw(result.users); $('#contact-status').textContent = result.users.length ? 'Select a profile or start a chat.' : 'No matching usernames.';
+      } catch (error) { if (epoch === s.epoch && current === revision && $('#contact-status')) $('#contact-status').textContent = error.message; }
+    }, 350);
+  };
+  element.addEventListener('close', () => clearTimeout(timer), { once: true });
+  try {
+    const result = await auth.request('/contacts'); if (epoch !== s.epoch) return;
+    saved = result.users; s.contacts = new Set(saved.map(user => user.id)); storeUsers(saved);
+    if (revision === 0 && element.open && $('#contact-status')) { draw(saved); $('#contact-status').textContent = saved.length ? 'Saved contacts' : 'Search a username to find your first contact.'; }
+  } catch (error) { if (epoch === s.epoch && element.open && $('#contact-status')) $('#contact-status').textContent = error.message; }
+}
+
+// ================= Full-screen pages: Contact Info · My Account · Settings =================
+const lsg = k => { try { return localStorage.getItem(k); } catch { return null; } };
+const lss = (k, v) => { try { localStorage.setItem(k, v); } catch { /* preference stays in memory only */ } };
+function showProfile(user) { if (!user || !s.self) return; location.hash = user.id === s.self.id ? '/account' : `/contact/${user.id}`; }
+async function directChat(user) {
+  const found = s.chats.find(c => c.kind !== 'group' && c.memberIds.includes(user.id)); if (found) return found;
+  const result = await auth.request('/chats/direct', { method: 'POST', body: { userId: user.id } });
+  storeUsers(result.users); s.chats = [result.chat, ...s.chats.filter(i => i.id !== result.chat.id)]; renderList(); return result.chat;
+}
+const guard = fn => async (...a) => { try { return await fn(...a); } catch (e) { toast(e.message || 'Please try again.'); } };
+function showContactInfo(id) {
+  const user = s.users.get(id); if (!user) { toast('Contact not found.'); location.hash = '/chats'; return; }
+  const epoch = s.epoch, urls = [];
+  const chat = s.chats.find(c => c.kind !== 'group' && c.memberIds.includes(id));
+  const el = Pages.open({ id: 'contact', hash: true, title: 'Contact Info', onClose: () => urls.forEach(u => URL.revokeObjectURL(u)), html: `<div class="ci"><div class="ci-hero"><span class="av-wrap big">${avatar(user)}<i class="on-dot" ${s.online.has(id) ? '' : 'hidden'}></i></span><h2>${esc(user.name)}</h2><p class="ci-un">@${esc(user.username)}</p>${user.bio ? `<p class="ci-bio">${esc(user.bio)}</p>` : ''}</div>
+<div class="ci-actions"><button data-a="msg">${icon('chat')}<span>Message</span></button><button data-a="audio">${icon('calls')}<span>Audio</span></button><button data-a="video">${icon('video')}<span>Video</span></button><button data-a="watch">${icon('movies')}<span>Watch Together</span></button></div>
+<section class="card ci-card"><button class="ci-h" id="ci-media"><strong>Shared Media &amp; Links</strong><span id="ci-count">…</span>${icon('chev')}</button><div class="ci-thumbs" id="ci-thumbs"><span class="sk"></span><span class="sk"></span><span class="sk"></span><span class="sk"></span></div></section>
+<section class="card ci-card"><h3>Settings &amp; Notifications</h3><label class="ci-row"><span class="ci-ic">${icon('mutebell')}</span><span class="ci-t"><strong>Mute Notifications</strong><small>${chat ? 'Mute alerts for this contact' : 'Start a chat to mute alerts'}</small></span><input type="checkbox" id="ci-mute" aria-label="Mute notifications" ${chat && s.muted.has(chat.id) ? 'checked' : ''} ${chat ? '' : 'disabled'}></label><button type="button" class="ci-row ci-link" data-soon="Custom notification sounds are coming soon."><span class="ci-ic">${icon('bell')}</span><span class="ci-t"><strong>Custom Notifications</strong></span>${icon('chev')}</button><button type="button" class="ci-row ci-link" data-soon="Starred messages are coming soon."><span class="ci-ic">${icon('star')}</span><span class="ci-t"><strong>Starred Messages</strong></span>${icon('chev')}</button></section>
+<section class="card ci-card"><div class="ci-h static"><strong>Shared Watch Rooms</strong><span id="ci-rooms-n"></span></div><div class="ci-chips" id="ci-rooms"><span class="sk" style="height:44px;width:160px;border-radius:12px"></span></div></section>
+<section class="card ci-card"><div class="ci-row"><span class="ci-ic">${icon('lock')}</span><span class="ci-t"><strong>Encryption</strong><small>TLS Encrypted · E2EE Coming Soon</small></span></div><button class="ci-row danger" id="ci-block"><span class="ci-ic">${icon('warn')}</span><strong>Block ${esc(user.name)}</strong></button><button class="ci-row danger" id="ci-remove"><span class="ci-ic">${icon('trash')}</span><strong id="ci-remove-t">Remove Contact</strong></button></section></div>` });
+  const q = sel => el.querySelector(sel);
+  paintAvatars();
+  q('.ci-actions').onclick = guard(async e => { const b = e.target.closest('[data-a]'); if (!b) return; const a = b.dataset.a;
+    if (a === 'msg') return openDirect(user);
+    if (a === 'watch') return features.watchWith(user);
+    const c = await directChat(user); return features.startCall(c.id, a); });
+  el.querySelectorAll('[data-soon]').forEach(b => b.onclick = () => toast(b.dataset.soon));
+  if (chat) q('#ci-mute').onchange = e => { e.target.checked ? s.muted.add(chat.id) : s.muted.delete(chat.id); lsSet('lolan.muted', s.muted); toast(e.target.checked ? 'Chat muted on this device.' : 'Notifications on.'); };
+  // contact state
+  const setRemoveLabel = () => { const t = q('#ci-remove-t'); if (t) t.textContent = s.contacts.has(id) ? 'Remove Contact' : 'Add Contact'; };
+  setRemoveLabel(); auth.request('/contacts').then(r => { if (epoch !== s.epoch) return; s.contacts = new Set(r.users.map(u => u.id)); setRemoveLabel(); }).catch(() => {});
+  q('#ci-remove').onclick = guard(async () => {
+    if (!s.contacts.has(id)) { await saveContact(user, true); setRemoveLabel(); return; }
+    await confirmSheet(`Remove ${user.name}?`, 'They stay in your chats but are no longer a saved contact.', guard(async () => { await saveContact(user, false); setRemoveLabel(); }), 'Remove');
+  });
+  q('#ci-block').onclick = () => confirmSheet(`Block ${user.name}?`, 'They won’t be able to message or call you.', guard(async () => {
+    try { await auth.request(`/blocks/${encodeURIComponent(id)}`, { method: 'PUT' }); toast(`${user.name} blocked.`); }
+    catch { toast('Blocking isn’t available on this server yet.'); }
+  }), 'Block');
+  // shared media / links / rooms from the conversation
+  (async () => {
+    if (chat && !(s.messages.get(chat.id) || []).length) { try { await loadMessages(chat.id); } catch { /* shows empty state */ } }
+    if (epoch !== s.epoch || !q('#ci-thumbs')) return;
+    const msgs = chat ? (s.messages.get(chat.id) || []).filter(m => !m.deleted) : [];
+    const imgs = msgs.filter(m => m.attachment?.kind === 'image'), files = msgs.filter(m => m.attachment && !['image', 'audio', 'video'].includes(m.attachment.kind)), vids = msgs.filter(m => m.attachment?.kind === 'video');
+    const links = msgs.filter(m => /https?:\/\/[^\s]+/i.test(m.text || '') && !/lolan-cinema\//.test(m.text));
+    q('#ci-count').textContent = imgs.length + vids.length + files.length + links.length;
+    const tiles = [];
+    for (const m of imgs.slice(-2).reverse()) tiles.push(`<button class="ci-t-img" data-att="${esc(m.attachment.id)}" aria-label="Photo"><span class="sk"></span></button>`);
+    tiles.push(`<button class="ci-t-ic" data-k="links" aria-label="Links">${icon('link')}${links.length ? `<small>${links.length}</small>` : ''}</button>`, `<button class="ci-t-ic" data-k="files" aria-label="Documents">${icon('doc')}${files.length ? `<small>${files.length}</small>` : ''}</button>`);
+    q('#ci-thumbs').innerHTML = tiles.join('');
+    q('#ci-thumbs').querySelectorAll('[data-att]').forEach(b => auth.request(`/uploads/${b.dataset.att}`, { blob: true }).then(blob => { const u = URL.createObjectURL(blob); urls.push(u); b.innerHTML = `<img alt="" src="${u}">`; }).catch(() => {}));
+    const open = () => {
+      const d = sheet(`<h3 class="sheet-title">Shared with ${esc(user.name.split(' ')[0])}</h3>${imgs.length + vids.length + files.length + links.length ? '' : '<p class="sheet-text">Nothing shared yet. Photos, files and links from your chat appear here.</p>'}${links.length ? `<div class="sec-label" style="padding:8px 0">Links</div><div class="sheet-list">${links.slice(-8).reverse().map(m => `<button data-open="${esc((m.text.match(/https?:\/\/[^\s]+/i) || [''])[0])}">${icon('link')}<span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc((m.text.match(/https?:\/\/[^\s]+/i) || [''])[0])}</span></button>`).join('')}</div>` : ''}${files.length ? `<div class="sec-label" style="padding:8px 0">Documents</div><div class="sheet-list">${files.slice(-8).reverse().map(m => `<button data-dl="${esc(m.attachment.id)}" data-name="${esc(m.attachment.name)}">${icon('doc')}<span>${esc(m.attachment.name)}</span></button>`).join('')}</div>` : ''}`);
+      d.querySelectorAll('[data-open]').forEach(b => b.onclick = () => window.open(b.dataset.open, '_blank', 'noopener'));
+      d.querySelectorAll('[data-dl]').forEach(b => b.onclick = guard(async () => { const blob = await auth.request(`/uploads/${b.dataset.dl}?download=1`, { blob: true }); const u = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = u; a.download = b.dataset.name || 'download'; a.click(); setTimeout(() => URL.revokeObjectURL(u), 10000); }));
+    };
+    q('#ci-media').onclick = open; q('#ci-thumbs').onclick = e => { if (e.target.closest('[data-k],[data-att]')) open(); };
+    // shared watch rooms
+    const tokens = [...new Set(msgs.map(m => (m.text || '').match(/lolan-cinema\/([\w-]+)/)?.[1]).filter(Boolean))].slice(-6).reverse();
+    q('#ci-rooms-n').textContent = tokens.length ? `${tokens.length} shared` : '';
+    if (!tokens.length) { q('#ci-rooms').innerHTML = '<button class="ci-chip" id="ci-start-room">' + icon('play') + 'Start a Watch Room</button>'; q('#ci-start-room').onclick = () => features.watchWith(user); return; }
+    q('#ci-rooms').innerHTML = tokens.map(t => `<a class="ci-chip" href="#/lolan-cinema/${esc(t)}" data-t="${esc(t)}"><span class="ci-play">${icon('play')}</span><span class="rt">Watch Room</span></a>`).join('');
+    tokens.forEach(t => auth.request(`/rooms/${encodeURIComponent(t)}`).then(r => { const n = q(`[data-t="${t}"] .rt`); if (n) n.textContent = r.room.movie.title; }).catch(() => { const c = q(`[data-t="${t}"]`); if (c) c.classList.add('gone'); }));
+  })();
+}
+function showAccount() {
+  const me = s.self, epoch = s.epoch; let photo = null;
+  const acct = auth.account || ''; const isMail = acct.includes('@');
+  const el = Pages.open({ id: 'account', hash: true, title: 'My Account', html: `<div class="acct"><div class="acct-hero"><button class="acct-av" id="acct-photo" aria-label="Change profile photo"><span class="ringed unseen big">${avatar(me)}</span><i class="cam-badge">${icon('camera')}</i></button><h2 id="acct-name">${esc(me.name)}</h2><p class="ci-un">@${esc(me.username)}</p></div>
+<section class="card form-card"><h3>Profile info</h3><label>Display Name<span class="inp"><input id="a-name" maxlength="60" value="${esc(me.name)}" autocomplete="name"><i>${icon('edit')}</i></span></label><label>Username<span class="inp ro"><input value="@${esc(me.username)}" readonly aria-readonly="true"><i>${icon('lock')}</i></span></label><label>About You<span class="inp"><textarea id="a-bio" maxlength="240" rows="2" placeholder="Say something about you">${esc(me.bio || '')}</textarea></span></label></section>
+<section class="card form-card"><h3>Account details</h3><label>${isMail ? 'Account Email' : 'Phone Number'}<span class="inp ro"><input value="${esc(acct || 'Signed in')}" readonly aria-readonly="true"><i>${icon('shield')}</i></span></label></section><p id="a-err" class="form-error" role="alert"></p></div>
+<div class="acct-foot"><button class="btn-primary" id="a-save">Save Changes</button><button class="ci-row set-link" id="a-settings"><span class="ci-ic">${icon('settings')}</span><strong>App Settings</strong>${icon('chev')}</button></div>` });
+  paintAvatars(); const q = sel => el.querySelector(sel);
+  q('#acct-photo').onclick = guard(async () => {
+    const f = await new Promise(res => { const i = document.createElement('input'); i.type = 'file'; i.accept = 'image/jpeg,image/png,image/webp'; i.hidden = true; i.onchange = () => { res(i.files[0] || null); i.remove(); }; i.oncancel = () => { res(null); i.remove(); }; document.body.append(i); i.click(); });
+    if (!f) return; photo = await preparePhoto(f); const u = URL.createObjectURL(f); q('.acct-av .avatar').innerHTML = `<img src="${u}" alt="">`; toast('Photo ready. Tap Save Changes.');
+  });
+  q('#a-settings').onclick = () => { location.hash = '/settings'; };
+  q('#a-save').onclick = async () => {
+    const b = q('#a-save'); b.disabled = true; b.textContent = 'Saving…'; q('#a-err').textContent = ''; let saved = false;
+    try {
+      const name = q('#a-name').value.trim(); if (!name) throw new Error('Display name can’t be empty.');
+      const result = await auth.request('/me', { method: 'PATCH', body: { name, bio: q('#a-bio').value } }); if (epoch !== s.epoch) return;
+      s.self = result.user; storeUsers([result.user]); saved = true;
+      if (photo) { const up = await auth.request('/me/avatar', { method: 'PUT', binaryBody: photo }); if (epoch !== s.epoch) return; s.self = up.user; storeUsers([up.user]); photo = null; }
+      renderNav(); renderList(); q('#acct-name').textContent = s.self.name; toast('Profile updated.');
+    } catch (error) { if (epoch === s.epoch) { q('#a-err').textContent = `${saved ? 'Name and bio saved. Photo: ' : ''}${error.message}`; renderNav(); } }
+    finally { b.disabled = false; b.textContent = 'Save Changes'; }
+  };
+}
+const OPEN_THEMES = [['obsidian', 'Obsidian Pulse', 'Electric indigo glow · default', 'radial-gradient(circle at 50% 40%,#6366F1aa,#09090B 70%)'], ['cinema', 'Midnight Cinema', 'Marquee crimson haze', 'radial-gradient(circle at 50% 40%,#be123c99,#2a1030 55%,#09090B)'], ['aurora', 'Aurora Lounge', 'Emerald and violet drift', 'radial-gradient(circle at 25% 25%,#34D39988,transparent 55%),radial-gradient(circle at 80% 80%,#7c3aed88,#09090B 65%)']];
+function showSettings() {
+  const me = s.self, epoch = s.epoch;
+  const themeName = () => (OPEN_THEMES.find(t => t[0] === (lsg('lolan.openTheme') || 'obsidian')) || OPEN_THEMES[0])[1];
+  const el = Pages.open({ id: 'settings', hash: true, title: 'Settings', html: `<div class="st"><button class="card st-prof" id="st-prof">${avatar(me)}<span><strong>${esc(me.name)}</strong><small>@${esc(me.username)}</small></span>${icon('chev')}</button>
+<div class="st-h">Appearance &amp; effects</div><section class="card st-card"><button class="st-row" id="st-theme"><span class="ci-ic">${icon('palette')}</span><strong>Opening Theme</strong><span class="val-pill" id="st-theme-v">${esc(themeName())}</span>${icon('chev')}</button><label class="st-row"><span class="ci-ic">${icon('image')}</span><span class="ci-t"><strong>Chat Screen Effects</strong><small>Reactive emoji animations</small></span><input type="checkbox" id="st-fx" aria-label="Chat Screen Effects" ${lsg('lolan.fx') !== 'off' ? 'checked' : ''}></label></section>
+<div class="st-h">Notifications &amp; privacy</div><section class="card st-card"><label class="st-row"><span class="ci-ic">${icon('bell')}</span><strong>Browser Notifications</strong><input type="checkbox" id="st-notify" aria-label="Browser Notifications" ${s.notify ? 'checked' : ''}></label><button class="st-row" id="st-sec"><span class="ci-ic">${icon('shield')}</span><strong>Security</strong><span class="val-pill mute">TLS · E2EE soon</span>${icon('chev')}</button></section>
+${isStandalone() ? '' : `<div class="st-h">App</div><section class="card st-card"><button class="st-row" id="st-install"><span class="ci-ic">${icon('phoneplus')}</span><span class="ci-t"><strong>Install LOLAN app</strong><small>Add to your home screen</small></span>${icon('chev')}</button></section>`}
+<button class="st-out" id="st-out">${icon('logout')}Sign Out</button></div>` });
+  paintAvatars(); const q = sel => el.querySelector(sel);
+  q('#st-prof').onclick = () => { location.hash = '/account'; };
+  if (q('#st-install')) q('#st-install').onclick = () => installApp();
+  q('#st-fx').onchange = e => lss('lolan.fx', e.target.checked ? 'on' : 'off');
+  q('#st-theme').onclick = () => {
+    const cur = lsg('lolan.openTheme') || 'obsidian';
+    const d = sheet(`<h3 class="sheet-title">Opening Theme</h3><div class="theme-list">${OPEN_THEMES.map(t => `<button class="theme-opt" data-t="${t[0]}" aria-pressed="${t[0] === cur}"><i style="background:${t[3]}"></i><span><strong>${t[1]}</strong><small>${t[2]}</small></span><b>${icon('check')}</b></button>`).join('')}</div><p class="sheet-note">Shown while LOLAN opens.</p>`);
+    d.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { lss('lolan.openTheme', b.dataset.t); d.querySelectorAll('[data-t]').forEach(x => x.setAttribute('aria-pressed', String(x === b))); const v = $('#st-theme-v'); if (v) v.textContent = themeName(); setTimeout(() => d.close(), 220); });
+  };
+  q('#st-sec').onclick = () => sheet(`<h3 class="sheet-title">Security</h3><div class="sheet-list"><div class="sec-line">${icon('lock')}<span><strong>TLS encrypted in transit</strong><small>Your messages travel over secure connections.</small></span></div><div class="sec-line">${icon('shield')}<span><strong>End-to-end encryption: coming soon</strong><small>Messages are currently stored as readable text on the server. E2EE will be a separate upgrade.</small></span></div></div>`);
+  q('#st-notify').onchange = async event => {
+    const input = event.currentTarget; input.disabled = true;
+    try {
+      if (input.checked) {
+        if (!('Notification' in window)) throw new Error('This browser does not support these notifications.');
+        const permission = await Notification.requestPermission(); if (epoch !== s.epoch) return;
+        if (permission !== 'granted') throw new Error('Notifications are blocked. You can allow them in your browser’s site settings.');
+      }
+      if (epoch !== s.epoch) return; await features.enablePush(input.checked); s.notify = input.checked;
+      try { localStorage.setItem(`lolan.notifications.${s.self.id}`, String(s.notify)); } catch { /* memory-only */ }
+    } catch (error) { if (epoch === s.epoch) { s.notify = false; input.checked = false; toast(error.message); } }
+    finally { input.disabled = false; }
+  };
+  q('#st-out').onclick = () => confirmSheet('Sign out of LOLAN?', 'You can sign back in any time.', guard(() => features.signOut()), 'Sign Out');
+}
+
+$('#search-icon').innerHTML = icon('search');
+$('#chat-search').oninput = event => { s.search = event.target.value; renderList(); };
+document.querySelectorAll('[data-filter]').forEach(button => button.onclick = () => { s.filter = button.dataset.filter; renderList(); });
+$('#contacts-button').onclick = showContacts;
+window.addEventListener('hashchange', () => route());
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState !== 'visible' || !s.self) return;
+  if (!s.socket) { clearTimeout(s.reconnect); connect(); }
+  const epoch = s.epoch;
+  syncChats().then(() => { if (epoch === s.epoch && s.section === 'chats' && s.selected) return loadMessages(s.selected); }).catch(error => { if (epoch === s.epoch) toast(error.message); });
+});
+window.addEventListener('pagehide', disconnect);
+window.addEventListener('pageshow', () => { if (s.self) connect(); });
+
+// Support /lolan-cinema/ROOM paths on hosts that rewrite unknown paths to index.html.
+const cinemaPath = location.pathname.match(/\/lolan-cinema\/([^/]+)\/?$/);
+if (cinemaPath) history.replaceState(null, '', `${location.pathname.slice(0, cinemaPath.index)}/#/lolan-cinema/${cinemaPath[1]}`);
+
+if (location.protocol === 'file:') {
+  authScreen(`<h1>LOLAN needs a web address.</h1><p>Open this page through a web server (any static host or a local server). Double-clicking <code>index.html</code> uses a <code>file://</code> address, which blocks Firebase and module scripts.</p><p class="form-hint">For quick local testing, use VS Code Live Server, or run <code>python -m http.server 5500</code> inside the <code>frontend</code> folder and open <code>http://localhost:5500</code>.</p>`);
+} else {
+  try { auth = await createAuth(config); auth.onChange(user => bootAccount(user)); }
+  catch (error) { authScreen(`<h1>Finish connecting LOLAN.</h1><p>${esc(error.message)}</p><p class="form-hint">Check the CONFIG block at the top of this page’s script (Render URL and Firebase web settings).</p>`); }
+}
+
+  </script>
+<script>
+(function(){
+var ls=function(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}};
+var fab=document.createElement('button');fab.id='fab';fab.setAttribute('aria-label','New chat');fab.textContent='+';
+fab.onclick=function(){var b=document.getElementById('contacts-button');b&&b.click()};
+document.body.appendChild(fab);
+var fx=document.createElement('div');fx.id='fx';fx.setAttribute('aria-hidden','true');document.body.appendChild(fx);
+var RULES=[[/happy birthday|congrats/i,['🎉','🥳','🎊']],[/love you/i,['❤️','💜','💖']],[/good morning/i,['☀️','🌼']],[/\bfire\b|🔥/i,['🔥']],[/\blol\b|😂/i,['😂','🤣']],[/🎉|🥳/,['🎉','🥳']],[/❤️/,['❤️']],[/☀️/,['☀️']]];
+function burst(set){var n=22;document.body.classList.add('fx-glow');setTimeout(function(){document.body.classList.remove('fx-glow')},2400);
+for(var i=0;i<n;i++){var s=document.createElement('span');s.textContent=set[i%set.length];s.style.cssText='left:'+Math.random()*100+'%;--x:'+(Math.random()*120-60)+'px;--d:'+(2+Math.random()*1.6)+'s';fx.appendChild(s);setTimeout(function(e){e.remove()}.bind(null,s),4000)}}
+var lastKey='';
+new MutationObserver(function(){if(ls('lolan.fx')==='off')return;
+var all=document.querySelectorAll('.message-log .message:not(.message-deleted)');if(!all.length){lastKey='';return}
+var last=all[all.length-1],key=all.length+'|'+last.textContent;if(key===lastKey)return;
+var first=lastKey==='';lastKey=key;if(first)return;
+var t=last.textContent;for(var i=0;i<RULES.length;i++)if(RULES[i][0].test(t)){burst(RULES[i][1]);break}
+}).observe(document.body,{childList:true,subtree:true});
+// Settings: opening theme + screen effects
+var THEMES=[['obsidian','Obsidian Pulse'],['cinema','Midnight Cinema'],['aurora','Aurora Lounge']];
+new MutationObserver(function(){var d=document.getElementById('settings-dialog');
+if(!d||!d.open||d.querySelector('.theme-pills'))return;
+var cur=ls('lolan.openTheme')||'obsidian',on=ls('lolan.fx')!=='off';
+var box=document.createElement('div');box.innerHTML='<div class="setting-row" style="display:block"><strong>Opening theme</strong><div class="theme-pills">'+THEMES.map(function(t){return '<button type="button" data-t="'+t[0]+'" aria-pressed="'+(t[0]===cur)+'">'+t[1]+'</button>'}).join('')+'</div></div><div class="setting-row"><div><strong>Chat Screen Effects</strong><p>Reactive emoji animations</p></div><input id="fx-toggle" type="checkbox" aria-label="Chat Screen Effects"'+(on?' checked':'')+'></div>';
+while(box.firstChild)d.appendChild(box.firstChild);
+d.querySelectorAll('.theme-pills button').forEach(function(b){b.onclick=function(){ls('lolan.openTheme',b.dataset.t);d.querySelectorAll('.theme-pills button').forEach(function(x){x.setAttribute('aria-pressed',x===b)})}});
+d.querySelector('#fx-toggle').onchange=function(e){ls('lolan.fx',e.target.checked?'on':'off')};
+}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['open']});
+})();
+</script>
+</body>
+</html>
