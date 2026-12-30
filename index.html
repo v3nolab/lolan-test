@@ -665,7 +665,7 @@ body:has(#auth-view:not([hidden])) #fab,body:has(#auth-view:not([hidden])) .floa
 .crow .avatar{width:44px;height:44px;font-size:16px}.crow{min-height:68px;gap:12px}.qc{width:56px}.qc .avatar{width:52px;height:52px;font-size:18px}.quick{gap:14px}
 .crow .icon-button,.crow button[data-call]{color:#8B8B94}.crow .icon-button svg{fill:currentColor;fill-opacity:.0}
 .sel-bar{bottom:calc(14px + env(safe-area-inset-bottom))}.sel-bar button{white-space:nowrap;flex:none;padding:0 14px}
-body:has(.sel-bar) .floating-nav{display:none!important}
+body:has(.sel-bar:not([hidden])) .floating-nav{display:none!important}
 .pc{width:118px}.pc strong{font-size:13px;padding:8px 9px 2px}.pc small{font-size:11.5px;padding:0 9px 9px}
 .cinfo{flex:1;min-width:0}.cinfo strong{display:block;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cinfo small{display:flex;white-space:nowrap;overflow:hidden;font-size:13px}.cinfo small>span:last-child{overflow:hidden;text-overflow:ellipsis;min-width:0}
 .crow .cb{flex:none;width:36px;height:44px;color:#A1A1AA}.crow .cb svg{width:20px;height:20px}
@@ -710,13 +710,13 @@ body:has(.sel-bar) .floating-nav{display:none!important}
  body #floating-nav .nav-label{display:none!important}
  body #floating-nav #rail-contacts,body #floating-nav #rail-settings{display:flex!important;order:5}
  body #floating-nav #rail-settings{order:6}
- body #main-content{padding-right:66px!important;padding-bottom:0;height:100dvh}
- body:not(.immersive) .page .page-body{padding-right:66px}
+ body #main-content{margin:0!important;padding:0!important;width:100%;height:100dvh!important}
  body #fab{bottom:calc(18px + env(safe-area-inset-bottom));right:8px;width:52px;height:52px}
  body.mobile-chat-open #floating-nav{display:none!important}
  body.mobile-chat-open #main-content{position:fixed;left:0;right:0;top:var(--vvt,0);height:var(--vvh,100dvh)!important;padding:0!important;overflow:hidden}
 }
-body.immersive #floating-nav,body:has(.sel-bar) #floating-nav{display:none!important}
+body.has-overlay:not(.immersive):not(.mobile-chat-open) #floating-nav{display:flex!important}
+body.immersive #floating-nav,body:has(.sel-bar:not([hidden])) #floating-nav{display:none!important}
 </style>
 <div id="lolan-splash" hidden role="status" aria-label="Opening LOLAN" data-theme="obsidian">
   <div class="sp-stage"><div class="sp-orbit" aria-hidden="true"><span class="sp-ring"></span><span class="sp-ring r2"></span><span class="sp-ring r3"></span><div class="sp-mark">L</div></div>
