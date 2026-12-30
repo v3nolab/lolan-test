@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
   <meta name="theme-color" content="#09090B">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -697,7 +697,28 @@ body:has(.sel-bar) .floating-nav{display:none!important}
 .auth-monogram{display:block;width:120px;height:120px}
 #login-install{width:100%;margin-top:16px;min-height:48px}
 </style>
-<div id="lolan-splash" role="status" aria-label="Opening LOLAN" data-theme="obsidian">
+<style>
+@media(min-width:741px){
+ body #floating-nav{display:flex;left:0;right:auto;top:0;bottom:0;width:84px;height:auto!important;flex-direction:column;justify-content:flex-start;gap:6px;padding:14px 8px!important;border:0;border-right:1px solid var(--line)!important;border-radius:0;z-index:900}
+ body #floating-nav .nav-item{flex:none;width:100%}
+ body #main-content{margin-left:84px;padding-right:0;padding-bottom:0;height:100dvh}
+ body:not(.immersive) .page{left:84px}
+}
+@media(max-width:740px){
+ body #floating-nav{display:flex;left:auto;right:8px;top:auto;bottom:calc(88px + env(safe-area-inset-bottom));width:52px;height:auto!important;flex-direction:column;gap:2px;padding:6px 3px!important;border:1px solid #ffffff24!important;border-radius:26px;background:#18181b99!important;box-shadow:0 8px 28px #0008;z-index:900}
+ body #floating-nav .nav-item{flex:none;width:44px;min-height:44px;margin:0}
+ body #floating-nav .nav-label{display:none!important}
+ body #floating-nav #rail-contacts,body #floating-nav #rail-settings{display:flex!important;order:5}
+ body #floating-nav #rail-settings{order:6}
+ body #main-content{padding-right:66px!important;padding-bottom:0;height:100dvh}
+ body:not(.immersive) .page .page-body{padding-right:66px}
+ body #fab{bottom:calc(18px + env(safe-area-inset-bottom));right:8px;width:52px;height:52px}
+ body.mobile-chat-open #floating-nav{display:none!important}
+ body.mobile-chat-open #main-content{position:fixed;left:0;right:0;top:var(--vvt,0);height:var(--vvh,100dvh)!important;padding:0!important;overflow:hidden}
+}
+body.immersive #floating-nav,body:has(.sel-bar) #floating-nav{display:none!important}
+</style>
+<div id="lolan-splash" hidden role="status" aria-label="Opening LOLAN" data-theme="obsidian">
   <div class="sp-stage"><div class="sp-orbit" aria-hidden="true"><span class="sp-ring"></span><span class="sp-ring r2"></span><span class="sp-ring r3"></span><div class="sp-mark">L</div></div>
   <div class="sp-word">LOLAN</div><div class="sp-tag">Your social lounge · Chats, Signals &amp; Watch Nights</div></div>
   <div class="sp-load" aria-hidden="true"><div class="sp-bar"><i></i></div><div class="sp-conn">CONNECTING TO THE LOUNGE...</div></div>
@@ -705,7 +726,8 @@ body:has(.sel-bar) .floating-nav{display:none!important}
 <script>try{var t=localStorage.getItem('lolan.openTheme');if(t)document.getElementById('lolan-splash').dataset.theme=t}catch(e){}</script>
 <script>
 (function(){
-  var el=document.getElementById('lolan-splash');if(!el)return;
+  var tpl=document.getElementById('lolan-splash');if(!tpl)return;tpl.remove();
+  window.lolanSplash=function(){if(document.getElementById('lolan-splash'))return;var el=tpl.cloneNode(true);el.hidden=false;document.body.appendChild(el);
   var start=Date.now(),MIN=2600,MAX=12000,done=false;
   function leave(){if(done)return;done=true;el.classList.add('leaving');setTimeout(function(){el.remove();},700);}
   function ready(){
@@ -714,7 +736,8 @@ body:has(.sel-bar) .floating-nav{display:none!important}
     return !!(av&&av.textContent&&av.textContent.indexOf('Opening LOLAN')===-1);
   }
   function check(){if(done)return;var wait=MIN-(Date.now()-start);if(ready()){wait>0?setTimeout(leave,wait):leave();return;}if(Date.now()-start>MAX){leave();return;}setTimeout(check,150);}
-  check();
+  setTimeout(check,150);};
+  try{if(sessionStorage.getItem('lolan.splash')){sessionStorage.removeItem('lolan.splash');window.lolanSplash();}}catch(e){}
 })();
 </script>
   <a class="skip-link" href="#main-content">Skip to conversations</a>
@@ -847,9 +870,9 @@ async function createAuth(config) {
       // Redirect is only reliable when authDomain is the site's own host (browsers partition third-party storage).
       const sameHost = config.FIREBASE.authDomain === location.host;
       const mobile = /android/i.test(navigator.userAgent) || matchMedia('(display-mode: standalone)').matches;
-      if (sameHost && mobile) return sdk.signInWithRedirect(firebase, provider);
+      if (sameHost && mobile) { sessionStorage.setItem('lolan.splash', '1'); return sdk.signInWithRedirect(firebase, provider); }
       return sdk.signInWithPopup(firebase, provider, sdk.browserPopupRedirectResolver).catch(error => {
-        if (sameHost && ['auth/popup-blocked', 'auth/operation-not-supported-in-this-environment'].includes(error.code)) return sdk.signInWithRedirect(firebase, provider);
+        if (sameHost && ['auth/popup-blocked', 'auth/operation-not-supported-in-this-environment'].includes(error.code)) { sessionStorage.setItem('lolan.splash', '1'); return sdk.signInWithRedirect(firebase, provider); }
         throw error;
       });
     },
@@ -1711,7 +1734,7 @@ const Pages = {
     this.ensure().append(el); void el.offsetWidth; el.classList.add('in');
     const entry = { id, el, hash, onClose, depth: 0 };
     if (!hash) { entry.depth = (history.state?.lolanDepth || 0) + 1; history.pushState({ lolanDepth: entry.depth }, ''); }
-    this.stack.push(entry); document.body.classList.add('has-overlay');
+    this.stack.push(entry); document.body.classList.add('has-overlay'); this.sync();
     const back = el.querySelector('.pb-back'); if (back) back.onclick = () => this.dismiss(id);
     return el;
   },
@@ -1719,13 +1742,17 @@ const Pages = {
   close(id) {
     const i = this.stack.findIndex(x => x.id === id); if (i < 0) return; const [e] = this.stack.splice(i, 1);
     e.el.classList.remove('in'); e.el.classList.add('out'); setTimeout(() => e.el.remove(), 260);
-    try { e.onClose && e.onClose(); } catch {} if (!this.stack.length) document.body.classList.remove('has-overlay');
+    try { e.onClose && e.onClose(); } catch {} if (!this.stack.length) document.body.classList.remove('has-overlay'); this.sync();
   },
+  sync() { document.body.classList.toggle('immersive', this.stack.some(e => ['sig-view', 'share-signal', 'movie-detail', 'trailer', 'watch-room'].includes(e.id))); },
   closeHash() { this.stack.filter(e => e.hash).forEach(e => this.close(e.id)); },
   get(id) { return this.stack.find(x => x.id === id)?.el; }
 };
 window.addEventListener('popstate', () => { const d = history.state?.lolanDepth || 0; for (let i = Pages.stack.length - 1; i >= 0; i--) { const e = Pages.stack[i]; if (!e.hash && e.depth > d) Pages.close(e.id); else break; } });
 window.__pages = Pages;
+$('#floating-nav').addEventListener('click', event => { if (event.target.closest('.nav-item,.rail-brand')) [...Pages.stack].filter(e => !e.hash).forEach(e => Pages.close(e.id)); });
+const fitViewport = () => { const v = window.visualViewport; if (!v) return; document.documentElement.style.setProperty('--vvh', v.height + 'px'); document.documentElement.style.setProperty('--vvt', v.offsetTop + 'px'); };
+window.visualViewport?.addEventListener('resize', fitViewport); window.visualViewport?.addEventListener('scroll', fitViewport); fitViewport();
 
 // ---- shared bottom sheet (Invite, Attachments, Delete confirmation, chat menu) ----
 function sheet(html) {
@@ -1979,9 +2006,10 @@ function showMessageActions(chatId, messageId) {
     };
   };
   const remove = scope => async event => {
+    const button = event.currentTarget;
     const ok = await new Promise(res => { element.close(); const d = sheet(`<h3 class="sheet-title">${scope === 'everyone' ? 'Delete for everyone?' : 'Delete for you?'}</h3><p class="sheet-text">${scope === 'everyone' ? 'Copies already seen or saved cannot be recalled.' : 'This hides the message from your account only.'}</p><div class="sheet-actions"><button class="btn-ghost" data-close>Cancel</button><button class="btn-danger" id="del-ok">Delete</button></div>`); let done = false; d.onclose = () => { if (!done) res(false); }; $('#del-ok').onclick = () => { done = true; d.close(); res(true); }; });
     if (!ok) return;
-    const button = event.currentTarget; button.disabled = true;
+    button.disabled = true;
     try {
       const result = await auth.request(`/chats/${chatId}/messages/${messageId}?scope=${scope}`, { method: 'DELETE' });
       if (epoch !== s.epoch) return;
@@ -2260,6 +2288,7 @@ if (location.protocol === 'file:') {
     auth.onChange(user => {
       const uid = user?.uid || null; if (uid === bootUid) return;
       if (bootUid) resetRoute();
+      if (bootUid === null && uid) window.lolanSplash?.();
       bootUid = uid; bootAccount(user);
     }); }
   catch (error) { authScreen(`<h1>Finish connecting LOLAN.</h1><p>${esc(error.message)}</p><p class="form-hint">Check the CONFIG block at the top of this page’s script (Render URL and Firebase web settings).</p>`); }
@@ -2295,13 +2324,5 @@ d.querySelector('#fx-toggle').onchange=function(e){ls('lolan.fx',e.target.checke
 }).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['open']});
 })();
 </script>
-  <style>
-.auth-card:not(:has(input)):has(> .text-button){text-align:center;max-width:360px}
-.auth-card:not(:has(input)):has(> .text-button) > .brand{justify-content:center;margin-bottom:32px}
-.auth-card:not(:has(input)):has(> .text-button) h1{font-size:28px;margin-bottom:12px}
-.auth-card:not(:has(input)):has(> .text-button) > p{margin-bottom:32px}
-.auth-card:not(:has(input)):has(> .text-button) > button{display:flex;width:100%;height:52px;align-items:center;justify-content:center;margin:12px 0 0;border-radius:14px;font-size:16px;font-weight:600}
-.auth-card:not(:has(input)):has(> .text-button) > .text-button{border:1px solid #27272A;background:#141417;text-decoration:none}
-  </style>
 </body>
 </html>
