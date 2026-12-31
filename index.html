@@ -718,6 +718,7 @@ body:has(.sel-bar:not([hidden])) .floating-nav{display:none!important}
 body.has-overlay:not(.immersive):not(.mobile-chat-open) #floating-nav{display:flex!important}
 body.immersive #floating-nav,body:has(.sel-bar:not([hidden])) #floating-nav{display:none!important}
 </style>
+<style>button.sv-views{background:none;border:0;color:#fff;font:inherit;min-height:44px;cursor:pointer;justify-content:center}</style>
 <div id="lolan-splash" hidden role="status" aria-label="Opening LOLAN" data-theme="obsidian">
   <div class="sp-stage"><div class="sp-orbit" aria-hidden="true"><span class="sp-ring"></span><span class="sp-ring r2"></span><span class="sp-ring r3"></span><div class="sp-mark">L</div></div>
   <div class="sp-word">LOLAN</div><div class="sp-tag">Your social lounge · Chats, Signals &amp; Watch Nights</div></div>
@@ -1037,7 +1038,7 @@ function createFeatures(ctx) {
       cancelAnimationFrame(raf);root.querySelectorAll('video,audio').forEach(m=>{try{m.pause();}catch{}});const my=++token;const g=groups[gi],a=g.list[pi];const {meta,text}=sigParse(a.text);markSeen(a.id);
       const mood=MOODS.find(m=>m[0]===meta.mood),att=a.attachment,kind=att?.kind;
       root.className='sv'+(dir>0?' slide-l':dir<0?' slide-r':'');
-      root.innerHTML=`<div class="sv-bg" style="background:${att?'#09090B':bgOf(a,meta)}"></div><div class="sv-top"><div class="sv-bars">${g.list.map((_,i)=>`<i class="${i<pi?'done':''}"><b></b></i>`).join('')}</div><div class="sv-head">${ctx.avatar(g.user)}<div class="sv-id"><strong>${esc(g.mine?'My Signal':g.user.name||'LOLAN user')}</strong><span class="sv-sub"><span>${agoTxt(created(a))}</span>${mood?`<span class="mood-tag">${mood[1]} ${esc(mood[2])}</span>`:''}</span></div>${g.mine?`<button class="fr-btn del" id="sv-del" aria-label="Delete Signal">${icon('trash')}</button>`:''}<button class="fr-btn" id="sv-x" aria-label="Close">${icon('close')}</button></div></div><div class="sv-stage" id="sv-stage"></div><div class="sv-tap"><i></i><i></i></div><div class="sv-bottom">${g.mine?`<div class="sv-views">${icon('eye')}<span>${a.viewCount!=null?`Views · ${a.viewCount}`:`${hoursLeft(a)}h left`}</span></div>`:`<div class="sv-reacts" id="sv-reacts">${['🔥','😂','❤️'].map(e=>`<button data-e="${e}">${e}</button>`).join('')}<button id="sv-more" aria-label="More reactions">${icon('plus')}</button></div><form class="sv-reply" id="sv-reply"><input id="sv-in" placeholder="Reply to ${esc((g.user.name||'').split(' ')[0]||'them')}…" maxlength="500" autocomplete="off"><button type="button" id="sv-mic" aria-label="Voice reply">${icon('mic')}</button></form>`}</div>`;
+      root.innerHTML=`<div class="sv-bg" style="background:${att?'#09090B':bgOf(a,meta)}"></div><div class="sv-top"><div class="sv-bars">${g.list.map((_,i)=>`<i class="${i<pi?'done':''}"><b></b></i>`).join('')}</div><div class="sv-head">${ctx.avatar(g.user)}<div class="sv-id"><strong>${esc(g.mine?'My Signal':g.user.name||'LOLAN user')}</strong><span class="sv-sub"><span>${agoTxt(created(a))}</span>${mood?`<span class="mood-tag">${mood[1]} ${esc(mood[2])}</span>`:''}</span></div>${g.mine?`<button class="fr-btn del" id="sv-del" aria-label="Delete Signal">${icon('trash')}</button>`:''}<button class="fr-btn" id="sv-x" aria-label="Close">${icon('close')}</button></div></div><div class="sv-stage" id="sv-stage"></div><div class="sv-tap"><i></i><i></i></div><div class="sv-bottom">${g.mine?`<button type="button" class="sv-views" id="sv-activity">${icon('eye')}<span>Views · ${a.viewCount||0} · Replies</span></button>`:`<div class="sv-reacts" id="sv-reacts">${['🔥','😂','❤️'].map(e=>`<button data-e="${e}">${e}</button>`).join('')}<button id="sv-more" aria-label="More reactions">${icon('plus')}</button></div><button type="button" class="sv-views" id="sv-activity">Your replies</button><form class="sv-reply" id="sv-reply"><input id="sv-in" placeholder="Reply to ${esc((g.user.name||'').split(' ')[0]||'them')}…" maxlength="500" autocomplete="off"><button type="button" id="sv-mic" aria-label="Voice reply">${icon('mic')}</button></form>`}</div>`;
       ctx.paintAvatars();const stage=$('#sv-stage');
       const words=()=>`<p class="sv-words${text.length>140?' sm':''}">${linkify(text)}</p>`;
       dur=6000;elapsed=0;
@@ -1048,6 +1049,21 @@ function createFeatures(ctx) {
       if(meta.mv){stage.insertAdjacentHTML('beforeend',`<div class="room-embed"><span class="noimg" style="display:${meta.mv.p?'none':'block'}"></span>${meta.mv.p?`<img alt="" src="https://image.tmdb.org/t/p/w185${esc(meta.mv.p)}">`:''}<div class="re"><strong>${esc(meta.mv.t||'Watch Room')}</strong><span class="live-chip" id="sv-live"><i></i>LIVE</span><button class="join-btn" id="sv-join">${icon('movies')}Join Watch Room</button></div></div>`);
         api(`/rooms/${encodeURIComponent(meta.mv.k)}`).then(r=>{if(my!==token)return;const n=r.room.memberIds.length;$('#sv-live').innerHTML=`<i></i>LIVE · ${n===1?'1 person watching':n+' watching'}`;}).catch(()=>{if(my===token&&$('#sv-live'))$('#sv-live').innerHTML='Room may have ended';});
         $('#sv-join').onclick=()=>{Pages.close('sig-view');location.hash=`/lolan-cinema/${meta.mv.k}`;};}
+      const activity=()=>{
+        paused=true;pauseMedia(true);const base=`/signals/${a.id}`;
+        const d=sheet(`<h3 class="sheet-title">${g.mine?'Views and replies':'Your replies'}</h3><div id="sa-views"></div><div id="sa-list" style="max-height:45dvh;overflow:auto">Loading…</div><div class="sheet-actions"><button class="btn-ghost" data-close>Close</button></div>`);
+        const load=safe(async()=>{
+          if(g.mine){const v=(await api(`${base}/viewers`)).viewers;d.querySelector('#sa-views').innerHTML=`<p class="sheet-text">Views · ${v.length}<br>${v.map(u=>esc(u.name||u.username)).join('<br>')}</p>`;}
+          const list=(await api(`${base}/replies`)).replies,box=d.querySelector('#sa-list');
+          box.innerHTML=list.length?list.map(r=>`<p class="sheet-text"><strong>${esc(r.senderId===s.self.id?'You':r.name)}</strong> ${esc(r.text)} ${r.audio?`<button class="btn-ghost" data-play="${r.id}">▶ Voice</button>`:''}${g.mine&&r.senderId!==s.self.id?`<button class="btn-ghost" data-to="${r.threadId}">Reply</button>`:''}</p>`).join(''):'<p class="sheet-text">No replies yet.</p>';
+          box.querySelectorAll('[data-play]').forEach(b=>b.onclick=safe(async()=>{const u=(await api(`${base}/replies/${b.dataset.play}/audio`)).url;const p=new Audio(u);p.controls=true;p.autoplay=true;b.replaceWith(p);}));
+          box.querySelectorAll('[data-to]').forEach(b=>b.onclick=()=>{const f=document.createElement('form');f.innerHTML='<input maxlength="500" placeholder="Your reply…" required><button class="btn-ghost">Send</button>';b.replaceWith(f);f.firstChild.focus();f.onsubmit=safe(async e=>{e.preventDefault();await api(`${base}/replies`,{method:'POST',body:{text:f.firstChild.value.trim(),threadId:b.dataset.to}});load();});});
+        });
+        const live=e=>{if(e.detail.signalId===a.id&&!d.querySelector('form'))load();};addEventListener('lolan:signal-reply',live);
+        d.onclose=()=>{removeEventListener('lolan:signal-reply',live);paused=false;pauseMedia(false);};load();
+      };
+      if($('#sv-activity'))$('#sv-activity').onclick=activity;
+      if(!g.mine)api(`/signals/${a.id}/seen`,{method:'PUT'}).catch(()=>{});
       $('#sv-x').onclick=closeNow;
       if($('#sv-del'))$('#sv-del').onclick=()=>{paused=true;pauseMedia(true);const d=sheet(`<h3 class="sheet-title">Delete this Signal?</h3><p class="sheet-text">It disappears for everyone right away.</p><div class="sheet-actions"><button class="btn-ghost" data-close>Cancel</button><button class="btn-danger" id="sv-del-ok">Delete</button></div>`);d.onclose=()=>{if(!d.__ok){paused=false;pauseMedia(false);}};$('#sv-del-ok').onclick=safe(async()=>{d.__ok=true;d.close();await api(`/signals/${a.id}`,{method:'DELETE'});g.list.splice(pi,1);paused=false;if(!g.list.length){groups.splice(gi,1);if(!groups.length){closeNow();return;}gi=Math.min(gi,groups.length-1);pi=0;}else pi=Math.min(pi,g.list.length-1);render(0);toast('Signal deleted.');});};
       // tap zones + press-and-hold
@@ -1057,11 +1073,11 @@ function createFeatures(ctx) {
       zone.onpointerup=rel;zone.onpointercancel=()=>{clearTimeout(hold);if(held){paused=false;pauseMedia(false);held=false;}};
       if(!g.mine){
         const input=$('#sv-in');input.onfocus=()=>{paused=true;pauseMedia(true);};input.onblur=()=>{paused=false;pauseMedia(false);};
-        const sendReply=safe(async t=>{await dm(g.ownerId,t);toast('Sent.');});
-        $('#sv-reply').onsubmit=e=>{e.preventDefault();const v=input.value.trim();if(!v)return;input.value='';sendReply(`↩ Signal: “${(text||(att?'Media':'Watch Room')).slice(0,60)}”\n${v}`);};
-        root.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>sendReply(`${b.dataset.e} reacted to your Signal: “${(text||'Signal').slice(0,50)}”`));
-        $('#sv-more').onclick=()=>{const r=$('#sv-reacts');r.innerHTML=['🥳','🙌','😮','🎉','👏','🍿'].map(e=>`<button data-e="${e}">${e}</button>`).join('');r.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>sendReply(`${b.dataset.e} reacted to your Signal: “${(text||'Signal').slice(0,50)}”`));};
-        $('#sv-mic').onclick=safe(async()=>{const b=$('#sv-mic');if(vrec){vrec.stop();return;}const stream=await navigator.mediaDevices.getUserMedia({audio:true});const chunks=[];const type=['audio/webm;codecs=opus','audio/mp4'].find(t=>MediaRecorder.isTypeSupported(t));vrec=new MediaRecorder(stream,type?{mimeType:type}:{});paused=true;pauseMedia(true);b.style.color='#EF4444';toast('Recording… tap the mic again to send.');vrec.ondataavailable=e=>chunks.push(e.data);const cur=vrec;vrec.onstop=safe(async()=>{stream.getTracks().forEach(t=>t.stop());vrec=null;paused=false;pauseMedia(false);b.style.color='';const f=new File(chunks,type?.includes('mp4')?'voice-reply.m4a':'voice-reply.webm',{type:cur.mimeType});const up=await upload(f);await dm(g.ownerId,'',{attachmentId:up.id});toast('Voice reply sent.');});vrec.start(1000);});
+        const sendReply=safe(async t=>{await api(`/signals/${a.id}/replies`,{method:'POST',body:{text:t}});toast('Sent.');});
+        $('#sv-reply').onsubmit=e=>{e.preventDefault();const v=input.value.trim();if(!v)return;input.value='';sendReply(v);};
+        root.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>sendReply(b.dataset.e));
+        $('#sv-more').onclick=()=>{const r=$('#sv-reacts');r.innerHTML=['🥳','🙌','😮','🎉','👏','🍿'].map(e=>`<button data-e="${e}">${e}</button>`).join('');r.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>sendReply(b.dataset.e));};
+        $('#sv-mic').onclick=safe(async()=>{const b=$('#sv-mic');if(vrec){vrec.stop();return;}const stream=await navigator.mediaDevices.getUserMedia({audio:true});const chunks=[];const type=['audio/webm;codecs=opus','audio/mp4'].find(t=>MediaRecorder.isTypeSupported(t));vrec=new MediaRecorder(stream,type?{mimeType:type}:{});paused=true;pauseMedia(true);b.style.color='#EF4444';toast('Recording… tap the mic again to send.');vrec.ondataavailable=e=>chunks.push(e.data);const cur=vrec;vrec.onstop=safe(async()=>{stream.getTracks().forEach(t=>t.stop());vrec=null;paused=false;pauseMedia(false);b.style.color='';const f=new File(chunks,type?.includes('mp4')?'voice-reply.m4a':'voice-reply.webm',{type:cur.mimeType});const up=await upload(f);await api(`/signals/${a.id}/replies`,{method:'POST',body:{attachmentId:up.id}});toast('Voice reply sent.');});vrec.start(1000);});
       }
       // progress
       const bars=[...root.querySelectorAll('.sv-bars i b')];last=performance.now();
@@ -1240,6 +1256,7 @@ function createFeatures(ctx) {
   async function event(data){
     if(data.type==='presence.changed'){data.online?s.online.add(data.userId):s.online.delete(data.userId);window.dispatchEvent(new Event('lolan:presence'));}
     if(data.type==='presence.changed' && $('#peer-presence')?.dataset.user===data.userId){$('#peer-presence').textContent=data.online?'Online':'Offline';$('#peer-presence').dataset.on=data.online?'1':'';}
+    if(data.type==='signals.reply')dispatchEvent(new CustomEvent('lolan:signal-reply',{detail:data}));
     if(data.type==='signals.changed'&&s.section==='signals')await signals();
     if(data.type==='room.changed'&&data.token===roomToken)await refreshRoom();
     if(data.type==='call.invite'&&data.call.callerId!==s.self.id){if(activeCall){api(`/calls/${data.call._id}/event`,{method:'POST',body:{action:'decline'}}).catch(()=>{});return;}activeCall=data.call;callDialog(true);timer=setTimeout(()=>{if(activeCall?.status==='ringing'){closeCall();toast('Missed call.');}},65000);}
