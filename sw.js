@@ -1,5 +1,5 @@
 /* LOLAN service worker: push notifications + offline app shell */
-const VERSION = 'lolan-v3';
+const VERSION = 'lolan-v4';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png',
   './icon-maskable-512.png', './badge-72.png', './apple-touch-icon.png', './favicon.ico', './lolan-logo.png'];
 
@@ -50,7 +50,8 @@ self.addEventListener('push', event => {
     tag: n.tag || d.tag || (chatId ? `chat-${chatId}` : 'lolan'),
     renotify: true,
     data: { url },
-    vibrate: [80, 40, 80]
+    requireInteraction: data.kind === 'call',
+    vibrate: data.kind === 'call' ? [500, 250, 500, 250, 500] : [80, 40, 80]
   };
   event.waitUntil(self.registration.showNotification(title, options));
 });
