@@ -827,7 +827,7 @@ async function createAuth(config) {
     const idToken = await token();
     if (user !== firebase.currentUser) throw new Error('Account changed. Please retry.');
     const controller = new AbortController(); pending.add(controller);
-    const timeout = setTimeout(() => controller.abort(), 60000); // Allows a Render cold start.
+    const timeout = setTimeout(() => controller.abort(), options.binaryBody ? 300000 : 60000); // Allows a Render cold start.
     let response;
     try {
       const headers = new Headers({ Authorization: `Bearer ${idToken}` });
@@ -1369,10 +1369,12 @@ function createFeatures(ctx) {
   async function enablePush(enabled){
     if(!('serviceWorker'in navigator)||!('PushManager'in window))throw new Error('Background notifications are unavailable in this browser.');
     const reg=await navigator.serviceWorker.register('./sw.js').catch(()=>{throw new Error('Background notifications need sw.js to be uploaded next to index.html (and the site must use HTTPS).');});await navigator.serviceWorker.ready;
-    const existing=await reg.pushManager.getSubscription();
+    let existing=await reg.pushManager.getSubscription();
     if(!enabled){if(existing){await api('/push',{method:'DELETE',body:{endpoint:existing.endpoint}});await existing.unsubscribe();}return;}
     const f=await api('/features');if(!f.push)throw new Error('Add the VAPID notification settings on Render first.');
     const k=f.vapidPublicKey;const bytes=Uint8Array.from(atob(k.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+    // A subscription made with an older VAPID key never receives anything: replace it.
+    const old=existing?.options?.applicationServerKey;if(old&&String(new Uint8Array(old))!==String(bytes)){await existing.unsubscribe();existing=null;}
     const sub=existing||await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:bytes});await api('/push',{method:'POST',body:sub.toJSON()});toast('Background notifications enabled.');
   }
   async function signOut(){
@@ -1626,6 +1628,21 @@ function resetRoute() {
   const path = location.pathname.replace(/lolan-cinema\/[^/]+\/?$/, '');
   history.replaceState(null, '', path + location.search);
 }
+// Re-creates a lost push subscription (e.g. after sign-out), or offers to turn notifications on.
+function setupPush(uid) {
+  if (!('Notification' in window) || Notification.permission === 'denied') return;
+  const key = `lolan.notifications.${uid}`;
+  let choice = null; try { choice = localStorage.getItem(key); } catch {}
+  if (choice === 'false') return;
+  const on = async () => {
+    if (await Notification.requestPermission() !== 'granted') return;
+    await features.enablePush(true);
+    if (s.self?.id !== uid) return;
+    s.notify = true; try { localStorage.setItem(key, 'true'); } catch {}
+  };
+  if (Notification.permission === 'granted') on().catch(error => toast(error.message));
+  else setTimeout(() => { if (s.self?.id === uid) confirmSheet('Turn on notifications?', 'Get messages and calls when LOLAN is closed.', () => on().catch(error => toast(error.message)), 'Turn on'); }, 3000);
+}
 async function bootAccount(user) {
   clearAccount(); const epoch = s.epoch;
   if (!user) { showLogin(); return; }
@@ -1635,6 +1652,7 @@ async function bootAccount(user) {
     if (!result.user) { showOnboarding(); return; }
     s.self = result.user; s.users.set(result.user.id, result.user);
     try { s.notify = localStorage.getItem(`lolan.notifications.${s.self.id}`) === 'true'; } catch { s.notify = false; }
+    setupPush(s.self.id);
     $('#auth-view').hidden = true; $('#workspace').hidden = false;
     await syncChats(); if (epoch !== s.epoch) return;
     refreshPresence(); route(); connect();
