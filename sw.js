@@ -1,5 +1,5 @@
 /* LOLAN service worker: push notifications + offline app shell */
-const VERSION = 'lolan-v2';
+const VERSION = 'lolan-v3';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png',
   './icon-maskable-512.png', './badge-72.png', './apple-touch-icon.png', './favicon.ico', './lolan-logo.png'];
 
@@ -39,7 +39,9 @@ self.addEventListener('push', event => {
   const n = data.notification || data;
   const d = data.data || n.data || data;
   const chatId = d.chatId || d.chat_id || (d.message && d.message.chatId);
-  const url = d.url || n.url || (chatId ? `./index.html#/chats/${chatId}` : './index.html#/chats');
+  // The server sends paths like /#/chats/ID; keep them inside this app's folder.
+  const path = d.path && d.path.startsWith('/#/') ? './index.html' + d.path.slice(1).replace('#/rooms/', '#/lolan-cinema/') : '';
+  const url = d.url || n.url || path || (chatId ? `./index.html#/chats/${chatId}` : './index.html#/chats');
   const title = n.title || d.title || d.senderName || 'LOLAN';
   const options = {
     body: n.body || d.body || d.text || 'You have a new message',
